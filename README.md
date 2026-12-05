@@ -8,65 +8,57 @@ Repositori aset produksi **SSEAYP 2027 (Garuda 50 CIPY)**, mencakup **2× Ultra-
 
 ```text
 AI-Agents-Pressmed/
-├── 01_Brand_and_Source_Assets/        # Pedoman brand, template referensi & arsip sumber
+├── 01_Brand_Assets/                      # Brand guideline, logo resmi HD, template referensi & arsip sumber
 │   ├── Brand Guideline Garuda 50 CIPY SSEAYP 2027.pdf
 │   ├── Coming Soon (2).png
-│   ├── Official_Assets/               # Logo resmi HD, aset Garuda 50 & elemen Nusantara
-│   ├── Reference_Templates/           # Referensi layout grid 3x1 & template feed
-│   └── Source_Archives_ZIP/           # Arsip ZIP sumber asli
-├── 02_Delegate_Raw_Photos/            # Foto studio mentah masing-masing delegasi
-│   ├── 05_Bengkulu_Suri_Aisyah/       # Foto Batik & Baju Adat Suri Aisyah (Bengkulu)
-│   └── 16_Sulawesi_Barat_Muhammad_Haerul/
-├── Design_Guardians/                  # Pipeline render 2× Ultra-HD "The Guardians of Nusantara"
-│   ├── MASTER_STANDARD.md             # Standar baku final (Grid 3x1 6480×2880 & Single Feed 2160×2880)
-│   ├── render_delegate.py             # Engine renderer 2× Ultra-HD per delegasi
-│   ├── config/delegates.json          # Konfigurasi delegasi, flora/fauna, backdrop & posisi foto
-│   ├── fonts/                         # Font standar (Cinzel, Montserrat, Playfair Display, Lobster Two)
-│   ├── layers/                        # Logo HD header, bottom wave, burung Garuda & ornament
-│   ├── assets_provinces/              # Aset flora/fauna, wastra & backdrop budaya per provinsi
-│   ├── photos_delegates/              # Cutout PNG transparan + script cutout per delegasi
-│   ├── references/                    # Foto referensi landmark & satwa per provinsi
-│   └── outputs/                       # Hasil render Grid 3x1, Tiles & Single Feeds (2× Ultra-HD)
-├── Footage/                           # Video proyek utama (lokal, gitignored)
-│   ├── Raw/                           # Footage mentah (IMG_3894_Raw.MOV)
-│   └── Exports/                       # Hasil render dengan audio (IMG_3895_With_Audio.MOV)
-├── Reference_Videos/                  # 11 video referensi & B-roll Polman (lokal / GitHub Releases)
-│   ├── 01_Profil_Daerah/              # Profil & potensi Polewali Mandar (01–02)
-│   ├── 02_Sayyang_Pattudu/            # Dokumenter & festival Sayyang Pattu'du (03, 07)
-│   ├── 03_Festival_Sandeq/            # Dokumentasi Festival Sandeq (04–06)
-│   └── 04_Musik_dan_Tari_Mandar/      # Lagu daerah & tari tradisional Mandar (08–11)
-└── SSEAYP_2027_Audio_Assets/          # Paket audio scoring & dokumentasi (tracked di Git)
-    ├── 01_Cinematic_Music/            # Musik latar sinematik utama
-    ├── 02_Mandar_Traditional_Music/   # Stem WAV asli Mandar (Rebana, Kacapi, Pakkalinda'daq)
-    ├── 03_Sound_Effects/              # Ambience laut/angin, whoosh, riser, impact
-    ├── 04_Original_Footage_Audio/     # Audio asli footage (Garuda 50, Pakkalinda'daq, dialog)
-    ├── 05_Alternatives/               # Opsi musik latar alternatif
-    └── 06_Documentation/              # Cue sheet PDF, manifest Excel, lisensi & panduan edit
+│   ├── Official_Assets/                  # Logo resmi HD, aset Garuda 50 & elemen Nusantara
+│   ├── Reference_Templates/              # Referensi layout grid 3x1 & template feed
+│   └── _archive/Source_Archives_ZIP/     # Arsip ZIP sumber asli
+│
+├── 02_Guardians_of_Nusantara/            # Workspace produksi 2× Ultra-HD "The Guardians of Nusantara"
+│   ├── MASTER_STANDARD.md                # Standar baku final (Grid 3x1 6480×2880 & Single Feed 2160×2880)
+│   ├── DELEGATE_PRODUCTION_TEMPLATE.md   # Template Male/Female + checklist onboarding delegasi baru
+│   ├── render_delegate.py                # Engine renderer 2× Ultra-HD per delegasi
+│   ├── config/delegates.json             # Konfigurasi delegasi, spesies Latin, backdrop & posisi foto
+│   ├── shared/                           # Aset bersama (fonts/, 12 active layers/, scripts/)
+│   ├── delegates/                        # 1 folder per delegasi: raw/, references/, assets/, scripts/
+│   │   ├── 05_Bengkulu_Suri_Aisyah/
+│   │   ├── 07_Lampung_Afifah_Rahmadini/
+│   │   ├── 08_Jakarta_Bintang_Akbar/
+│   │   ├── 16_West_Sulawesi_Muhammad_Haerul/
+│   │   └── South_Sulawesi_Khodijah/      # Foto mentah terantre di raw/
+│   ├── outputs/                          # Hub hasil akhir siap upload IG (Grid 3x1, Tiles & Single Feeds)
+│   └── _archive/                         # Arsip tersembunyi layer prototipe lama & referensi .tif
+│
+└── 03_Video_Audio_Profile/               # Proyek video & audio profil budaya Polewali Mandar
+    ├── Footage/                          # Video proyek utama (lokal, gitignored)
+    ├── Reference_Videos/                 # 11 video referensi & B-roll Polman (lokal / GitHub Releases)
+    └── SSEAYP_2027_Audio_Assets/         # Paket audio scoring, stem WAV Mandar & dokumentasi
 ```
 
 ---
 
 ## Design System — The Guardians of Nusantara
 
-Pipeline desain pengenalan delegasi provinsi menggunakan standar **2× Ultra-HD** yang dikunci pada [Design_Guardians/MASTER_STANDARD.md](Design_Guardians/MASTER_STANDARD.md):
+Pipeline desain pengenalan delegasi provinsi menggunakan standar **2× Ultra-HD** yang dikunci pada [02_Guardians_of_Nusantara/MASTER_STANDARD.md](02_Guardians_of_Nusantara/MASTER_STANDARD.md):
 
 - **Grid 3×1 Panorama:** `6480×2880 px` + 3 potongan tile `2160×2880 px`
-- **Single Feed (Batik & Adat):** `2160×2880 px`
+- **Single Feed (Adat, Batik & No Photo):** `2160×2880 px`
 - **Render delegasi:**
   ```powershell
-  python Design_Guardians\render_delegate.py --id bengkulu
+  python 02_Guardians_of_Nusantara\render_delegate.py --id bengkulu
   ```
 
 ---
 
 ## Panduan Audio Scoring (SSEAYP 2027)
 
-Seluruh panduan pemasangan audio di CapCut / Premiere / DaVinci tersedia di `SSEAYP_2027_Audio_Assets/06_Documentation/`:
+Seluruh panduan pemasangan audio di CapCut / Premiere / DaVinci tersedia di `03_Video_Audio_Profile/SSEAYP_2027_Audio_Assets/06_Documentation/`:
 
-- [Panduan Simpel Per Scene](SSEAYP_2027_Audio_Assets/06_Documentation/Panduan_Simpel_Per_Scene.md) — panduan cepat tinggal tarik ke timeline per scene.
-- [Panduan Urutan Edit Audio Per Row](SSEAYP_2027_Audio_Assets/06_Documentation/Panduan_Urutan_Edit_Audio_Per_Row.md) — detail 4-track mixing, timecode, dan gain staging (24 row).
-- [Audio Scoring Cue Sheet (PDF)](SSEAYP_2027_Audio_Assets/06_Documentation/Audio_Scoring_Cue_Sheet.pdf) & [Audio Asset Manifest (XLSX)](SSEAYP_2027_Audio_Assets/06_Documentation/Audio_Asset_Manifest.xlsx).
-- [License References](SSEAYP_2027_Audio_Assets/06_Documentation/License_References.txt) — daftar lisensi dan atribusi seluruh aset audio.
+- [Panduan Simpel Per Scene](03_Video_Audio_Profile/SSEAYP_2027_Audio_Assets/06_Documentation/Panduan_Simpel_Per_Scene.md) — panduan cepat tinggal tarik ke timeline per scene.
+- [Panduan Urutan Edit Audio Per Row](03_Video_Audio_Profile/SSEAYP_2027_Audio_Assets/06_Documentation/Panduan_Urutan_Edit_Audio_Per_Row.md) — detail 4-track mixing, timecode, dan gain staging (24 row).
+- [Audio Scoring Cue Sheet (PDF)](03_Video_Audio_Profile/SSEAYP_2027_Audio_Assets/06_Documentation/Audio_Scoring_Cue_Sheet.pdf) & [Audio Asset Manifest (XLSX)](03_Video_Audio_Profile/SSEAYP_2027_Audio_Assets/06_Documentation/Audio_Asset_Manifest.xlsx).
+- [License References](03_Video_Audio_Profile/SSEAYP_2027_Audio_Assets/06_Documentation/License_References.txt) — daftar lisensi dan atribusi seluruh aset audio.
 
 ---
 
