@@ -1,7 +1,25 @@
+# Video & large media files (stored locally / GitHub Releases)
 *.mp4
+*.MP4
 *.mov
 *.MOV
+*.mkv
+*.avi
 *.webm
 *.m4a
+
+# Download & temporary files
 *.part
 *.ytdl
+*.tmp
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Python & debug artifacts
+__pycache__/
+*.pyc
+_debug_*

@@ -1,6 +1,6 @@
 # Panduan Urutan Pemasangan Audio Sesuai Footage Row (CapCut / Premiere / DaVinci)
 
-Dokumen ini disusun mengikuti **24 baris timeline** (`00:00–01:48`) pada [IMG_3894.MOV](file:///d:/Haerul/AI-Agents/IMG_3894.MOV). Seluruh aset Mandar (`02_Mandar_Traditional_Music/`) kini sudah diekstrak lengkap dan siap pakai.
+Dokumen ini disusun mengikuti **24 baris timeline** (`00:00–01:48`) pada [IMG_3894_Raw.MOV](../../Footage/Raw/IMG_3894_Raw.MOV). Seluruh aset Mandar (`02_Mandar_Traditional_Music/`) kini sudah diekstrak lengkap dan siap pakai.
 
 ---
 
