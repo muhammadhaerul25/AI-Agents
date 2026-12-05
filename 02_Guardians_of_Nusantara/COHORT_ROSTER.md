@@ -12,7 +12,7 @@ Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [D
 | :- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Muhammad Haerul** (El) | West Sulawesi | Maleo Senkawor | *Macrocephalon maleo* | `16_West_Sulawesi_Muhammad_Haerul` (`sulbar`) | ✅ Rendered 2× |
 | 2 | **Bintang Akbar** (Bintang) | Jakarta | Elang Bondol | *Haliastur indus* | `08_Jakarta_Bintang_Akbar` (`jakarta`) | ✅ Rendered 2× |
-| 3 | **Naufal** | *TBD* | Anoa | *Bubalus quarlesi* | — | ⏳ Pending raw photos |
+| 3 | **Naufal** | Southeast Sulawesi | Anoa | *Bubalus quarlesi* | `18_Southeast_Sulawesi_Naufal` | 🔜 Raw photos ready (`raw/`) |
 | 4 | **Ricky** | *TBD* | Badak Jawa | *Rhinoceros sondaicus* | — | ⏳ Pending raw photos |
 | 5 | **Fiki** | *TBD* | Jalak Lawu | *Turdus poliocephalus* | — | ⏳ Pending raw photos |
 | 6 | **Antoni** | *TBD* | Gajah Sumatera | *Elephas maximus sumatranus* | — | ⏳ Pending raw photos |
@@ -29,7 +29,7 @@ Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [D
 | :- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Suri Aisyah** (Suri) | Bengkulu | Padma Raksasa | *Rafflesia arnoldii* | — | `05_Bengkulu_Suri_Aisyah` (`bengkulu`) | ✅ Rendered 2× |
 | 2 | **Afifah Rahmadini** (Afifah) | Lampung | Bunga Ashar | *Mirabilis jalapa* | — | `07_Lampung_Afifah_Rahmadini` (`lampung`) | ✅ Rendered 2× |
-| 3 | **Khodijah** | South Sulawesi | Pohon Lontar / Tala' / Siwalan | *Borassus flabellifer* | Raw photos ready (`raw/`) | `South_Sulawesi_Khodijah` | 🔜 Next in queue |
+| 3 | **Khodijah** | South Sulawesi | Pohon Lontar / Tala' / Siwalan | *Borassus flabellifer* | — | `17_South_Sulawesi_Khodijah` (`sulsel`) | ✅ Rendered 2× |
 | 4 | **Avillia** | *TBD* | Hoya Bukit Raya | *Hoya bukitrayaensis* | — | — | ⏳ Pending raw photos |
 | 5 | **Hafizha** | *TBD* | Anggrek Hitam | *Coelogyne pandurata* | **IMPORTANT:** Sepals/petals are **vivid apple-green** with black/dark maroon markings on the lip (*bukan bunga hitam polos*) | — | ⏳ Pending raw photos |
 | 6 | **Ecy** | East Nusa Tenggara | Pohon Flamboyan | *Delonix regia* | — | — | ⏳ Pending raw photos |

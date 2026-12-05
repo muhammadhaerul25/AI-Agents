@@ -26,7 +26,8 @@ AI-Agents-Pressmed/
 │   │   ├── 07_Lampung_Afifah_Rahmadini/
 │   │   ├── 08_Jakarta_Bintang_Akbar/
 │   │   ├── 16_West_Sulawesi_Muhammad_Haerul/
-│   │   └── South_Sulawesi_Khodijah/      # Foto mentah terantre di raw/
+│   │   ├── 17_South_Sulawesi_Khodijah/
+│   │   └── 18_Southeast_Sulawesi_Naufal/ # Foto mentah terantre di raw/
 │   ├── outputs/                          # Hub hasil akhir siap upload IG (Grid 3x1, Tiles & Single Feeds)
 │   └── _archive/                         # Arsip tersembunyi layer prototipe lama & referensi .tif
 │
