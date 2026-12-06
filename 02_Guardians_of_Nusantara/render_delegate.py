@@ -170,18 +170,28 @@ def draw_title_with_gold_accents(canvas: Image.Image, cx: int, y_title: int, tit
 
 
 def draw_tracked_text(draw: ImageDraw.ImageDraw, cx: int, y: int, text: str, fnt: ImageFont.FreeTypeFont, fill, tracking: float = 4.0) -> float:
-    """Draw centered uppercase/display text with smooth character tracking; returns rendered ink width."""
+    """Draw optically & ink-centered uppercase/display text with smooth tracking; returns visual ink width."""
     if not text:
         return 0.0
     advs = [draw.textlength(ch, font=fnt) + tracking for ch in text]
-    total_w = sum(advs) - tracking
-    x = cx - total_w / 2.0
+    first_x0 = draw.textbbox((0, 0), text[0], font=fnt)[0]
+    last_x2 = draw.textbbox((0, 0), text[-1], font=fnt)[2]
+    ink_span = (sum(advs[:-1]) + last_x2) - first_x0
+    # Anchor left ink edge so visual horizontal midpoint matches cx to the exact pixel
+    x = cx - ink_span / 2.0 - first_x0
     # Align vertically using overall bbox top offset so baseline stays exact
     top_off = draw.textbbox((0, 0), text, font=fnt)[1]
     for ch, adv in zip(text, advs):
         draw.text((x, y - top_off), ch, font=fnt, fill=fill)
         x += adv
-    return total_w
+    return ink_span
+
+
+def _cap_bbox_metrics(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont) -> tuple[int, int]:
+    """Measure flat uppercase cap-height (ignoring descender tails like Cinzel 'J'/'Q') for centered plaques."""
+    cap_txt = "".join("H" if ch in "JQ" else ch for ch in text)
+    bb = draw.textbbox((0, 0), cap_txt, font=fnt)
+    return bb[1], bb[3] - bb[1]
 
 
 def draw_royal_identity_grid(canvas: Image.Image, cx: int, name: str, province: str, species: str):
@@ -206,9 +216,8 @@ def draw_royal_identity_grid(canvas: Image.Image, cx: int, name: str, province: 
     rib = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
     rd = ImageDraw.Draw(rib)
     rd.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=sc(12), fill=RED_DEEP, outline=GOLD, width=sc(3))
-    pbb = rd.textbbox((0, 0), prov_txt, font=f_prov)
-    pth = pbb[3] - pbb[1]
-    draw_tracked_text(rd, pw // 2, (ph - pth) // 2 - sc(2), prov_txt, f_prov, WHITE, tracking=7.0 * S)
+    p_top, pth = _cap_bbox_metrics(rd, prov_txt, f_prov)
+    draw_tracked_text(rd, pw // 2, round((ph - pth) / 2.0), prov_txt, f_prov, WHITE, tracking=7.0 * S)
     paste_soft_shadow(canvas, rib, (cx - pw // 2, sc(976)), alpha_scale=0.18, blur=sc(8), offset=(0, sc(4)))
 
     # 3. Species Subtitle in Playfair Display Bold Italic + gold flanking dashes & crimson diamonds
@@ -238,9 +247,8 @@ def draw_royal_identity_single(canvas: Image.Image, cx: int, name: str, province
     pd = ImageDraw.Draw(plaque)
     pd.rounded_rectangle([0, 0, nw - 1, nh - 1], radius=sc(16), fill=(255, 255, 255, 240), outline=GOLD, width=sc(3))
     pd.rounded_rectangle([sc(6), sc(6), nw - 1 - sc(6), nh - 1 - sc(6)], radius=sc(12), outline=(18, 59, 93, 60), width=max(1, S))
-    nbb = pd.textbbox((0, 0), name.upper(), font=f_name)
-    nth = nbb[3] - nbb[1]
-    draw_tracked_text(pd, nw // 2, (nh - nth) // 2 - sc(4), name.upper(), f_name, NAVY, tracking=3.5 * S)
+    n_top, nth = _cap_bbox_metrics(pd, name.upper(), f_name)
+    draw_tracked_text(pd, nw // 2, round((nh - nth) / 2.0), name.upper(), f_name, NAVY, tracking=3.5 * S)
     paste_soft_shadow(canvas, plaque, (cx - nw // 2, sc(1094)), alpha_scale=0.22, blur=sc(12), offset=(0, sc(5)))
 
     # Slim Crimson-Gold Province Ribbon below
@@ -253,9 +261,8 @@ def draw_royal_identity_single(canvas: Image.Image, cx: int, name: str, province
     rib = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
     rd = ImageDraw.Draw(rib)
     rd.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=sc(11), fill=RED_DEEP, outline=GOLD, width=sc(2))
-    pbb = rd.textbbox((0, 0), prov_txt, font=f_prov)
-    pth = pbb[3] - pbb[1]
-    draw_tracked_text(rd, pw // 2, (ph - pth) // 2 - sc(2), prov_txt, f_prov, WHITE, tracking=6.0 * S)
+    p_top, pth = _cap_bbox_metrics(rd, prov_txt, f_prov)
+    draw_tracked_text(rd, pw // 2, round((ph - pth) / 2.0), prov_txt, f_prov, WHITE, tracking=6.0 * S)
     paste_soft_shadow(canvas, rib, (cx - pw // 2, sc(1192)), alpha_scale=0.22, blur=sc(10), offset=(0, sc(4)))
 
 
