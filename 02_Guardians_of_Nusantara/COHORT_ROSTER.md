@@ -10,16 +10,16 @@ Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [D
 
 | # | Name | Province (English) | Local / Common Name | Latin Scientific Name | Folder / ID | Status |
 | :- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Muhammad Haerul** (El) | West Sulawesi | Maleo Senkawor | *Macrocephalon maleo* | `16_West_Sulawesi_Muhammad_Haerul` (`sulbar`) | ✅ Rendered 2× |
-| 2 | **Bintang Akbar** (Bintang) | Jakarta | Elang Bondol | *Haliastur indus* | `08_Jakarta_Bintang_Akbar` (`jakarta`) | ✅ Rendered 2× |
-| 3 | **Naufal** | Southeast Sulawesi | Anoa | *Bubalus quarlesi* | `18_Southeast_Sulawesi_Naufal` | 🔜 Raw photos ready (`raw/`) |
-| 4 | **Ricky** | *TBD* | Badak Jawa | *Rhinoceros sondaicus* | — | ⏳ Pending raw photos |
-| 5 | **Fiki** | *TBD* | Jalak Lawu | *Turdus poliocephalus* | — | ⏳ Pending raw photos |
-| 6 | **Antoni** | *TBD* | Gajah Sumatera | *Elephas maximus sumatranus* | — | ⏳ Pending raw photos |
-| 7 | **Ainal** | *TBD* | Orangutan | *Pongo* sp. *(confirm Borneo `P. pygmaeus` vs Sumatra `P. abelii` / `P. tapanuliensis`)* | — | ⏳ Pending raw photos |
-| 8 | **Awrel** | *TBD* | Kekah Natuna | *Presbytis natunae* | — | ⏳ Pending raw photos |
-| 9 | **Gastin** | *TBD* | Enggang Badak | *Buceros rhinoceros* | — | ⏳ Pending raw photos |
-| 10 | **Ridho Akbar. HZ** | *TBD* | Harimau Sumatera | *Panthera tigris sumatrae* | — | ⏳ Pending raw photos |
+| 1 | **Muhammad Haerul** (El) | West Sulawesi | Maleo Senkawor | *Macrocephalon maleo* | `16_West_Sulawesi_Muhammad_Haerul` (`sulbar`) | ✅ Master v2 (2×) |
+| 2 | **Bintang Akbar** (Bintang) | Jakarta | Elang Bondol | *Haliastur indus* | `08_Jakarta_Bintang_Akbar` (`jakarta`) | ✅ Master v2 (2×) |
+| 3 | **La Ode Naufal** | Southeast Sulawesi | Anoa | *Bubalus quarlesi* | `18_Southeast_Sulawesi_Naufal` (`sultra`) | ✅ Master v2 (2×) |
+| 4 | **Ricky Mushoffa** | Banten | Badak Jawa | *Rhinoceros sondaicus* | — | ⏳ Pending raw photos |
+| 5 | **Fiki Andriansah** | East Java | Jalak Lawu | *Turdus poliocephalus* | — | ⏳ Pending raw photos |
+| 6 | **Abdullah Antoni** | Aceh | Gajah Sumatera | *Elephas maximus sumatranus* | — | ⏳ Pending raw photos |
+| 7 | **Ainal Yusri** | North Sumatra | Orangutan Sumatera | *Pongo abelii* | — | ⏳ Pending raw photos |
+| 8 | **Awrel Chendion** | Riau Islands | Kekah Natuna | *Presbytis natunae* | — | ⏳ Pending raw photos |
+| 9 | **Gastin Gabriel** | South Kalimantan | Enggang Badak | *Buceros rhinoceros* | — | ⏳ Pending raw photos |
+| 10 | **HZ Akbar** | Jambi | Harimau Sumatera | *Panthera tigris sumatrae* | — | ⏳ Pending raw photos |
 
 ---
 
@@ -27,13 +27,16 @@ Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [D
 
 | # | Name | Province (English) | Local / Common Name | Latin Scientific Name | Notes | Folder / ID | Status |
 | :- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Suri Aisyah** (Suri) | Bengkulu | Padma Raksasa | *Rafflesia arnoldii* | — | `05_Bengkulu_Suri_Aisyah` (`bengkulu`) | ✅ Rendered 2× |
-| 2 | **Afifah Rahmadini** (Afifah) | Lampung | Bunga Ashar | *Mirabilis jalapa* | — | `07_Lampung_Afifah_Rahmadini` (`lampung`) | ✅ Rendered 2× |
-| 3 | **Khodijah** | South Sulawesi | Pohon Lontar / Tala' / Siwalan | *Borassus flabellifer* | — | `17_South_Sulawesi_Khodijah` (`sulsel`) | ✅ Rendered 2× |
-| 4 | **Avillia** | *TBD* | Hoya Bukit Raya | *Hoya bukitrayaensis* | — | — | ⏳ Pending raw photos |
-| 5 | **Hafizha** | *TBD* | Anggrek Hitam | *Coelogyne pandurata* | **IMPORTANT:** Sepals/petals are **vivid apple-green** with black/dark maroon markings on the lip (*bukan bunga hitam polos*) | — | ⏳ Pending raw photos |
-| 6 | **Ecy** | East Nusa Tenggara | Pohon Flamboyan | *Delonix regia* | — | — | ⏳ Pending raw photos |
-| 7–10 | *TBD* | *TBD* | *TBD* | *TBD* | — | — | ⏳ Unassigned |
+| 1 | **Suri Aisyah** (Suri) | Bengkulu | Padma Raksasa | *Rafflesia arnoldii* | — | `05_Bengkulu_Suri_Aisyah` (`bengkulu`) | ✅ Master v2 (2×) |
+| 2 | **Afifah Rahmadini** (Afifah) | Lampung | Bunga Ashar | *Mirabilis jalapa* | — | `07_Lampung_Afifah_Rahmadini` (`lampung`) | ✅ Master v2 (2×) |
+| 3 | **Khodijah** | South Sulawesi | Pohon Lontar / Tala' / Siwalan | *Borassus flabellifer* | — | `17_South_Sulawesi_Khodijah` (`sulsel`) | ✅ Master v2 (2×) |
+| 4 | **Avillia Yufensi** | Central Kalimantan | Hoya Bukit Raya | *Hoya bukitrayaensis* | — | — | ⏳ Pending raw photos |
+| 5 | **Hafizhatunnisa** | East Kalimantan | Anggrek Hitam | *Coelogyne pandurata* | **IMPORTANT:** Sepals/petals are **vivid apple-green** with black/dark maroon markings on the lip (*bukan bunga hitam polos*) | — | ⏳ Pending raw photos |
+| 6 | **Putu Elsy** | East Nusa Tenggara | Pohon Flamboyan | *Delonix regia* | 1880 Blanco *Flora de Filipinas* botanical plate | `14_East_Nusa_Tenggara_Ecy` (`ntt`) | ✅ Master v2 (2×) |
+| 7 | **Jesica Wambrauw** | Papua | Matoa | *Pometia pinnata* | Official provincial flora of Papua (Kepmendagri No. 48/1989) | `20_Papua_Jesica_Wambrauw` (`papua`) | ✅ Master v2 (2×) |
+| 8 | **Nadia Idris** | North Maluku | Cengkih | *Syzygium aromaticum* | 19th-c BHL Medical Botany Plate XXXVII (official flora of North Maluku) | `19_North_Maluku_Nadia` (`malut`) | ✅ Master v2 (2×) |
+| 9 | **Giany Fadia** | West Java | *TBD* | *TBD* | — | — | ⏳ Pending raw photos |
+| 10 | **Andini Zsa** | South Sumatra | *TBD* | *TBD* | — | — | ⏳ Pending raw photos |
 
 ---
 

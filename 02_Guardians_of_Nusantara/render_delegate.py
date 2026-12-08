@@ -601,7 +601,14 @@ def draw_royal_identity_single(canvas: Image.Image, cx: int, name: str, province
     paste_soft_shadow(canvas, rib, (cx - pw // 2, sc(1192)), alpha_scale=0.24, blur=sc(10), offset=(0, sc(4)))
 
 
-def draw_social_pill(canvas: Image.Image, cx: int, center_y: int, pill_w: int = 920, pill_h: int = 64):
+def draw_social_pill(
+    canvas: Image.Image,
+    cx: int,
+    center_y: int,
+    pill_w: int = 920,
+    pill_h: int = 64,
+    ig_handle: str = "@sseaypindonesia",
+):
     """Sleek Anniversary-Gold trimmed vector social bar with soft elevation shadow & subtle vertical dividers."""
     pill_box = Image.new("RGBA", (pill_w + sc(40), pill_h + sc(40)), (0, 0, 0, 0))
     px0, py0 = sc(20), sc(20)
@@ -620,7 +627,7 @@ def draw_social_pill(canvas: Image.Image, cx: int, center_y: int, pill_w: int = 
 
     items = [
         ("in", "SSEAYP International Indonesia"),
-        ("ig", "@sseaypindonesia"),
+        ("ig", ig_handle),
         ("fb", "SSEAYP International Indonesia"),
     ]
     icon_gap = int(ic * 0.36)
@@ -1017,16 +1024,18 @@ def render_single_feed(
     canvas.alpha_composite(f_center, (cx - f_center.width // 2 + sc(hx_off), sc(hy_c) - f_center.height // 2))
 
     # 3. Diplomatic 3-Logo Lockup (NO top corner wings!) + Title + Unified Playfair Display Badge
-    draw_official_logo_header(canvas, cx=cx, top_y=sc(36), scale=0.86 * S)
-    draw_title_with_gold_accents(
-        canvas,
-        cx=cx,
-        y_title=sc(140),
-        title="THE GUARDIANS OF NUSANTARA",
-        subtitle="The 50th Ship for Southeast Asian and Japanese Youth Program 2027",
-        title_size=sc(76),
-        sub_size=sc(19),
-    )
+    header_on_top = bool(cfg.get("single_header_on_top", False)) and include_photo and not is_batik_variant
+    if not header_on_top:
+        draw_official_logo_header(canvas, cx=cx, top_y=sc(36), scale=0.86 * S)
+        draw_title_with_gold_accents(
+            canvas,
+            cx=cx,
+            y_title=sc(140),
+            title="THE GUARDIANS OF NUSANTARA",
+            subtitle="The 50th Ship for Southeast Asian and Japanese Youth Program 2027",
+            title_size=sc(76),
+            sub_size=sc(19),
+        )
 
     f_ed = font("Montserrat-700.ttf", sc(16))
     f_sp = font("PlayfairDisplay-Italic-700.ttf", sc(24))
@@ -1051,7 +1060,8 @@ def render_single_feed(
     dx = x0 + w1 + gap // 2
     bd.polygon([(dx, b_cy - sc(4.5)), (dx + sc(4.5), b_cy), (dx, b_cy + sc(4.5)), (dx - sc(4.5), b_cy)], fill=RED_DEEP)
     bd.text((x0 + w1 + gap - b2[0], b_cy - h2 // 2 - b2[1] - sc(1)), sp_lbl, font=f_sp, fill=RED_DEEP)
-    paste_soft_shadow(canvas, badge, (cx - pw // 2, cy_b - ph // 2), alpha_scale=0.12, blur=sc(8), offset=(0, sc(3)))
+    if not header_on_top and not cfg.get("single_badge_on_top", False):
+        paste_soft_shadow(canvas, badge, (cx - pw // 2, cy_b - ph // 2), alpha_scale=0.12, blur=sc(8), offset=(0, sc(3)))
 
     # 4. Prepare Bottom Tall Ocean Wave FIRST so foreground portrait clips cleanly along its exact curve
     wave_tall = resize_w(load_img("shared/layers/garuda_bottom_wave_tall.png"), W + sc(40))
@@ -1091,6 +1101,22 @@ def render_single_feed(
         canvas.alpha_composite(fg_layer)
 
     canvas.alpha_composite(wave_layer)
+    if header_on_top:
+        # Soft luminous veil strictly behind header typography so dark feather tips behind text remain crisp & legible
+        soft_halo(canvas, cx, sc(195), sc(430), sc(82), color=(252, 252, 254, 155))
+        draw_official_logo_header(canvas, cx=cx, top_y=sc(36), scale=0.86 * S)
+        draw_title_with_gold_accents(
+            canvas,
+            cx=cx,
+            y_title=sc(140),
+            title="THE GUARDIANS OF NUSANTARA",
+            subtitle="The 50th Ship for Southeast Asian and Japanese Youth Program 2027",
+            title_size=sc(76),
+            sub_size=sc(19),
+        )
+        paste_soft_shadow(canvas, badge, (cx - pw // 2, cy_b - ph // 2), alpha_scale=0.16, blur=sc(10), offset=(0, sc(4)))
+    elif cfg.get("single_badge_on_top", False):
+        paste_soft_shadow(canvas, badge, (cx - pw // 2, cy_b - ph // 2), alpha_scale=0.16, blur=sc(10), offset=(0, sc(4)))
     draw_royal_identity_single(canvas, cx=cx, name=cfg["name"], province=cfg["province"])
     draw_social_pill(canvas, cx=cx, center_y=sc(1364), pill_w=sc(870), pill_h=sc(58))
 
