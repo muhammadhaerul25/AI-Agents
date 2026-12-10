@@ -927,14 +927,16 @@ def render_grid_3x1(cfg: dict, out_dir: Path, include_photos: bool = True) -> Pa
     draw_social_pill(canvas, cx=cx_mid, center_y=sc(1335), pill_w=sc(920), pill_h=sc(64))
 
     final_rgb = canvas.convert("RGB")
-    suffix = "" if include_photos else "_No_Photo"
-    out_path = out_dir / f"{cfg['slug']}_Grid_3x1{suffix}_{W}x{H}.png"
-    final_rgb.save(out_path, "PNG")
-
     if include_photos:
-        tiles_dir = out_dir / "grid_3x1_tiles"
+        tiles_dir = out_dir / "01_Grid_3x1_Tiles"
+        prev_dir = out_dir / "03_Previews"
         tiles_dir.mkdir(parents=True, exist_ok=True)
-        for idx, label in enumerate(["tile_1_left", "tile_2_center", "tile_3_right"]):
+        prev_dir.mkdir(parents=True, exist_ok=True)
+
+        out_path = prev_dir / f"{cfg['slug']}_Grid_3x1_Panorama_{W}x{H}.png"
+        final_rgb.save(out_path, "PNG")
+
+        for idx, label in enumerate(["Tile_1_Left", "Tile_2_Center", "Tile_3_Right"]):
             tile = final_rgb.crop((idx * TW, 0, (idx + 1) * TW, H))
             tile.save(tiles_dir / f"{cfg['slug']}_{label}_{TW}x{H}.png", "PNG")
 
@@ -943,7 +945,12 @@ def render_grid_3x1(cfg: dict, out_dir: Path, include_photos: bool = True) -> Pa
         for gx in (TW, TW * 2):
             for gy in range(0, H, sc(28)):
                 gd.line([(gx, gy), (gx, min(H, gy + sc(14)))], fill=(215, 25, 32), width=sc(3))
-        guide.save(out_dir / f"{cfg['slug']}_Grid_3x1_Tile_Guides.png", "PNG")
+        guide.save(prev_dir / f"{cfg['slug']}_Grid_3x1_Tile_Guides.png", "PNG")
+    else:
+        tpl_dir = out_dir / "04_Templates_No_Photo"
+        tpl_dir.mkdir(parents=True, exist_ok=True)
+        out_path = tpl_dir / f"{cfg['slug']}_Grid_3x1_No_Photo_{W}x{H}.png"
+        final_rgb.save(out_path, "PNG")
 
     print("Saved Grid 3x1:", out_path)
     return out_path
@@ -1120,8 +1127,14 @@ def render_single_feed(
     draw_royal_identity_single(canvas, cx=cx, name=cfg["name"], province=cfg["province"])
     draw_social_pill(canvas, cx=cx, center_y=sc(1364), pill_w=sc(870), pill_h=sc(58))
 
-    suffix = name_suffix if name_suffix else ("" if include_photo else "_No_Photo")
-    out_path = out_dir / f"{cfg['slug']}_Single_Feed{suffix}_{W}x{H}.png"
+    if include_photo:
+        sub_dir = out_dir / "02_Single_Feed"
+        suffix = name_suffix if name_suffix else "_Adat"
+    else:
+        sub_dir = out_dir / "04_Templates_No_Photo"
+        suffix = "_No_Photo"
+    sub_dir.mkdir(parents=True, exist_ok=True)
+    out_path = sub_dir / f"{cfg['slug']}_Single_Feed{suffix}_{W}x{H}.png"
     canvas.convert("RGB").save(out_path, "PNG")
     print("Saved Single Feed:", out_path)
     return out_path
@@ -1137,7 +1150,7 @@ def main():
         raise SystemExit(f"Unknown delegate id '{args.id}'. Available: {list(all_cfg.keys())}")
 
     cfg = all_cfg[args.id]
-    out_dir = BASE_DIR / "outputs" / cfg["slug"]
+    out_dir = BASE_DIR / "outputs" / "01_Delegates" / cfg["slug"]
     out_dir.mkdir(parents=True, exist_ok=True)
 
     render_grid_3x1(cfg, out_dir, include_photos=True)

@@ -18,18 +18,17 @@ AI-Agents-Pressmed/
 ├── 02_Guardians_of_Nusantara/            # Workspace produksi 2× Ultra-HD "The Guardians of Nusantara"
 │   ├── MASTER_STANDARD.md                # Standar baku final (Grid 3x1 6480×2880 & Single Feed 2160×2880)
 │   ├── DELEGATE_PRODUCTION_TEMPLATE.md   # Template Male/Female + checklist onboarding delegasi baru
+│   ├── COHORT_ROSTER.md                  # Roster 20 delegasi, spesies Latin & status produksi
 │   ├── render_delegate.py                # Engine renderer 2× Ultra-HD per delegasi
 │   ├── config/delegates.json             # Konfigurasi delegasi, spesies Latin, backdrop & posisi foto
-│   ├── shared/                           # Aset bersama (fonts/, 12 active layers/, scripts/)
-│   ├── delegates/                        # 1 folder per delegasi: raw/, references/, assets/, scripts/
-│   │   ├── 05_Bengkulu_Suri_Aisyah/
-│   │   ├── 07_Lampung_Afifah_Rahmadini/
-│   │   ├── 08_Jakarta_Bintang_Akbar/
-│   │   ├── 16_West_Sulawesi_Muhammad_Haerul/
-│   │   ├── 17_South_Sulawesi_Khodijah/
-│   │   └── 18_Southeast_Sulawesi_Naufal/ # Foto mentah terantre di raw/
-│   ├── outputs/                          # Hub hasil akhir siap upload IG (Grid 3x1, Tiles & Single Feeds)
-│   └── _archive/                         # Arsip tersembunyi layer prototipe lama & referensi .tif
+│   ├── shared/                           # Aset bersama (fonts/, layers/, scripts/)
+│   ├── tour_poster/                      # Engine & peta Virtual Tour Poster (Feed & Story)
+│   ├── delegates/                        # Folder produksi per delegasi (raw/, references/, assets/, scripts/)
+│   ├── incoming_raw/                     # Antrean foto mentah delegasi yang belum diproduksi (urut 01–20)
+│   ├── outputs/                          # ⭐ Hub hasil akhir siap upload IG (lihat outputs/README.md)
+│   │   ├── 00_Campaign_Posters/          # Poster kampanye utama (Virtual Tour Feed & Story)
+│   │   └── 01_Delegates/<slug>/          # 01_Grid_3x1_Tiles · 02_Single_Feed · 03_Previews · 04_Templates_No_Photo
+│   └── _archive/                         # Arsip layer prototipe lama & referensi .tif
 │
 └── 03_Video_Audio_Profile/               # Proyek video & audio profil budaya Polewali Mandar
     ├── Footage/                          # Video proyek utama (lokal, gitignored)

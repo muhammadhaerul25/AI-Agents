@@ -2,16 +2,16 @@
 ## Male vs. Female Consistency Cross-Check, Improvement Notes & Delegate Production Template
 
 **Reference Benchmarks Verified:**
-- **Female Master (`bengkulu`):** `05_Bengkulu_Suri_Aisyah` · Flora Edition (*Rafflesia arnoldii*)
-- **Female Benchmark #2 (`lampung`):** `07_Lampung_Afifah_Rahmadini` · Flora Edition (*Mirabilis jalapa*)
-- **Male Master (`sulbar`):** `16_West_Sulawesi_Muhammad_Haerul` · Fauna Edition (*Macrocephalon maleo*) & **Male Benchmark #2 (`jakarta`):** `08_Jakarta_Bintang_Akbar` (*Haliastur indus*)
+- **Female Master (`bengkulu`):** `16_Bengkulu_Suri_Aisyah` · Flora Edition (*Rafflesia arnoldii*)
+- **Female Benchmark #2 (`lampung`):** `14_Lampung_Afifah_Rahmadini` · Flora Edition (*Mirabilis jalapa*)
+- **Male Master (`sulbar`):** `06_West_Sulawesi_Muhammad_Haerul` · Fauna Edition (*Macrocephalon maleo*) & **Male Benchmark #2 (`jakarta`):** `13_Jakarta_Bintang_Akbar` (*Haliastur indus*)
 - **Engine & Config:** [render_delegate.py](render_delegate.py) · [delegates.json](config/delegates.json) · [build_vector_waves.py](shared/scripts/build_vector_waves.py)
 
 ---
 
 ## 1. Cross-Check Consistency: Female (`bengkulu`) vs. Male (`sulbar`)
 
-| Aspect | Female (`05_Bengkulu_Suri_Aisyah`) | Male (`16_West_Sulawesi_Muhammad_Haerul`) | Status |
+| Aspect | Female (`16_Bengkulu_Suri_Aisyah`) | Male (`06_West_Sulawesi_Muhammad_Haerul`) | Status |
 | :--- | :--- | :--- | :---: |
 | **Canvas & Exports** | 2× Ultra-HD (`6480×2880` Grid, 3× `2160×2880` Tiles, `2160×2880` Single Feed Adat/Batik/No_Photo) | Identical dimensions & 9 output files | ✅ Consistent |
 | **Official Header & Title** | `Kemenpora` + `SSEAYP` + `Garuda 50` + `Bebas Neue` title + `Montserrat` subtitle | Identical sizes, y-positions, and Gold `#D9A441` accents | ✅ Consistent |
@@ -44,7 +44,7 @@
 
 | Element | Fixed Asset / Rule |
 | :--- | :--- |
-| **Output Sizes** | `Grid_3x1`: `6480×2880` · 3 IG Tiles: `2160×2880` each · `Single_Feed`: `2160×2880` (`Utama`, `_Batik`, `_No_Photo`) |
+| **Output Sizes** | `01_Grid_3x1_Tiles` (`2160×2880` × 3) · `02_Single_Feed` (`_Adat`, `_Batik`, `2160×2880`) · `03_Previews` (`Panorama 6480×2880`, `Tile_Guides`) · `04_Templates_No_Photo` (`Grid_3x1`, `Single_Feed`) |
 | **Top Logos** | `logo_kemenpora_horizontal.png`, `logo_sseayp_indonesia.png`, `logo_garuda50_vertical.png` (`top_y=36`) |
 | **Title & Subtitle** | `Bebas Neue` (`THE GUARDIANS OF NUSANTARA`) + Gold lines + `Montserrat-500` (`50th Ship... 2027`) |
 | **Corner Wings** | `shared/layers/garuda_wing_corner.png` (mirrored top-left & top-right corners on both Grid & Single Feed) |
@@ -169,7 +169,7 @@
    - Feathered `2200 px` Landmark (`Batik`) & centered Culture (`Adat`) backdrops (no night shadows/occlusions),
    - Plumb-straightened Wastra ribbon (`1360×164`) + matching diagonal `1560×1280` Deep Navy watermark.
 3. **Register in `config/delegates.json`** using **Template 1 (Female)** or **Template 2 (Male)**.
-4. **Render to `outputs/<slug>/` & Inspect `Tile_Guides` + `Single_Feed` + `_Batik`:**
+4. **Render to `outputs/01_Delegates/<slug>/` & Inspect `03_Previews/Tile_Guides` + `02_Single_Feed` (`_Adat` & `_Batik`):**
    ```powershell
    python 02_Guardians_of_Nusantara/render_delegate.py --id <prov_id>
    ```

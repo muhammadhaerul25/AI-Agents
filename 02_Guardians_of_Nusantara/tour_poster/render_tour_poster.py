@@ -4,8 +4,8 @@ Bespoke Editorial Print & Fine-Art Cartography Edition
 100% aligned with Brand Guideline Garuda 50 CIPY SSEAYP 2027 & Master Standard v2.
 
 Outputs (native 2x Ultra-HD):
-  1. outputs/Tour_Poster/The_Guardians_of_Nusantara_Tour_Feed_2160x2880.png   (3:4 IG Feed)
-  2. outputs/Tour_Poster/The_Guardians_of_Nusantara_Tour_Story_2160x3840.png  (9:16 IG Story)
+  1. outputs/00_Campaign_Posters/The_Guardians_of_Nusantara_Tour_Feed_2160x2880.png   (3:4 IG Feed)
+  2. outputs/00_Campaign_Posters/The_Guardians_of_Nusantara_Tour_Story_2160x3840.png  (9:16 IG Story)
 """
 
 import math
@@ -42,7 +42,7 @@ from render_delegate import (  # noqa: E402
 
 TOUR_DIR = Path(__file__).resolve().parent
 MAP_SRC = TOUR_DIR / "assets" / "indonesia_location_map.png"
-OUT_DIR = BASE_DIR / "outputs" / "Tour_Poster"
+OUT_DIR = BASE_DIR / "outputs" / "00_Campaign_Posters"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 S = 2  # Native 2x Ultra-HD

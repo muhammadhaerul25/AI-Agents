@@ -1,47 +1,43 @@
 # COHORT ROSTER — **THE GUARDIANS OF NUSANTARA** (Garuda 50 CIPY SSEAYP 2027)
 
-Master tracker untuk seluruh **20 Delegasi Indonesia** (10 Male / *Wildlife Guardian* & 10 Female / *Botanical Guardian*), lengkap dengan penamaan **Latin Binomial Resmi** (`Genus species`), nama provinsi **Proper English**, catatan botani/zoologi khusus, dan status produksi.
+Master tracker untuk seluruh **20 Delegasi Indonesia** (10 Male / *Wildlife Guardian* & 10 Female / *Botanical Guardian*), disusun **sesuai urutan resmi jadwal publikasi (`01–20`, 10–15 Desember 2026, Timur → Barat)** yang sama dengan Virtual Tour Poster (`tour_poster/render_tour_poster.py`).
 
 Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [DELEGATE_PRODUCTION_TEMPLATE.md](DELEGATE_PRODUCTION_TEMPLATE.md) · Registry: [config/delegates.json](config/delegates.json).
 
 ---
 
-## Male Delegates — `WILDLIFE GUARDIAN` (Fauna Edition)
+## Official Publication Schedule & Production Tracker (`01–20`)
 
-| # | Name | Province (English) | Local / Common Name | Latin Scientific Name | Folder / ID | Status |
-| :- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Muhammad Haerul** (El) | West Sulawesi | Maleo Senkawor | *Macrocephalon maleo* | `16_West_Sulawesi_Muhammad_Haerul` (`sulbar`) | ✅ Master v2 (2×) |
-| 2 | **Bintang Akbar** (Bintang) | Jakarta | Elang Bondol | *Haliastur indus* | `08_Jakarta_Bintang_Akbar` (`jakarta`) | ✅ Master v2 (2×) |
-| 3 | **La Ode Naufal** | Southeast Sulawesi | Anoa | *Bubalus quarlesi* | `18_Southeast_Sulawesi_Naufal` (`sultra`) | ✅ Master v2 (2×) |
-| 4 | **Ricky Mushoffa** | Banten | Badak Jawa | *Rhinoceros sondaicus* | — | ⏳ Pending raw photos |
-| 5 | **Fiki Andriansah** | East Java | Jalak Lawu | *Turdus poliocephalus* | — | ⏳ Pending raw photos |
-| 6 | **Abdullah Antoni** | Aceh | Gajah Sumatera | *Elephas maximus sumatranus* | — | ⏳ Pending raw photos |
-| 7 | **Ainal Yusri** | North Sumatra | Orangutan Sumatera | *Pongo abelii* | — | ⏳ Pending raw photos |
-| 8 | **Awrel Chendion** | Riau Islands | Kekah Natuna | *Presbytis natunae* | — | ⏳ Pending raw photos |
-| 9 | **Gastin Gabriel** | South Kalimantan | Enggang Badak | *Buceros rhinoceros* | — | ⏳ Pending raw photos |
-| 10 | **HZ Akbar** | Jambi | Harimau Sumatera | *Panthera tigris sumatrae* | — | ⏳ Pending raw photos |
-
----
-
-## Female Delegates — `BOTANICAL GUARDIAN` (Flora Edition)
-
-| # | Name | Province (English) | Local / Common Name | Latin Scientific Name | Notes | Folder / ID | Status |
-| :- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Suri Aisyah** (Suri) | Bengkulu | Padma Raksasa | *Rafflesia arnoldii* | — | `05_Bengkulu_Suri_Aisyah` (`bengkulu`) | ✅ Master v2 (2×) |
-| 2 | **Afifah Rahmadini** (Afifah) | Lampung | Bunga Ashar | *Mirabilis jalapa* | — | `07_Lampung_Afifah_Rahmadini` (`lampung`) | ✅ Master v2 (2×) |
-| 3 | **Khodijah** | South Sulawesi | Pohon Lontar / Tala' / Siwalan | *Borassus flabellifer* | — | `17_South_Sulawesi_Khodijah` (`sulsel`) | ✅ Master v2 (2×) |
-| 4 | **Avillia Yufensi** | Central Kalimantan | Hoya Bukit Raya | *Hoya bukitrayaensis* | — | — | ⏳ Pending raw photos |
-| 5 | **Hafizhatunnisa** | East Kalimantan | Anggrek Hitam | *Coelogyne pandurata* | **IMPORTANT:** Sepals/petals are **vivid apple-green** with black/dark maroon markings on the lip (*bukan bunga hitam polos*) | — | ⏳ Pending raw photos |
-| 6 | **Putu Elsy** | East Nusa Tenggara | Pohon Flamboyan | *Delonix regia* | 1880 Blanco *Flora de Filipinas* botanical plate | `14_East_Nusa_Tenggara_Ecy` (`ntt`) | ✅ Master v2 (2×) |
-| 7 | **Jesica Wambrauw** | Papua | Matoa | *Pometia pinnata* | Official provincial flora of Papua (Kepmendagri No. 48/1989) | `20_Papua_Jesica_Wambrauw` (`papua`) | ✅ Master v2 (2×) |
-| 8 | **Nadia Idris** | North Maluku | Cengkih | *Syzygium aromaticum* | 19th-c BHL Medical Botany Plate XXXVII (official flora of North Maluku) | `19_North_Maluku_Nadia` (`malut`) | ✅ Master v2 (2×) |
-| 9 | **Giany Fadia** | West Java | *TBD* | *TBD* | — | — | ⏳ Pending raw photos |
-| 10 | **Andini Zsa** | South Sumatra | *TBD* | *TBD* | — | — | ⏳ Pending raw photos |
+| Post # | Schedule (Dec 2026) | Edition | Name | Province (English) | Guardian Species (Latin) | Folder / ID | Status |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **01** | Thu 10 · Midday (WIT) | Flora (F) | **Jesica Wambrauw** | Papua | Matoa (*Pometia pinnata*) | `01_Papua_Jesica_Wambrauw` (`papua`) | ✅ Master v2 (2×) |
+| **02** | Thu 10 · Evening (WIT) | Flora (F) | **Nadia Idris** | North Maluku | Cengkih (*Syzygium aromaticum*) | `02_North_Maluku_Nadia` (`malut`) | ✅ Master v2 (2×) |
+| **03** | Thu 10 · Evening (WITA) | Flora (F) | **Putu Elsy** (Ecy) | East Nusa Tenggara | Flamboyan (*Delonix regia*) | `03_East_Nusa_Tenggara_Ecy` (`ntt`) | ✅ Master v2 (2×) |
+| **04** | Fri 11 · Morning (WITA) | Flora (F) | **Khodijah** | South Sulawesi | Pohon Lontar (*Borassus flabellifer*) | `04_South_Sulawesi_Khodijah` (`sulsel`) | ✅ Master v2 (2×) |
+| **05** | Fri 11 · Midday (WITA) | Fauna (M) | **La Ode Naufal** | Southeast Sulawesi | Anoa (*Bubalus quarlesi*) | `05_Southeast_Sulawesi_Naufal` (`sultra`) | ✅ Master v2 (2×) |
+| **06** | Fri 11 · Evening (WITA) | Fauna (M) | **Muhammad Haerul** (El) | West Sulawesi | Maleo Senkawor (*Macrocephalon maleo*) | `06_West_Sulawesi_Muhammad_Haerul` (`sulbar`) | ✅ Master v2 (2×) |
+| **07** | Sat 12 · Morning (WITA) | Fauna (M) | **Gastin Gabriel** | South Kalimantan | Enggang Badak (*Buceros rhinoceros*) | `07_South_Kalimantan_Gastin_Gabriel` | 🔨 Assets WIP |
+| **08** | Sat 12 · Midday (WITA) | Flora (F) | **Hafizhatunnisa** | East Kalimantan | Anggrek Hitam (*Coelogyne pandurata*) | `incoming_raw/08_East_Kalimantan_Hafizhatunnisa` | 📥 Raw photos received |
+| **09** | Sat 12 · Evening (WIB) | Flora (F) | **Avillia Yufensi** | Central Kalimantan | Hoya Bukit Raya (*Hoya bukitrayaensis*) | `incoming_raw/09_Central_Kalimantan_Avillia_Yufensi` | 📥 Raw photos received |
+| **10** | Sun 13 · Morning (WIB) | Fauna (M) | **Fiki Andriansah** | East Java | Jalak Lawu (*Turdus poliocephalus*) | `incoming_raw/10_East_Java_Fiki_Andriansah` | 📥 Raw photos received |
+| **11** | Sun 13 · Midday (WIB) | Flora (F) | **Giany Fadia** | West Java | *TBD* | `incoming_raw/11_West_Java_Giany_Fadia` | 📥 Raw photos received |
+| **12** | Sun 13 · Afternoon (WIB) | Fauna (M) | **Ricky Mushoffa** | Banten | Badak Jawa (*Rhinoceros sondaicus*) | `incoming_raw/12_Banten_Ricky_Mushoffa` | 📥 Raw photos received |
+| **13** | Sun 13 · Evening (WIB) | Fauna (M) | **Bintang Akbar** | Jakarta | Elang Bondol (*Haliastur indus*) | `13_Jakarta_Bintang_Akbar` (`jakarta`) | ✅ Master v2 (2×) |
+| **14** | Mon 14 · Morning (WIB) | Flora (F) | **Afifah Rahmadini** | Lampung | Bunga Ashar (*Mirabilis jalapa*) | `14_Lampung_Afifah_Rahmadini` (`lampung`) | ✅ Master v2 (2×) |
+| **15** | Mon 14 · Midday (WIB) | Flora (F) | **Andini Zsa** | South Sumatra | *TBD* | `incoming_raw/15_South_Sumatra_Andini_Zsa` | 📥 Raw photos received |
+| **16** | Mon 14 · Evening (WIB) | Flora (F) | **Suri Aisyah** (Suri) | Bengkulu | Padma Raksasa (*Rafflesia arnoldii*) | `16_Bengkulu_Suri_Aisyah` (`bengkulu`) | ✅ Master v2 (2×) |
+| **17** | Tue 15 · Morning (WIB) | Fauna (M) | **HZ Akbar** | Jambi | Harimau Sumatera (*Panthera tigris sumatrae*) | `17_Jambi_HZ_Akbar` *(planned)* | ⏳ Pending raw photos |
+| **18** | Tue 15 · Midday (WIB) | Fauna (M) | **Awrel Chendion** | Riau Islands | Kekah Natuna (*Presbytis natunae*) | `incoming_raw/18_Riau_Islands_Awrel_Chendion` | 📥 Raw photos received |
+| **19** | Tue 15 · Afternoon (WIB) | Fauna (M) | **Ainal Yusri** | North Sumatra | Orangutan Sumatera (*Pongo abelii*) | `19_North_Sumatra_Ainal_Yusri` *(planned)* | ⏳ Pending raw photos |
+| **20** | Tue 15 · Evening (WIB) | Fauna (M) | **Abdullah Antoni** | Aceh | Gajah Sumatera (*Elephas maximus sumatranus*) | `incoming_raw/20_Aceh_Abdullah_Antoni` | 📥 Raw photos received |
 
 ---
 
 ## Key Botanical / Zoological Accuracy Rules
 1. **Binomial Capitalization:** Always `Genus species` (`Rafflesia arnoldii`, `Rhinoceros sondaicus`, `Hoya bukitrayaensis`) — capitalized genus, lowercase species epithet.
 2. **Hafizha (*Coelogyne pandurata*):** Must display authentic **bright lime/apple-green petals** with dark velvety black/purple labellum markings — reject any dark/gothic all-black AI distortions.
-3. **Ainal (*Orangutan*):** Confirm exact province before sourcing visual plate/photo (*Pongo abelii* for Aceh/North Sumatra, *Pongo tapanuliensis* for Tapanuli, or *Pongo pygmaeus* for Kalimantan).
+3. **Ainal (*Orangutan*):** Confirm exact province before sourcing visual plate/photo (*Pongo abelii* for North Sumatra/Aceh, *Pongo tapanuliensis* for Tapanuli, or *Pongo pygmaeus* for Kalimantan).
 4. **Fiki (*Jalak Lawu*):** Taxonomically Mountain Thrush (*Turdus poliocephalus*, Lawu subspecies *T. p. stresemanni*).
+5. **Putu Elsy (*Delonix regia*):** 1880 Blanco *Flora de Filipinas* botanical plate.
+6. **Nadia Idris (*Syzygium aromaticum*):** 19th-c. BHL Medical Botany Plate XXXVII (official flora of North Maluku).
+7. **Jesica Wambrauw (*Pometia pinnata*):** Official provincial flora of Papua (Kepmendagri No. 48/1989).
