@@ -554,23 +554,30 @@ def draw_royal_identity_grid(canvas: Image.Image, cx: int, name: str, province: 
     paste_soft_shadow(canvas, rib, (cx - pw // 2, sc(976)), alpha_scale=0.22, blur=sc(10), offset=(0, sc(5)))
 
     d = ImageDraw.Draw(canvas)
-    f_species = font("PlayfairDisplay-Italic-700.ttf", sc(40))
+    sp_sz = 40
+    f_species = font("PlayfairDisplay-Italic-700.ttf", sc(sp_sz))
     sb = d.textbbox((0, 0), species, font=f_species)
     sw, sh = sb[2] - sb[0], sb[3] - sb[1]
+    while sw > sc(760) and sp_sz > 26:
+        sp_sz -= 2
+        f_species = font("PlayfairDisplay-Italic-700.ttf", sc(sp_sz))
+        sb = d.textbbox((0, 0), species, font=f_species)
+        sw, sh = sb[2] - sb[0], sb[3] - sb[1]
     sx = cx - sw // 2
-    sy = sc(1066)
+    sy = sc(1066) + (sc(40 - sp_sz) // 3)
     d.text((sx - sb[0], sy - sb[1]), species, font=f_species, fill=NAVY)
     line_y = sy + sh // 2 + sc(2)
-    d.line([(sx - sc(92), line_y), (sx - sc(24), line_y)], fill=GOLD, width=sc(3))
-    d.line([(sx + sw + sc(24), line_y), (sx + sw + sc(92), line_y)], fill=GOLD, width=sc(3))
+    wing_len = sc(92) if sw <= sc(680) else sc(56)
+    d.line([(sx - wing_len, line_y), (sx - sc(24), line_y)], fill=GOLD, width=sc(3))
+    d.line([(sx + sw + sc(24), line_y), (sx + sw + wing_len, line_y)], fill=GOLD, width=sc(3))
     for dx in (sx - sc(15), sx + sw + sc(15)):
         d.polygon([(dx, line_y - sc(5)), (dx + sc(5), line_y), (dx, line_y + sc(5)), (dx - sc(5), line_y)], fill=RED_DEEP)
 
 
-def draw_royal_identity_single(canvas: Image.Image, cx: int, name: str, province: str):
+def draw_royal_identity_single(canvas: Image.Image, cx: int, name: str, province: str, y_offset: int = 0):
     """Single Feed Royal Serif Crest Card + Embossed Crimson-Gold Ribbon with soft dark-navy contrast cushion."""
     cushion = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(cushion).ellipse([cx - sc(310), sc(1062), cx + sc(310), sc(1262)], fill=(14, 38, 62, 68))
+    ImageDraw.Draw(cushion).ellipse([cx - sc(310), sc(1062) + y_offset, cx + sc(310), sc(1262) + y_offset], fill=(14, 38, 62, 68))
     cushion = cushion.filter(ImageFilter.GaussianBlur(sc(42)))
     canvas.alpha_composite(cushion)
 
@@ -586,7 +593,7 @@ def draw_royal_identity_single(canvas: Image.Image, cx: int, name: str, province
     pd.rounded_rectangle([sc(6), sc(6), nw - 1 - sc(6), nh - 1 - sc(6)], radius=sc(12), outline=(18, 59, 93, 55), width=max(1, S))
     _, nth = _cap_bbox_metrics(pd, name.upper(), f_name)
     draw_tracked_text(pd, nw // 2, round((nh - nth) / 2.0), name.upper(), f_name, NAVY, tracking=3.5 * S)
-    paste_soft_shadow(canvas, plaque, (cx - nw // 2, sc(1094)), alpha_scale=0.24, blur=sc(14), offset=(0, sc(6)))
+    paste_soft_shadow(canvas, plaque, (cx - nw // 2, sc(1094) + y_offset), alpha_scale=0.24, blur=sc(14), offset=(0, sc(6)))
 
     f_prov = font("Montserrat-700.ttf", sc(24))
     prov_txt = province.upper()
@@ -598,7 +605,7 @@ def draw_royal_identity_single(canvas: Image.Image, cx: int, name: str, province
     rd_d = ImageDraw.Draw(rib)
     _, pth = _cap_bbox_metrics(rd_d, prov_txt, f_prov)
     draw_tracked_text(rd_d, pw // 2, round((ph - pth) / 2.0), prov_txt, f_prov, WHITE, tracking=6.0 * S)
-    paste_soft_shadow(canvas, rib, (cx - pw // 2, sc(1192)), alpha_scale=0.24, blur=sc(10), offset=(0, sc(4)))
+    paste_soft_shadow(canvas, rib, (cx - pw // 2, sc(1192) + y_offset), alpha_scale=0.24, blur=sc(10), offset=(0, sc(4)))
 
 
 def draw_social_pill(
@@ -1044,8 +1051,9 @@ def render_single_feed(
             sub_size=sc(19),
         )
 
-    f_ed = font("Montserrat-700.ttf", sc(16))
-    f_sp = font("PlayfairDisplay-Italic-700.ttf", sc(24))
+    ed_sz, sp_b_sz = 16, 24
+    f_ed = font("Montserrat-700.ttf", sc(ed_sz))
+    f_sp = font("PlayfairDisplay-Italic-700.ttf", sc(sp_b_sz))
     role_lbl = "BOTANICAL GUARDIAN" if is_flora else "WILDLIFE GUARDIAN"
     sp_lbl = cfg.get("guardian_subtitle", cfg["guardian_badge"].split("•")[-1].strip())
     d = ImageDraw.Draw(canvas)
@@ -1055,6 +1063,17 @@ def render_single_feed(
     w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
     gap = sc(30)
     total_w = w1 + gap + w2
+    while total_w + sc(62) > sc(940) and sp_b_sz > 16:
+        sp_b_sz -= 1
+        ed_sz = max(13, int(round(sp_b_sz * 16 / 24)))
+        f_ed = font("Montserrat-700.ttf", sc(ed_sz))
+        f_sp = font("PlayfairDisplay-Italic-700.ttf", sc(sp_b_sz))
+        b1 = d.textbbox((0, 0), role_lbl, font=f_ed)
+        b2 = d.textbbox((0, 0), sp_lbl, font=f_sp)
+        w1, h1 = b1[2] - b1[0], b1[3] - b1[1]
+        w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
+        gap = sc(24)
+        total_w = w1 + gap + w2
     pw, ph = total_w + sc(62), sc(44)
     cy_b = sc(304)
 
@@ -1140,9 +1159,129 @@ def render_single_feed(
     return out_path
 
 
+def render_reels_cover_9x16(tile_2_rgb: Image.Image, cfg: dict, out_dir: Path) -> Path:
+    """
+    Build a native 9:16 (2160 x 3840, 2x Ultra-HD) Instagram Reels Cover wrapping
+    Tile 2 Center (2160 x 2880, 3:4) in the EXACT vertical center (y = 480..3360,
+    bit-for-bit identical) so Instagram's 3:4 Profile Grid aligns 100% seamlessly with
+    Tile 1 Left and Tile 3 Right, while extending:
+      - Top (+480 px): seamless watercolor mist + subtle corner Wastra filigree (ZERO text above logos)
+      - Bottom (+480 px): seamless Deep Navy ocean continuation + faint gold Wastra + delicate wave echo.
+    """
+    RW, TH = tile_2_rgb.size    # 2160, 2880
+    RH = sc(1920)               # 3840 (exact 9:16)
+    PAD_TOP = (RH - TH) // 2    # 480
+    PAD_BOT = RH - TH - PAD_TOP # 480
+
+    # --- 1. TOP EXTENSION (y = 0..480): Seamless mist + subtle top corner Wastra (NO text above logos!) ---
+    top_row = tile_2_rgb.crop((0, 0, RW, 1))
+    top_base = top_row.resize((RW, PAD_TOP), Image.Resampling.NEAREST).convert("RGBA")
+    top_ivory = Image.new("RGBA", (RW, PAD_TOP), (252, 252, 254, 255))
+    top_ramp = Image.new("L", (1, PAD_TOP), 0)
+    trpx = top_ramp.load()
+    for y in range(PAD_TOP):
+        t = 1.0 - (y / max(1, PAD_TOP - 1))
+        trpx[0, y] = int(round(255 * 0.62 * (t * t)))
+    top_panel = Image.composite(top_ivory, top_base, top_ramp.resize((RW, PAD_TOP), Image.Resampling.NEAREST)).convert("RGBA")
+
+    tone = cfg.get("mist_tone", "warm_flora")
+    blush = Image.new("RGBA", (RW, PAD_TOP), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(blush)
+    if tone == "warm_flora":
+        bd.ellipse([-sc(80), -sc(90), sc(420), sc(180)], fill=(242, 214, 200, 62))
+        bd.ellipse([RW - sc(420), -sc(90), RW + sc(80), sc(180)], fill=(208, 226, 224, 58))
+    elif tone == "warm_fauna":
+        bd.ellipse([-sc(80), -sc(90), sc(420), sc(180)], fill=(196, 218, 234, 62))
+        bd.ellipse([RW - sc(420), -sc(90), RW + sc(80), sc(180)], fill=(240, 212, 192, 58))
+    else:
+        bd.ellipse([-sc(80), -sc(90), sc(420), sc(180)], fill=(240, 222, 212, 56))
+        bd.ellipse([RW - sc(420), -sc(90), RW + sc(80), sc(180)], fill=(208, 228, 218, 58))
+    blush = blush.filter(ImageFilter.GaussianBlur(sc(55)))
+    blush_fade = Image.new("L", (1, PAD_TOP), 255)
+    bfpx = blush_fade.load()
+    fade_start = int(PAD_TOP * 0.45)
+    for y in range(fade_start, PAD_TOP):
+        t = (y - fade_start) / max(1, PAD_TOP - 1 - fade_start)
+        s = t * t * (3.0 - 2.0 * t)
+        bfpx[0, y] = int(round(255 * (1.0 - s)))
+    blush.putalpha(ImageChops.multiply(blush.split()[3], blush_fade.resize((RW, PAD_TOP), Image.Resampling.NEAREST)))
+    top_panel.alpha_composite(blush)
+
+    if cfg.get("wastra_watermark"):
+        wm_raw = load_img(cfg["wastra_watermark"])
+        wm_top = set_opacity(ImageOps.flip(resize_w(wm_raw, sc(460))), 0.13)
+        wm_layer = Image.new("RGBA", (RW, PAD_TOP), (0, 0, 0, 0))
+        wm_layer.alpha_composite(wm_top, (sc(-105), sc(-110)))
+        wm_layer.alpha_composite(ImageOps.mirror(wm_top), (RW - wm_top.width + sc(105), sc(-110)))
+        wm_fade = Image.new("L", (1, PAD_TOP), 255)
+        wfpx = wm_fade.load()
+        w_start = int(PAD_TOP * 0.55)
+        for y in range(w_start, PAD_TOP):
+            t = (y - w_start) / max(1, PAD_TOP - 1 - w_start)
+            s = t * t * (3.0 - 2.0 * t)
+            wfpx[0, y] = int(round(255 * (1.0 - s)))
+        wm_layer.putalpha(ImageChops.multiply(wm_layer.split()[3], wm_fade.resize((RW, PAD_TOP), Image.Resampling.NEAREST)))
+        top_panel.alpha_composite(wm_layer)
+
+    # --- 2. BOTTOM EXTENSION (y = 3360..3840): Seamless Deep Navy Ocean Continuation ---
+    bot_row = tile_2_rgb.crop((0, TH - 1, RW, TH))
+    bot_base = bot_row.resize((RW, PAD_BOT), Image.Resampling.NEAREST).convert("RGBA")
+    abyss = Image.new("RGBA", (RW, PAD_BOT), (7, 22, 38, 255))
+    bot_ramp = Image.new("L", (1, PAD_BOT), 0)
+    brpx = bot_ramp.load()
+    for y in range(PAD_BOT):
+        t = y / max(1, PAD_BOT - 1)
+        brpx[0, y] = int(round(255 * 0.78 * (t * t)))
+    bot_panel = Image.composite(abyss, bot_base, bot_ramp.resize((RW, PAD_BOT), Image.Resampling.NEAREST)).convert("RGBA")
+
+    if cfg.get("wastra_watermark"):
+        wm_raw = load_img(cfg["wastra_watermark"])
+        wm_alpha = wm_raw.split()[3]
+        wm_gold = Image.new("RGBA", wm_raw.size, (226, 198, 138, 255))
+        wm_gold.putalpha(wm_alpha)
+        wm_b = set_opacity(resize_w(wm_gold, sc(460)), 0.055)
+        wm_blayer = Image.new("RGBA", (RW, PAD_BOT), (0, 0, 0, 0))
+        wm_blayer.alpha_composite(wm_b, (sc(-95), PAD_BOT - wm_b.height + sc(105)))
+        wm_blayer.alpha_composite(ImageOps.mirror(wm_b), (RW - wm_b.width + sc(95), PAD_BOT - wm_b.height + sc(105)))
+        wb_fade = Image.new("L", (1, PAD_BOT), 255)
+        wbfpx = wb_fade.load()
+        for y in range(min(sc(65), PAD_BOT)):
+            t = y / max(1, sc(65) - 1)
+            wbfpx[0, y] = int(round(255 * (t * t * (3.0 - 2.0 * t))))
+        wm_blayer.putalpha(ImageChops.multiply(wm_blayer.split()[3], wb_fade.resize((RW, PAD_BOT), Image.Resampling.NEAREST)))
+        bot_panel.alpha_composite(wm_blayer)
+
+    wave_echo = Image.new("RGBA", (RW, PAD_BOT), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wave_echo)
+    pts_gold = []
+    pts_white = []
+    for x in range(0, RW + 1, sc(6)):
+        xn = x / max(1, RW)
+        pts_gold.append((x, sc(54) + sc(22) * math.sin(xn * math.pi * 1.45 - 0.35)))
+        pts_white.append((x, sc(74) + sc(18) * math.sin(xn * math.pi * 1.35 + 0.40)))
+    wd.line(pts_gold, fill=(217, 164, 65, 118), width=sc(2))
+    wd.line(pts_white, fill=(255, 255, 255, 42), width=max(1, sc(1.2)))
+    wave_echo = taper_horizontal_alpha(wave_echo, fade_right_ratio=0.14, fade_left_ratio=0.14)
+    bot_panel.alpha_composite(wave_echo)
+
+    # --- 3. ASSEMBLE FINAL 9:16 REELS COVER (Tile 2 Center pasted 1:1 verbatim in exact center!) ---
+    reels = Image.new("RGB", (RW, RH), (253, 253, 254))
+    reels.paste(top_panel.convert("RGB"), (0, 0))
+    reels.paste(bot_panel.convert("RGB"), (0, PAD_TOP + TH))
+    reels.paste(tile_2_rgb, (0, PAD_TOP))  # 100% bit-for-bit identical 3:4 center safe zone!
+
+    sub_dir = out_dir / "05_Reels_Cover_9x16"
+    sub_dir.mkdir(parents=True, exist_ok=True)
+    out_path = sub_dir / f"{cfg['slug']}_Reels_Cover_9x16_{RW}x{RH}.png"
+    reels.save(out_path, "PNG")
+    print("Saved Reels Cover 9:16:", out_path)
+    return out_path
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--id", required=True, help="Delegate key in config/delegates.json (e.g. bengkulu, sulbar)")
+    parser.add_argument("--reels-only", action="store_true", help="Build ONLY the 9:16 Reels Cover (2160x3840) from existing Tile 2 Center")
     args = parser.parse_args()
 
     all_cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
@@ -1153,12 +1292,20 @@ def main():
     out_dir = BASE_DIR / "outputs" / "01_Delegates" / cfg["slug"]
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    t2_path = out_dir / "01_Grid_3x1_Tiles" / f"{cfg['slug']}_Tile_2_Center_{sc(1080)}x{sc(1440)}.png"
+    if args.reels_only:
+        if not t2_path.exists():
+            render_grid_3x1(cfg, out_dir, include_photos=True)
+        render_reels_cover_9x16(Image.open(t2_path).convert("RGB"), cfg, out_dir)
+        return
+
     render_grid_3x1(cfg, out_dir, include_photos=True)
     render_grid_3x1(cfg, out_dir, include_photos=False)
     render_single_feed(cfg, out_dir, include_photo=True)
     if cfg.get("photo_single_alt"):
         render_single_feed(cfg, out_dir, include_photo=True, photo_override=cfg["photo_single_alt"], name_suffix="_Batik")
     render_single_feed(cfg, out_dir, include_photo=False)
+    render_reels_cover_9x16(Image.open(t2_path).convert("RGB"), cfg, out_dir)
     print(f"Done rendering all Master Standard v2 formats for {cfg['name']} ({cfg['province']}) in {out_dir}")
 
 

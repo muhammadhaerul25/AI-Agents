@@ -10,26 +10,26 @@ Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [D
 
 | Post # | Schedule (Dec 2026) | Edition | Name | Province (English) | Guardian Species (Latin) | Folder / ID | Status |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **01** | Thu 10 · Midday (WIT) | Flora (F) | **Jesica Wambrauw** | Papua | Matoa (*Pometia pinnata*) | `01_Papua_Jesica_Wambrauw` (`papua`) | ✅ Master v2 (2×) |
-| **02** | Thu 10 · Evening (WIT) | Flora (F) | **Nadia Idris** | North Maluku | Cengkih (*Syzygium aromaticum*) | `02_North_Maluku_Nadia` (`malut`) | ✅ Master v2 (2×) |
+| **01** | Thu 10 · Midday (WIT) | Flora (F) | **Jesica Wambrauw** | Papua | Anggrek Keriting (*Dendrobium schulleri*) | `01_Papua_Jesica_Wambrauw` (`papua`) | ✅ Master v2 (2×) |
+| **02** | Thu 10 · Evening (WIT) | Flora (F) | **Nadia Idris** | North Maluku | Cengkeh & Pala (*Syzygium aromaticum & Myristica fragrans*) | `02_North_Maluku_Nadia` (`malut`) | ✅ Master v2 (2×) |
 | **03** | Thu 10 · Evening (WITA) | Flora (F) | **Putu Elsy** (Ecy) | East Nusa Tenggara | Flamboyan (*Delonix regia*) | `03_East_Nusa_Tenggara_Ecy` (`ntt`) | ✅ Master v2 (2×) |
 | **04** | Fri 11 · Morning (WITA) | Flora (F) | **Khodijah** | South Sulawesi | Pohon Lontar (*Borassus flabellifer*) | `04_South_Sulawesi_Khodijah` (`sulsel`) | ✅ Master v2 (2×) |
 | **05** | Fri 11 · Midday (WITA) | Fauna (M) | **La Ode Naufal** | Southeast Sulawesi | Anoa (*Bubalus quarlesi*) | `05_Southeast_Sulawesi_Naufal` (`sultra`) | ✅ Master v2 (2×) |
 | **06** | Fri 11 · Evening (WITA) | Fauna (M) | **Muhammad Haerul** (El) | West Sulawesi | Maleo Senkawor (*Macrocephalon maleo*) | `06_West_Sulawesi_Muhammad_Haerul` (`sulbar`) | ✅ Master v2 (2×) |
-| **07** | Sat 12 · Morning (WITA) | Fauna (M) | **Gastin Gabriel** | South Kalimantan | Enggang Badak (*Buceros rhinoceros*) | `07_South_Kalimantan_Gastin_Gabriel` | 🔨 Assets WIP |
-| **08** | Sat 12 · Midday (WITA) | Flora (F) | **Hafizhatunnisa** | East Kalimantan | Anggrek Hitam (*Coelogyne pandurata*) | `incoming_raw/08_East_Kalimantan_Hafizhatunnisa` | 📥 Raw photos received |
-| **09** | Sat 12 · Evening (WIB) | Flora (F) | **Avillia Yufensi** | Central Kalimantan | Hoya Bukit Raya (*Hoya bukitrayaensis*) | `incoming_raw/09_Central_Kalimantan_Avillia_Yufensi` | 📥 Raw photos received |
-| **10** | Sun 13 · Morning (WIB) | Fauna (M) | **Fiki Andriansah** | East Java | Jalak Lawu (*Turdus poliocephalus*) | `incoming_raw/10_East_Java_Fiki_Andriansah` | 📥 Raw photos received |
-| **11** | Sun 13 · Midday (WIB) | Flora (F) | **Giany Fadia** | West Java | *TBD* | `incoming_raw/11_West_Java_Giany_Fadia` | 📥 Raw photos received |
-| **12** | Sun 13 · Afternoon (WIB) | Fauna (M) | **Ricky Mushoffa** | Banten | Badak Jawa (*Rhinoceros sondaicus*) | `incoming_raw/12_Banten_Ricky_Mushoffa` | 📥 Raw photos received |
+| **07** | Sat 12 · Morning (WITA) | Fauna (M) | **Gastin Gabriel** | South Kalimantan | Enggang Badak (*Buceros rhinoceros*) | `07_South_Kalimantan_Gastin_Gabriel` (`kalsel`) | ✅ Master v2 (2×) |
+| **08** | Sat 12 · Midday (WITA) | Flora (F) | **Hafizhatunnisa** | East Kalimantan | Anggrek Hitam (*Coelogyne pandurata*) | `08_East_Kalimantan_Hafizhatunnisa` (`kaltim`) | ✅ Master v2 (2×) |
+| **09** | Sat 12 · Evening (WIB) | Flora (F) | **Avillia Yufensi** | Central Kalimantan | Hoya Bukit Raya (*Hoya bukitrayaensis*) | `09_Central_Kalimantan_Avillia_Yufensi` (`kalteng`) | ✅ Master v2 (2×) |
+| **10** | Sun 13 · Morning (WIB) | Fauna (M) | **Fiki Andriansah** | East Java | Jalak Lawu (*Turdus poliocephalus*) | `10_East_Java_Fiki_Andriansah` (`jatim`) | ✅ Master v2 (2×) |
+| **11** | Sun 13 · Midday (WIB) | Flora (F) | **Giany Fadia** | West Java | Edelweiss Jawa (*Anaphalis javanica*) | `11_West_Java_Giany_Fadia` (`jabar`) | ✅ Master v2 (2×) |
+| **12** | Sun 13 · Afternoon (WIB) | Fauna (M) | **Ricky Mushoffa** | Banten | Badak Jawa (*Rhinoceros sondaicus*) | `12_Banten_Ricky_Mushoffa` (`banten`) | ✅ Master v2 (2×) |
 | **13** | Sun 13 · Evening (WIB) | Fauna (M) | **Bintang Akbar** | Jakarta | Elang Bondol (*Haliastur indus*) | `13_Jakarta_Bintang_Akbar` (`jakarta`) | ✅ Master v2 (2×) |
 | **14** | Mon 14 · Morning (WIB) | Flora (F) | **Afifah Rahmadini** | Lampung | Bunga Ashar (*Mirabilis jalapa*) | `14_Lampung_Afifah_Rahmadini` (`lampung`) | ✅ Master v2 (2×) |
-| **15** | Mon 14 · Midday (WIB) | Flora (F) | **Andini Zsa** | South Sumatra | *TBD* | `incoming_raw/15_South_Sumatra_Andini_Zsa` | 📥 Raw photos received |
+| **15** | Mon 14 · Midday (WIB) | Flora (F) | **Andini Zsa** | South Sumatra | Padma / Seroja (*Nelumbo nucifera*) | `15_South_Sumatra_Andini_Zsa` (`sumsel`) | ✅ Master v2 (2×) |
 | **16** | Mon 14 · Evening (WIB) | Flora (F) | **Suri Aisyah** (Suri) | Bengkulu | Padma Raksasa (*Rafflesia arnoldii*) | `16_Bengkulu_Suri_Aisyah` (`bengkulu`) | ✅ Master v2 (2×) |
-| **17** | Tue 15 · Morning (WIB) | Fauna (M) | **HZ Akbar** | Jambi | Harimau Sumatera (*Panthera tigris sumatrae*) | `17_Jambi_HZ_Akbar` *(planned)* | ⏳ Pending raw photos |
-| **18** | Tue 15 · Midday (WIB) | Fauna (M) | **Awrel Chendion** | Riau Islands | Kekah Natuna (*Presbytis natunae*) | `incoming_raw/18_Riau_Islands_Awrel_Chendion` | 📥 Raw photos received |
-| **19** | Tue 15 · Afternoon (WIB) | Fauna (M) | **Ainal Yusri** | North Sumatra | Orangutan Sumatera (*Pongo abelii*) | `19_North_Sumatra_Ainal_Yusri` *(planned)* | ⏳ Pending raw photos |
-| **20** | Tue 15 · Evening (WIB) | Fauna (M) | **Abdullah Antoni** | Aceh | Gajah Sumatera (*Elephas maximus sumatranus*) | `incoming_raw/20_Aceh_Abdullah_Antoni` | 📥 Raw photos received |
+| **17** | Tue 15 · Morning (WIB) | Fauna (M) | **Ridho Akbar. HZ** | Jambi | Harimau Sumatera (*Panthera tigris sumatrae*) | `17_Jambi_HZ_Akbar` *(planned)* | ⏳ Pending raw photos |
+| **18** | Tue 15 · Midday (WIB) | Fauna (M) | **Awrel Chendion** | Riau Islands | Kekah Natuna (*Presbytis natunae*) | `18_Riau_Islands_Awrel_Chendion` (`kepri`) | ✅ Master v2 (2×) |
+| **19** | Tue 15 · Afternoon (WIB) | Fauna (M) | **Ainal Yusri** | North Sumatra | Orangutan (*Pongo sp.*) | `19_North_Sumatra_Ainal_Yusri` *(planned)* | ⏳ Pending raw photos |
+| **20** | Tue 15 · Evening (WIB) | Fauna (M) | **Abdullah Antoni** | Aceh | Gajah Sumatera (*Elephas maximus sumatranus*) | `20_Aceh_Abdullah_Antoni` (`aceh`) | ✅ Master v2 (2×) |
 
 ---
 

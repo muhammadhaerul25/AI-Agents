@@ -68,17 +68,34 @@ def build_hornbill_hero() -> Image.Image:
     # Tail of hero hornbill sits lower-right (x: 0.72..0.95, y: 0.60..0.98)
     # Tail of mid/left hornbills sits lower-left (x: 0.14..0.44, y: 0.56..0.95)
     # Yellow beak/casque protected by saturation > 25, plus ivory tail tip guard
+    def _pt_in_poly(xf: float, yf: float, poly: list[tuple[float, float]]) -> bool:
+        inside = False
+        j = len(poly) - 1
+        for i in range(len(poly)):
+            xi, yi = poly[i]
+            xj, yj = poly[j]
+            if ((yi > yf) != (yj > yf)) and (xf < (xj - xi) * (yf - yi) / ((yj - yi) or 1e-9) + xi):
+                inside = not inside
+            j = i
+        return inside
+
+    # Tight angled tail polygon strictly inside the hero hornbill's white/black tail feathers (zero paper box!)
+    hero_tail_poly = [
+        (0.832, 0.61), (0.895, 0.61), (0.905, 0.74), (0.892, 0.84),
+        (0.875, 0.945), (0.822, 0.955), (0.808, 0.84), (0.818, 0.72),
+    ]
+    small_tail_poly = [
+        (0.28, 0.62), (0.36, 0.62), (0.35, 0.88), (0.27, 0.88),
+    ]
+
     def is_protected_bird(x: int, y: int) -> bool:
         xf, yf = x / w, y / h
-        # Large bird upper chest / beak / casque / body / white thigh / white tail base+tip
-        if 0.23 <= xf <= 0.94 and 0.08 <= yf <= 0.96:
-            # Allow paper flood only outside tight hull of birds+branch, never inside tail feathers
-            if 0.74 <= xf <= 0.94 and 0.62 <= yf <= 0.97:
-                return True  # Hero white tail + black band
-            if 0.56 <= xf <= 0.70 and 0.54 <= yf <= 0.70:
-                return True  # Hero white fluffy thigh
-            if 0.15 <= xf <= 0.42 and 0.58 <= yf <= 0.93:
-                return True  # Smaller hornbills white tail feathers
+        if _pt_in_poly(xf, yf, hero_tail_poly):
+            return True
+        if 0.56 <= xf <= 0.70 and 0.54 <= yf <= 0.68:
+            return True  # Hero white fluffy thigh
+        if _pt_in_poly(xf, yf, small_tail_poly):
+            return True  # Smaller hornbills white tail feathers
         return False
 
     visited = bytearray(w * h)
@@ -197,14 +214,20 @@ def build_kalsel_wastra_ribbon() -> Image.Image:
     """
     swatch = _prepare_banjar_sulam_swatch()
     h_tile = swatch.rotate(90, expand=True)
+    # Crop strictly to 5 exact diamond periods (period = 31 px -> 155 px) for phase-locked seamless tiling!
+    period_raw = 31
+    h_tile = h_tile.crop((18, 0, 18 + period_raw * 5, h_tile.height))
     tw, th = h_tile.size
 
     w_out, h_out = 1360, 164
     rib_w, rib_h = 1200, 120
-    tile_w = max(120, int(tw * rib_h / th))
+    scale = rib_h / th
+    period_px = max(24, int(round(period_raw * scale)))
+    tile_w = period_px * 5
     tile = h_tile.resize((tile_w, rib_h), Image.Resampling.LANCZOS).convert("RGBA")
 
-    blend_w = min(40, tile_w // 3)
+    # Crossfade across exactly 1 full diamond period so every diamond aligns 100% in phase!
+    blend_w = period_px
     band = Image.new("RGBA", (rib_w, rib_h), (0, 0, 0, 255))
 
     x_pos = 0
@@ -215,7 +238,8 @@ def build_kalsel_wastra_ribbon() -> Image.Image:
             am = Image.new("L", part.size, 255)
             ap = am.load()
             for bx in range(blend_w):
-                a_val = int(255 * bx / blend_w)
+                t = bx / max(1, blend_w - 1)
+                a_val = int(round(255 * (t * t * (3.0 - 2.0 * t))))
                 for by in range(rib_h):
                     ap[bx, by] = a_val
             part.putalpha(am)

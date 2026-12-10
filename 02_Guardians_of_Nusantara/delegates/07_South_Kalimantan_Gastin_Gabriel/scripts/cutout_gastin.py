@@ -153,8 +153,10 @@ def cutout_studio_full(
 
 def main():
     batik_polys = [
+        # Strictly inside face/glasses lenses
         [(0.465, 0.165), (0.550, 0.165), (0.545, 0.255), (0.470, 0.255)],
-        [(0.470, 0.275), (0.605, 0.275), (0.635, 0.720), (0.380, 0.720), (0.390, 0.275)],
+        # Tapered inside neck -> shoulder slope -> jacket interior (zero overhang beside neck!)
+        [(0.478, 0.275), (0.534, 0.275), (0.592, 0.355), (0.642, 0.425), (0.630, 0.720), (0.378, 0.720), (0.355, 0.425), (0.402, 0.355)],
     ]
     cutout_studio_full(
         RAW_DIR / "Foto Full Body - Gastin.png",
@@ -167,8 +169,10 @@ def main():
     )
 
     adat_polys = [
+        # Strictly inside face/glasses lenses
         [(0.460, 0.115), (0.545, 0.115), (0.542, 0.215), (0.464, 0.215)],
-        [(0.410, 0.245), (0.595, 0.245), (0.620, 0.760), (0.375, 0.760), (0.385, 0.245)],
+        # Tapered inside collar -> shoulder slope -> crimson velvet suit interior (zero overhang!)
+        [(0.468, 0.245), (0.532, 0.245), (0.598, 0.295), (0.642, 0.355), (0.620, 0.760), (0.375, 0.760), (0.350, 0.355), (0.396, 0.295)],
     ]
     cutout_studio_full(
         RAW_DIR / "Full Body - Gastin Gabriel J.png",
