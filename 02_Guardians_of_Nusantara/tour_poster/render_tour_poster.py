@@ -1020,7 +1020,7 @@ def render_tour_poster(format_name: str = "feed"):
         center_y=H - sc(84 if is_story else 56),
         pill_w=sc(870),
         pill_h=sc(58 if is_story else 52),
-        ig_handle="@cipysseayp2027",
+        ig_handle="@sseaypindonesia",
     )
 
     label = "Story" if is_story else "Feed"
