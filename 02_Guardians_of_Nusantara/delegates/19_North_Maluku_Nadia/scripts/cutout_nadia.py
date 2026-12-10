@@ -134,30 +134,42 @@ def cutout_nadia_batik(src_path: Path, out_path: Path, target_h: int = 3320) -> 
     return out
 
 
-def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3400) -> Image.Image:
+def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3800) -> Image.Image:
     full = ImageOps.exif_transpose(Image.open(src_path)).convert("RGB")
     fw, fh = full.size
-    crop = full.crop((int(fw * 0.16), int(fh * 0.08), int(fw * 0.84), fh))
-    work_h = 2000
+    # Full-body crop from above golden cunduk mentul hairpins down past bottom gown hem
+    crop = full.crop((int(fw * 0.22), int(fh * 0.14), int(fw * 0.80), int(fh * 0.96)))
+    work_h = 2200
     im = crop.resize((int(crop.width * work_h / crop.height), work_h), Image.Resampling.LANCZOS)
     w, h = im.size
     px = im.load()
 
-    # Protected interior core for Nadia's ivory-gold royal Ternate cape, lace sleeves, hands & skirt
+    # Protected interior core strictly inside Nadia's crown, face, ivory pearl cape, sleeves, hands & full flared gown
     core = Image.new("L", (w, h), 0)
     cd = ImageDraw.Draw(core)
     # Crown & face
-    cd.ellipse([int(w * 0.36), int(h * 0.14), int(w * 0.64), int(h * 0.36)], fill=255)
-    # Pearl cape, torso, sleeves, clasped hands & flared skirt (tight inside skirt contour on right!)
+    cd.ellipse([int(w * 0.41), int(h * 0.10), int(w * 0.57), int(h * 0.25)], fill=255)
+    # Pearl collar, full white-gold cape, torso, sleeves, clasped hands & full flared lace skirt
     cd.polygon([
-        (int(w * 0.33), int(h * 0.36)),
-        (int(w * 0.67), int(h * 0.36)),
-        (int(w * 0.72), int(h * 0.56)),
-        (int(w * 0.69), int(h * 0.72)),
-        (int(w * 0.72), h),
-        (int(w * 0.23), h),
-        (int(w * 0.27), int(h * 0.72)),
-        (int(w * 0.25), int(h * 0.50)),
+        (int(w * 0.42), int(h * 0.235)),
+        (int(w * 0.55), int(h * 0.235)),
+        (int(w * 0.65), int(h * 0.265)),
+        (int(w * 0.70), int(h * 0.295)),
+        (int(w * 0.71), int(h * 0.40)),
+        (int(w * 0.62), int(h * 0.47)),
+        (int(w * 0.67), int(h * 0.60)),
+        (int(w * 0.71), int(h * 0.72)),
+        (int(w * 0.77), int(h * 0.87)),
+        (int(w * 0.68), int(h * 0.92)),
+        (int(w * 0.48), int(h * 0.94)),
+        (int(w * 0.30), int(h * 0.92)),
+        (int(w * 0.21), int(h * 0.87)),
+        (int(w * 0.26), int(h * 0.72)),
+        (int(w * 0.30), int(h * 0.60)),
+        (int(w * 0.34), int(h * 0.47)),
+        (int(w * 0.25), int(h * 0.40)),
+        (int(w * 0.28), int(h * 0.295)),
+        (int(w * 0.33), int(h * 0.265)),
     ], fill=255)
     cpx = core.load()
 
@@ -168,17 +180,21 @@ def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3400) -> I
         lum = (r + g + b) / 3.0
         sat = max(r, g, b) - min(r, g, b)
         xf, yf = x / w, y / h
-        # Far lower-right outside skirt edge: remove slightly warmer shadow marble veins cleanly
-        if xf > 0.74 and yf > 0.60:
-            if sat <= 18 and (r - b) <= 9:
+        # Protect luminous pure-white pearl cape highlights on upper shoulders
+        if 0.235 <= yf <= 0.33 and 0.25 <= xf <= 0.74 and lum >= 208:
+            return False
+        # Cleanly remove warm-shadowed marble curtain drape fold on the lower-left outside her skirt
+        if yf >= 0.48 and xf <= 0.31:
+            if lum < 178 and sat <= 22 and (r - b) <= 17:
                 return True
-        # Keep vivid yellow feathers (r > b + 28, g > b + 20), warm ivory/gold/lace (r - b >= 4), dark black crown (lum < 72)
-        if lum < 78:
+        # Keep dark black velvet crown & dark jewelry details
+        if lum < 76:
             return False
-        if (r - b) >= 4 or (g - b) >= 8:
+        # Keep vivid yellow feathers, warm ivory/gold/champagne gown, skin & pearls (r - b >= 6 or g - b >= 9)
+        if (r - b) >= 6 or (g - b) >= 9:
             return False
-        # Cool grey-blue marble studio wall: b >= r - 2 and low saturation
-        if sat <= 24 and b >= r - 2:
+        # Cool grey-blue marble backdrop & white/cool studio floor
+        if sat <= 26 and (r - b) <= 5:
             return True
         return False
 
@@ -196,19 +212,23 @@ def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3400) -> I
 
     for x in range(w):
         seed(x, 0)
+        seed(x, h - 1)
     for y in range(h):
         seed(0, y)
         seed(w - 1, y)
-    for x in range(0, int(w * 0.18)):
-        seed(x, h - 1)
-    for x in range(int(w * 0.82), w):
-        seed(x, h - 1)
 
-    # Seed marble gaps between the golden hairpins (cunduk mentul) & yellow feathers at top of crown (y=6%..20%)
-    for y in range(int(h * 0.05), int(h * 0.20), 4):
-        for x in range(int(w * 0.30), int(w * 0.70), 4):
+    # Seed marble gaps between the golden hairpins (cunduk mentul) & yellow feathers at top of crown
+    for y in range(int(h * 0.03), int(h * 0.14), 3):
+        for x in range(int(w * 0.34), int(w * 0.66), 3):
             r, g, b = px[x, y]
-            if b >= r + 1 and (max(r, g, b) - min(r, g, b)) <= 18 and (r + g + b) / 3.0 >= 120:
+            if b >= r and (max(r, g, b) - min(r, g, b)) <= 18 and (r + g + b) / 3.0 >= 115:
+                seed(x, y)
+
+    # Seed marble gaps strictly beside face/earrings (above collar line y < 0.232)
+    for y in range(int(h * 0.16), int(h * 0.232), 3):
+        for x in range(int(w * 0.34), int(w * 0.64), 3):
+            r, g, b = px[x, y]
+            if b >= r + 1 and (max(r, g, b) - min(r, g, b)) <= 16 and (r + g + b) / 3.0 >= 120:
                 seed(x, y)
 
     while q:
@@ -230,13 +250,15 @@ def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3400) -> I
             if bg_mask[off + x]:
                 apx[x, y] = 0
 
-    # Keep only the single largest connected foreground component
+    # Keep the single largest connected foreground component (bridge tiny 1px breaks on fine hairpins first)
+    alpha_bridged = alpha.filter(ImageFilter.MaxFilter(3))
+    abpx = alpha_bridged.load()
     fg_vis = bytearray(w * h)
     best_comp = []
     for sy in range(0, h, 4):
         for sx in range(0, w, 4):
             idx0 = sy * w + sx
-            if apx[sx, sy] > 0 and not fg_vis[idx0]:
+            if abpx[sx, sy] > 0 and not fg_vis[idx0]:
                 comp = []
                 cq = deque([(sx, sy)])
                 fg_vis[idx0] = 1
@@ -246,7 +268,7 @@ def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3400) -> I
                     for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
                         if 0 <= nx < w and 0 <= ny < h:
                             nidx = ny * w + nx
-                            if not fg_vis[nidx] and apx[nx, ny] > 0:
+                            if not fg_vis[nidx] and abpx[nx, ny] > 0:
                                 fg_vis[nidx] = 1
                                 cq.append((nx, ny))
                 if len(comp) > len(best_comp):
@@ -255,7 +277,8 @@ def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3400) -> I
     clean_a = Image.new("L", (w, h), 0)
     capx = clean_a.load()
     for cx, cy in best_comp:
-        capx[cx, cy] = 255
+        if apx[cx, cy] > 0:
+            capx[cx, cy] = 255
 
     clean_a = clean_a.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.1))
     rgba = im.convert("RGBA")
@@ -273,17 +296,17 @@ def cutout_nadia_adat(src_path: Path, out_path: Path, target_h: int = 3400) -> I
     out = clean_rgb.convert("RGBA")
     out.putalpha(up_alpha)
     out.save(out_path, "PNG")
-    print(f"Saved Nadia Adat 2x cutout {out_path.name}: {out.size}")
+    print(f"Saved Nadia Adat Full-Body 2x cutout {out_path.name}: {out.size}")
     return out
 
 
 if __name__ == "__main__":
-    p_batik = cutout_nadia_batik(SRC_DIR / "Full Body_Nadia.jpg", OUT_DIR / "nadia_batik.png")
-    p_adat = cutout_nadia_adat(SRC_DIR / "Half Body_Nadia.jpg", OUT_DIR / "nadia_adat.png")
+    p_batik = Image.open(OUT_DIR / "nadia_batik.png").convert("RGBA") if (OUT_DIR / "nadia_batik.png").exists() else cutout_nadia_batik(SRC_DIR / "Full Body_Nadia.jpg", OUT_DIR / "nadia_batik.png")
+    p_adat = cutout_nadia_adat(SRC_DIR / "Adat - Full Body_Nadia.jpg", OUT_DIR / "nadia_adat.png")
 
-    scratch = Path(r"C:\Users\polma\.gemini\antigravity\brain\cbfa775a-0e18-42c9-a7aa-4d423a75fcfe\scratch")
+    scratch = Path(r"C:\Users\polma\.gemini\antigravity\brain\150040d3-c407-435e-a299-fa665422cee0\scratch")
     scratch.mkdir(parents=True, exist_ok=True)
-    h_qa = 950
+    h_qa = 1100
     i1 = p_batik.resize((int(p_batik.width * h_qa / p_batik.height), h_qa), Image.Resampling.LANCZOS)
     i2 = p_adat.resize((int(p_adat.width * h_qa / p_adat.height), h_qa), Image.Resampling.LANCZOS)
     qa = Image.new("RGBA", (i1.width + i2.width + 60, h_qa + 40), (18, 59, 93, 255))
