@@ -47,7 +47,10 @@ outputs/
 | **14** | Sen, 14 Des · Morning (WIB) | Lampung | Afifah Rahmadini | `01_Delegates/14_Lampung_Afifah_Rahmadini/` |
 | **15** | Sen, 14 Des · Midday (WIB) | South Sumatra | Andini Zsa | `01_Delegates/15_South_Sumatra_Andini_Zsa/` |
 | **16** | Sen, 14 Des · Evening (WIB) | Bengkulu | Suri Aisyah | `01_Delegates/16_Bengkulu_Suri_Aisyah/` |
+| **17** | Sel, 15 Des · Morning (WIB) | Jambi | Ridho Akbar HZ | `01_Delegates/17_Jambi_Ridho_Akbar_HZ/` |
 | **18** | Sel, 15 Des · Midday (WIB) | Riau Islands | Awrel Chendion | `01_Delegates/18_Riau_Islands_Awrel_Chendion/` |
+| **19** | Sel, 15 Des · Afternoon (WIB) | North Sumatra | Ainal Yusri | `01_Delegates/19_North_Sumatra_Ainal_Yusri/` |
 | **20** | Sel, 15 Des · Evening (WIB) | Aceh | Abdullah Antoni | `01_Delegates/20_Aceh_Abdullah_Antoni/` |
+| **21** | Special · National Leader | Indonesia | Ery Yudha | `01_Delegates/21_National_Leader_Ery_Yudha/` |
 
 > **Urutan Upload Grid 3×1 di Instagram:** Upload **Tile 3 (Right)** terlebih dahulu → **Tile 2 (Center)** → **Tile 1 (Left)** terakhir, menggunakan rasio penuh **`3:4`** agar panorama 3 kotak tampil sejajar di Profile Grid.

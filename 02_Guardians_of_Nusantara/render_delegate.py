@@ -1054,7 +1054,7 @@ def render_single_feed(
     ed_sz, sp_b_sz = 16, 24
     f_ed = font("Montserrat-700.ttf", sc(ed_sz))
     f_sp = font("PlayfairDisplay-Italic-700.ttf", sc(sp_b_sz))
-    role_lbl = "BOTANICAL GUARDIAN" if is_flora else "WILDLIFE GUARDIAN"
+    role_lbl = cfg.get("guardian_role_label", "BOTANICAL GUARDIAN" if is_flora else "WILDLIFE GUARDIAN")
     sp_lbl = cfg.get("guardian_subtitle", cfg["guardian_badge"].split("•")[-1].strip())
     d = ImageDraw.Draw(canvas)
     b1 = d.textbbox((0, 0), role_lbl, font=f_ed)

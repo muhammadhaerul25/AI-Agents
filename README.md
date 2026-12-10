@@ -9,26 +9,26 @@ Repositori aset produksi **SSEAYP 2027 (Garuda 50 CIPY)**, mencakup **2× Ultra-
 ```text
 AI-Agents-Pressmed/
 ├── 01_Brand_Assets/                      # Brand guideline, logo resmi HD, template referensi & arsip sumber
+│   ├── README.md                         # Indeks aset brand
 │   ├── Brand Guideline Garuda 50 CIPY SSEAYP 2027.pdf
-│   ├── Coming Soon (2).png
 │   ├── Official_Assets/                  # Logo resmi HD, aset Garuda 50 & elemen Nusantara
-│   ├── Reference_Templates/              # Referensi layout grid 3x1 & template feed
+│   ├── Reference_Templates/              # Referensi layout grid 3x1, template feed & Coming Soon
 │   └── _archive/Source_Archives_ZIP/     # Arsip ZIP sumber asli
 │
 ├── 02_Guardians_of_Nusantara/            # Workspace produksi 2× Ultra-HD "The Guardians of Nusantara"
-│   ├── MASTER_STANDARD.md                # Standar baku final (Grid 3x1 6480×2880 & Single Feed 2160×2880)
-│   ├── DELEGATE_PRODUCTION_TEMPLATE.md   # Template Male/Female + checklist onboarding delegasi baru
-│   ├── COHORT_ROSTER.md                  # Roster 20 delegasi, spesies Latin & status produksi
+│   ├── README.md                         # Panduan arsitektur & perintah CLI renderer
+│   ├── COHORT_ROSTER.md                  # Roster resmi 20 delegasi (urut post 01–20), spesies Latin & status
 │   ├── render_delegate.py                # Engine renderer 2× Ultra-HD per delegasi
-│   ├── config/delegates.json             # Konfigurasi delegasi, spesies Latin, backdrop & posisi foto
+│   ├── config/delegates.json             # Registry konfigurasi seluruh delegasi
+│   ├── docs/                             # Spesifikasi desain (MASTER_STANDARD.md & DELEGATE_PRODUCTION_TEMPLATE.md)
 │   ├── shared/                           # Aset bersama (fonts/, layers/, scripts/)
 │   ├── tour_poster/                      # Engine & peta Virtual Tour Poster (Feed & Story)
-│   ├── delegates/                        # Folder produksi per delegasi (raw/, references/, assets/, scripts/)
-│   ├── incoming_raw/                     # Antrean foto mentah delegasi yang belum diproduksi (urut 01–20)
+│   ├── delegates/                        # Workspace produksi per delegasi (raw/, references/, assets/, scripts/)
+│   ├── incoming_raw/                     # Antrean foto mentah delegasi (kosong — seluruh 20/20 selesai diproduksi!)
 │   ├── outputs/                          # ⭐ Hub hasil akhir siap upload IG (lihat outputs/README.md)
 │   │   ├── 00_Campaign_Posters/          # Poster kampanye utama (Virtual Tour Feed & Story)
-│   │   └── 01_Delegates/<slug>/          # 01_Grid_3x1_Tiles · 02_Single_Feed · 03_Previews · 04_Templates_No_Photo
-│   └── _archive/                         # Arsip layer prototipe lama & referensi .tif
+│   │   └── 01_Delegates/<slug>/          # 01_Grid_3x1_Tiles · 02_Single_Feed · 03_Previews · 04_Templates_No_Photo · 05_Reels_Cover_9x16
+│   └── _archive/                         # Arsip layer prototipe lama & referensi cadangan
 │
 └── 03_Video_Audio_Profile/               # Proyek video & audio profil budaya Polewali Mandar
     ├── Footage/                          # Video proyek utama (lokal, gitignored)
@@ -40,13 +40,14 @@ AI-Agents-Pressmed/
 
 ## Design System — The Guardians of Nusantara
 
-Pipeline desain pengenalan delegasi provinsi menggunakan standar **2× Ultra-HD** yang dikunci pada [02_Guardians_of_Nusantara/MASTER_STANDARD.md](02_Guardians_of_Nusantara/MASTER_STANDARD.md):
+Pipeline desain pengenalan delegasi provinsi menggunakan standar **2× Ultra-HD** yang dikunci pada [02_Guardians_of_Nusantara/docs/MASTER_STANDARD.md](02_Guardians_of_Nusantara/docs/MASTER_STANDARD.md) (selengkapnya di [02_Guardians_of_Nusantara/README.md](02_Guardians_of_Nusantara/README.md)):
 
-- **Grid 3×1 Panorama:** `6480×2880 px` + 3 potongan tile `2160×2880 px`
-- **Single Feed (Adat, Batik & No Photo):** `2160×2880 px`
+- **Grid 3×1 Panorama:** `6480×2880 px` + 3 potongan tile `2160×2880 px` (`3:4`)
+- **Single Feed (Adat, Batik & No Photo):** `2160×2880 px` (`3:4`)
+- **Cover Reels 9:16:** `2160×3840 px` (mempertahankan `Tile_2_Center` utuh 1:1 di zona grid `3:4`)
 - **Render delegasi:**
   ```powershell
-  python 02_Guardians_of_Nusantara\render_delegate.py --id bengkulu
+  python 02_Guardians_of_Nusantara/render_delegate.py --id papua
   ```
 
 ---

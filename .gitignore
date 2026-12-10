@@ -22,4 +22,8 @@ desktop.ini
 # Python & debug artifacts
 __pycache__/
 *.pyc
+.venv/
+venv/
+scratch/
+*.bak
 _debug_*

@@ -2,7 +2,7 @@
 
 Master tracker untuk seluruh **20 Delegasi Indonesia** (10 Male / *Wildlife Guardian* & 10 Female / *Botanical Guardian*), disusun **sesuai urutan resmi jadwal publikasi (`01–20`, 10–15 Desember 2026, Timur → Barat)** yang sama dengan Virtual Tour Poster (`tour_poster/render_tour_poster.py`).
 
-Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [DELEGATE_PRODUCTION_TEMPLATE.md](DELEGATE_PRODUCTION_TEMPLATE.md) · Registry: [config/delegates.json](config/delegates.json).
+Master Spec: [docs/MASTER_STANDARD.md](docs/MASTER_STANDARD.md) · Production Template: [docs/DELEGATE_PRODUCTION_TEMPLATE.md](docs/DELEGATE_PRODUCTION_TEMPLATE.md) · Registry: [config/delegates.json](config/delegates.json).
 
 ---
 
@@ -26,10 +26,11 @@ Master Spec: [MASTER_STANDARD.md](MASTER_STANDARD.md) · Production Template: [D
 | **14** | Mon 14 · Morning (WIB) | Flora (F) | **Afifah Rahmadini** | Lampung | Bunga Ashar (*Mirabilis jalapa*) | `14_Lampung_Afifah_Rahmadini` (`lampung`) | ✅ Master v2 (2×) |
 | **15** | Mon 14 · Midday (WIB) | Flora (F) | **Andini Zsa** | South Sumatra | Padma / Seroja (*Nelumbo nucifera*) | `15_South_Sumatra_Andini_Zsa` (`sumsel`) | ✅ Master v2 (2×) |
 | **16** | Mon 14 · Evening (WIB) | Flora (F) | **Suri Aisyah** (Suri) | Bengkulu | Padma Raksasa (*Rafflesia arnoldii*) | `16_Bengkulu_Suri_Aisyah` (`bengkulu`) | ✅ Master v2 (2×) |
-| **17** | Tue 15 · Morning (WIB) | Fauna (M) | **Ridho Akbar. HZ** | Jambi | Harimau Sumatera (*Panthera tigris sumatrae*) | `17_Jambi_HZ_Akbar` *(planned)* | ⏳ Pending raw photos |
+| **17** | Tue 15 · Morning (WIB) | Fauna (M) | **Ridho Akbar. HZ** | Jambi | Harimau Sumatera (*Panthera tigris sumatrae*) | `17_Jambi_Ridho_Akbar_HZ` (`jambi`) | ✅ Master v2 (2×) |
 | **18** | Tue 15 · Midday (WIB) | Fauna (M) | **Awrel Chendion** | Riau Islands | Kekah Natuna (*Presbytis natunae*) | `18_Riau_Islands_Awrel_Chendion` (`kepri`) | ✅ Master v2 (2×) |
-| **19** | Tue 15 · Afternoon (WIB) | Fauna (M) | **Ainal Yusri** | North Sumatra | Orangutan (*Pongo sp.*) | `19_North_Sumatra_Ainal_Yusri` *(planned)* | ⏳ Pending raw photos |
+| **19** | Tue 15 · Afternoon (WIB) | Fauna (M) | **Ainal Yusri** | North Sumatra | Orangutan (*Pongo sp.*) | `19_North_Sumatra_Ainal_Yusri` (`sumut`) | ✅ Master v2 (2×) |
 | **20** | Tue 15 · Evening (WIB) | Fauna (M) | **Abdullah Antoni** | Aceh | Gajah Sumatera (*Elephas maximus sumatranus*) | `20_Aceh_Abdullah_Antoni` (`aceh`) | ✅ Master v2 (2×) |
+| **21** | Special · National Leader | National (M) | **Ery Yudha** | National Leader (Indonesia) | Garuda (*Nisaetus bartelsi*) | `21_National_Leader_Ery_Yudha` (`nl`) | ✅ Master v2 (2×) |
 
 ---
 
