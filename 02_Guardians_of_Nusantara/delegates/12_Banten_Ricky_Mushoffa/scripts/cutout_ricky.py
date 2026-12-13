@@ -140,99 +140,31 @@ def cutout_ricky_batik(src_path: Path, out_path: Path, target_h: int = 3250) -> 
 
 
 def cutout_ricky_adat(src_path: Path, out_path: Path, target_h: int = 3350) -> Image.Image:
+    """Clean 3/4-body cutout via rembg (isnet-general-use) preserving crisp white Mandarin collar & neck."""
+    import numpy as np
+    from rembg import new_session, remove
+
     full = ImageOps.exif_transpose(Image.open(src_path)).convert("RGB")
     fw, fh = full.size
     # Clean 3/4-body crop (above Batik udheng down past his Batik Banten samping & draped sash, y=0.01..0.79)
     crop = full.crop((int(fw * 0.24), int(fh * 0.01), int(fw * 0.78), int(fh * 0.79)))
     work_h = 1950
-    im = crop.resize((int(crop.width * work_h / crop.height), work_h), Image.Resampling.LANCZOS)
-    w, h = im.size
-    px = im.load()
+    work = crop.resize((int(crop.width * work_h / crop.height), work_h), Image.Resampling.LANCZOS)
 
-    # Protected interior core STRICTLY inside his white inner Mandarin shirt & collar!
-    # Narrow at top neck collar (y=0.215..0.242), then widening inside the black gold-trimmed lapels (y=0.245..0.46)
-    core = Image.new("L", (w, h), 0)
-    cd = ImageDraw.Draw(core)
-    cd.polygon([
-        (int(w * 0.485), int(h * 0.215)),
-        (int(w * 0.610), int(h * 0.215)),
-        (int(w * 0.615), int(h * 0.248)),
-        (int(w * 0.585), int(h * 0.460)),
-        (int(w * 0.410), int(h * 0.460)),
-        (int(w * 0.415), int(h * 0.248)),
-        (int(w * 0.475), int(h * 0.236)),
-    ], fill=255)
-    cpx = core.load()
+    session = new_session("isnet-general-use")
+    cut = remove(work, session=session, alpha_matting=False).convert("RGBA")
 
-    def is_bg(x: int, y: int) -> bool:
-        if cpx[x, y] > 0:
-            return False
-        r, g, b = px[x, y]
-        lum = (r + g + b) / 3.0
-        sat = max(r, g, b) - min(r, g, b)
-        if lum >= 178 and sat <= 36 and b >= r - 2:
-            return True
-        if lum >= 230 and sat <= 18:
-            return True
-        return False
+    a_np = np.array(cut.split()[3])
+    a_clean = np.where(a_np < 30, 0, np.where(a_np > 220, 255, ((a_np - 30) * 255.0 / 190.0))).astype(np.uint8)
+    alpha = Image.fromarray(a_clean).resize(crop.size, Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(0.5))
 
-    visited = bytearray(w * h)
-    bg = bytearray(w * h)
-    q = deque()
-
-    def seed(sx: int, sy: int):
-        if 0 <= sx < w and 0 <= sy < h:
-            idx = sy * w + sx
-            if not visited[idx] and is_bg(sx, sy):
-                visited[idx] = 1
-                bg[idx] = 1
-                q.append((sx, sy))
-
-    for x in range(w):
-        seed(x, 0)
-        seed(x, h - 1)
-    for y in range(h):
-        seed(0, y)
-        seed(w - 1, y)
-
-    # Seed inter-leg gap below Batik samping AND under-elbow shadow gap (viewer-left x~0.24, y~0.52)
-    for gx, gy, rx, ry in [(0.50, 0.94, 24, 55), (0.24, 0.52, 35, 55)]:
-        for dy in range(-ry, ry + 1, 4):
-            for dx in range(-rx, rx + 1, 4):
-                sx, sy = int(w * gx) + dx, int(h * gy) + dy
-                if 0 <= sx < w and 0 <= sy < h:
-                    if is_bg(sx, sy):
-                        seed(sx, sy)
-
-    while q:
-        x, y = q.popleft()
-        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
-            if 0 <= nx < w and 0 <= ny < h:
-                idx = ny * w + nx
-                if not visited[idx]:
-                    visited[idx] = 1
-                    if is_bg(nx, ny):
-                        bg[idx] = 1
-                        q.append((nx, ny))
-
-    bg = _keep_largest_fg_component(bg, w, h)
-
-    alpha = Image.new("L", (w, h), 255)
-    apx = alpha.load()
-    for y in range(h):
-        off = y * w
-        for x in range(w):
-            if bg[off + x]:
-                apx[x, y] = 0
-
-    alpha = alpha.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(0.9))
-    rgba = im.convert("RGBA")
+    rgba = crop.convert("RGBA")
     rgba.putalpha(alpha)
     bb = rgba.getbbox()
     if bb:
         rgba = rgba.crop(bb)
 
-    rgba = decontaminate_cutout_edges(rgba, core_alpha=240, search_r=8)
+    rgba = decontaminate_cutout_edges(rgba, core_alpha=240, search_r=6)
     clean_rgb = enhance_studio_portrait(
         rgba.convert("RGB"), target_h=target_h,
         contrast=1.05, brightness=1.01, color=1.06, clarity_pct=46,
