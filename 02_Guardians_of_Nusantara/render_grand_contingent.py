@@ -418,63 +418,15 @@ def place_ethereal_rgba(
 
 def build_seamless_primate_tree(side: str, cfg_all: dict, tree_w: int = 860, tree_h: int = 1020) -> Image.Image:
     """
-    Create a single unified watercolor sprite where the arboreal primate perches natively on its tree bough,
-    with stray cut branch tips cleanly feathered/tucked behind matching canopy foliage.
+    Load the seamlessly repainted unified watercolor tree-primate artwork (one continuous hand-painted branch,
+    matching pastel botanical wash, zero cut-out branch stubs or double-stick collage seams).
     """
     spr = "shared/layers/wonderland_sprites"
-    if side == "left":
-        tree = rd.fit_box(rd.load_img(f"{spr}/tree_hillside_left.png"), tree_w, tree_h).copy()
-        k = ImageOps.mirror(rd.fit_box(rd.load_img(cfg_all["kepri"]["hero_asset"]), int(round(tree_w * 0.285)), int(round(tree_h * 0.289))))
-        kw, kh = k.size
-        ka = k.split()[3]
-        mk = Image.new("L", (kw, kh), 255)
-        mpx = mk.load()
-        for y in range(kh):
-            for x in range(kw):
-                # Smoothly feather outer-right branch end into canopy without any rectangular step
-                if x > int(kw * 0.72) and y < int(kh * 0.76):
-                    tx_f = max(0.0, min(1.0, (x - kw * 0.72) / (kw * 0.14)))
-                    ty_f = 1.0 - max(0.0, min(1.0, (y - kh * 0.64) / (kh * 0.12)))
-                    mpx[x, y] = int(255 * (1.0 - tx_f * ty_f))
-                elif x > int(kw * 0.56) and y > int(kh * 0.65):
-                    ty_f2 = max(0.0, min(1.0, (y - kh * 0.65) / (kh * 0.14)))
-                    mpx[x, y] = int(255 * (1.0 - ty_f2))
-        k.putalpha(ImageChops.multiply(ka, mk))
-        px = int(round(tree.width * (368.0 / 860.0)))
-        py = int(round(tree.height * (372.0 / 979.0)))
-        tree.alpha_composite(k, (px, py))
-        return tree
-
-    tree = rd.fit_box(rd.load_img(f"{spr}/tree_hillside_right.png"), tree_w, tree_h).copy()
-    o = rd.fit_box(rd.load_img(cfg_all["sumut"]["hero_asset"]), int(round(tree_w * 0.314)), int(round(tree_h * 0.314)))
-    ow, oh = o.size
-    oa = o.split()[3]
-    mo = Image.new("L", (ow, oh), 255)
-    mpx_o = mo.load()
-    for y in range(oh):
-        for x in range(ow):
-            if x < int(ow * 0.12) and y > int(oh * 0.78):
-                t = max(0.0, min(1.0, x / (ow * 0.12)))
-                mpx_o[x, y] = int(255 * t)
-            elif x > int(ow * 0.88) and y > int(oh * 0.60):
-                t = max(0.0, min(1.0, (x - ow * 0.88) / (ow * 0.10)))
-                mpx_o[x, y] = int(255 * (1.0 - t))
-    o.putalpha(ImageChops.multiply(oa, mo))
-
-    # Feather a matching foliage cluster from the tree canopy neatly behind the outer branch tip
-    sx0, sy0 = int(round(tree.width * 60 / 860)), int(round(tree.height * 445 / 982))
-    sx1, sy1 = int(round(tree.width * 250 / 860)), int(round(tree.height * 615 / 982))
-    sprig_r = tree.crop((sx0, sy0, sx1, sy1)).copy()
-    smask = Image.new("L", sprig_r.size, 0)
-    ImageDraw.Draw(smask).ellipse([10, 10, max(12, sprig_r.width - 10), max(12, sprig_r.height - 10)], fill=255)
-    smask = smask.filter(ImageFilter.GaussianBlur(sc(7)))
-    sprig_r.putalpha(ImageChops.multiply(sprig_r.split()[3], smask))
-    tree.alpha_composite(sprig_r, (int(round(tree.width * 190 / 860)), int(round(tree.height * 485 / 982))))
-    tree.alpha_composite(o, (int(round(tree.width * 272 / 860)), int(round(tree.height * 305 / 982))))
-    return tree
+    rel = f"{spr}/tree_left_kekah_seamless.png" if side == "left" else f"{spr}/tree_right_orangutan_seamless.png"
+    return rd.fit_box(rd.load_img(rel), tree_w, tree_h)
 
 
-def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0: int, x1: int, y1: int) -> None:
+def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0: int, x1: int, y1: int, alpha_boost: float = 1.0) -> None:
     """
     Paint gentle, dappled watercolor emerald-sage grassy banks & sunlit clearings matching Wonderland palette,
     providing rich organic ground beneath hillside trees and terrestrial wildlife (no flat block / no sea floating!).
@@ -485,6 +437,8 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
     w = x1 - x0
     h = y1 - y0
     rng = random.Random(901 if side == "left" else 902)
+    def ab(v):
+        return min(255, int(round(v * alpha_boost)))
 
     if side == "left":
         ridge1 = [
@@ -495,7 +449,7 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
             (x1, y1 + sc(40)),
             (x0 - sc(20), y1 + sc(40)),
         ]
-        d.polygon(ridge1, fill=(146, 178, 158, 195))
+        d.polygon(ridge1, fill=(146, 178, 158, ab(195)))
         ridge2 = [
             (x0 - sc(20), y0 + int(h * 0.32)),
             (x0 + int(w * 0.32), y0 + int(h * 0.28)),
@@ -504,7 +458,7 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
             (x1, y1 + sc(40)),
             (x0 - sc(20), y1 + sc(40)),
         ]
-        d.polygon(ridge2, fill=(134, 168, 146, 210))
+        d.polygon(ridge2, fill=(134, 168, 146, ab(212)))
         ridge3 = [
             (x0 - sc(20), y0 + int(h * 0.62)),
             (x0 + int(w * 0.50), y0 + int(h * 0.60)),
@@ -513,7 +467,9 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
             (x1, y1 + sc(40)),
             (x0 - sc(20), y1 + sc(40)),
         ]
-        d.polygon(ridge3, fill=(158, 184, 156, 212))
+        d.polygon(ridge3, fill=(158, 184, 156, ab(216)))
+        # Extra rich solid grass wash to cleanly cover steep white waterfall drop on narrow Single Feed margins
+        d.ellipse([x0 - sc(25), y0 + int(h * 0.28), x0 + int(w * 0.85), y1 + sc(10)], fill=(138, 174, 152, ab(252)))
     else:
         ridge1 = [
             (x0, y0 + int(h * 0.20)),
@@ -523,7 +479,7 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
             (x1 + sc(20), y1 + sc(40)),
             (x0, y1 + sc(40)),
         ]
-        d.polygon(ridge1, fill=(144, 178, 158, 215))
+        d.polygon(ridge1, fill=(144, 178, 158, ab(215)))
         ridge2 = [
             (x0, y0 + int(h * 0.41)),
             (x0 + int(w * 0.38), y0 + int(h * 0.33)),
@@ -532,7 +488,7 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
             (x1 + sc(20), y1 + sc(40)),
             (x0, y1 + sc(40)),
         ]
-        d.polygon(ridge2, fill=(134, 170, 148, 210))
+        d.polygon(ridge2, fill=(134, 170, 148, ab(212)))
         ridge3 = [
             (x0, y0 + int(h * 0.66)),
             (x0 + int(w * 0.42), y0 + int(h * 0.62)),
@@ -540,21 +496,24 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
             (x1 + sc(20), y1 + sc(40)),
             (x0, y1 + sc(40)),
         ]
-        d.polygon(ridge3, fill=(154, 184, 156, 195))
+        d.polygon(ridge3, fill=(154, 184, 156, ab(202)))
 
-    # Add soft watercolor dappled foliage & sunlit grass washes for organic painted texture
+    # Add soft watercolor dappled foliage & sunlit grass washes via alpha_composite (so base ridge alpha stays solid!)
+    wash_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wash_layer)
     wash_palette = [
-        (166, 194, 166, 85),
-        (118, 154, 134, 75),
-        (178, 204, 176, 70),
-        (132, 166, 148, 80),
+        (166, 194, 166, 105),
+        (118, 154, 134, 95),
+        (178, 204, 176, 85),
+        (132, 166, 148, 100),
     ]
     for _ in range(36):
         wx = rng.randint(x0, x1)
         wy = rng.randint(y0 + int(h * 0.18), y1 - sc(40))
         wrx = rng.randint(sc(38), sc(95))
         wry = rng.randint(sc(16), sc(42))
-        d.ellipse([wx - wrx, wy - wry, wx + wrx, wy + wry], fill=rng.choice(wash_palette))
+        wd.ellipse([wx - wrx, wy - wry, wx + wrx, wy + wry], fill=rng.choice(wash_palette))
+    layer.alpha_composite(wash_layer)
 
     layer = layer.filter(ImageFilter.GaussianBlur(sc(11)))
     mask = Image.new("L", (W, H), 0)
@@ -562,7 +521,7 @@ def paint_grounded_watercolor_hills(canvas: Image.Image, side: str, x0: int, y0:
     inner_pad = sc(44)
     bx0 = 0 if side == "left" else x0 + inner_pad
     bx1 = x1 - inner_pad if side == "left" else W
-    md.rectangle([bx0, y0 + sc(22), bx1, H], fill=238)
+    md.rectangle([bx0, y0 + sc(22), bx1, H], fill=ab(238))
     mask = mask.filter(ImageFilter.GaussianBlur(sc(22)))
     layer.putalpha(ImageChops.multiply(layer.split()[3], mask))
     canvas.alpha_composite(layer)
@@ -985,23 +944,29 @@ def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict) -> Image.Ima
 
     SPR = "shared/layers/wonderland_sprites"
 
-    # 1. Truly Flying Sky Birds above raised Suri & Avillia's crowns (ZERO sparkles overlapping!)
-    place_mystical_spirit(canvas, f"{SPR}/bird_hornbill_flying.png",     cx=235,  cy=525,  max_w=345, max_h=245, opacity=0.80, halo_color=(220, 240, 255, 100))
-    place_mystical_spirit(canvas, f"{SPR}/bird_elang_bondol_flying.png", cx=1925, cy=525,  max_w=350, max_h=235, opacity=0.80, halo_color=(220, 240, 255, 100))
+    # 1. Truly Flying Sky Birds in open cerulean sky & crown windows (ZERO crown touches, ZERO sparkles!)
+    place_mystical_spirit(canvas, f"{SPR}/bird_hornbill_flying.png",     cx=210,  cy=505,  max_w=325, max_h=230, opacity=0.82, halo_color=(220, 240, 255, 100))
+    place_mystical_spirit(canvas, f"{SPR}/bird_jalak_lawu_flying.png",   cx=650,  cy=535,  max_w=190, max_h=140, opacity=0.76, halo_color=(220, 240, 255, 90))
+    place_mystical_spirit(canvas, f"{SPR}/bird_elang_jawa_flying.png",   cx=1520, cy=535,  max_w=220, max_h=150, opacity=0.76, halo_color=(220, 240, 255, 90))
+    place_mystical_spirit(canvas, f"{SPR}/bird_elang_bondol_flying.png", cx=1965, cy=485,  max_w=325, max_h=220, opacity=0.82, halo_color=(220, 240, 255, 100))
 
-    # 2. Continuous Grounded Watercolor Emerald Banks covering vertical waterfall & open sea edge
-    paint_grounded_watercolor_hills(canvas, "left",  0,    1760, 410, 2520)
-    paint_grounded_watercolor_hills(canvas, "right", 1750, 1760, W,   2520)
+    # 2. Continuous Grounded Watercolor Emerald Meadows (high enough behind tree roots @ y~1530, clean level ground!)
+    paint_grounded_watercolor_hills(canvas, "left",  0,    1340, 560, 2540, alpha_boost=1.35)
+    paint_grounded_watercolor_hills(canvas, "right", 1600, 1340, W,   2540, alpha_boost=1.35)
 
-    # 3. Delicate Small Hillside Trees grounded cleanly onto the emerald outer hills
-    place_mystical_spirit(canvas, f"{SPR}/tree_hillside_left.png",       cx=55,   cy=1360, max_w=470, max_h=620, opacity=0.78, halo_color=None)
-    place_mystical_spirit(canvas, f"{SPR}/tree_hillside_right.png",      cx=2105, cy=1360, max_w=470, max_h=620, opacity=0.78, halo_color=None)
+    # 3. Seamless Tree-Primate Habitats rooted firmly onto upper emerald meadow banks!
+    left_tree_sf = build_seamless_primate_tree("left", cfg_all, tree_w=490, tree_h=580)
+    right_tree_sf = build_seamless_primate_tree("right", cfg_all, tree_w=490, tree_h=580)
+    add_ground_shadow(canvas, 110, 1550, 115, 16)
+    add_ground_shadow(canvas, 2050, 1550, 115, 16)
+    place_ethereal_rgba(canvas, left_tree_sf,  cx=110,  cy=1275, opacity=0.86)   # Left tree + Kekah Natuna cleanly visible!
+    place_ethereal_rgba(canvas, right_tree_sf, cx=2050, cy=1275, opacity=0.86)   # Right tree + Orangutan cleanly visible!
 
-    # 4. Unobstructed Grounded Wildlife sitting cleanly in open left meadow (zero behind-shoulder half-cuts on right!)
-    add_ground_shadow(canvas, 160, 2100, 120, 18)
-    place_mystical_spirit(canvas, cfg_all["jambi"]["hero_asset"],        cx=160,  cy=2020, max_w=285, max_h=205, opacity=0.82, mirror=False, halo_color=None, soft_bottom=True)
-    add_ground_shadow(canvas, 125, 2295, 72, 14)
-    place_mystical_spirit(canvas, cfg_all["sulbar"]["hero_asset"],       cx=125,  cy=2245, max_w=175, max_h=130, opacity=0.82, mirror=True,  halo_color=None, soft_bottom=True)
+    # 4. Unobstructed Grounded Terrestrial Wildlife sitting cleanly in open left meadow (ZERO half-cut animals behind sleeves!)
+    add_ground_shadow(canvas, 115, 2040, 100, 16)
+    place_mystical_spirit(canvas, cfg_all["jambi"]["hero_asset"],        cx=115,  cy=1970, max_w=230, max_h=170, opacity=0.85, mirror=False, halo_color=None, soft_bottom=True)
+    add_ground_shadow(canvas, 105, 2265, 60, 12)
+    place_mystical_spirit(canvas, cfg_all["sulbar"]["hero_asset"],       cx=105,  cy=2220, max_w=145, max_h=110, opacity=0.85, mirror=False, halo_color=None, soft_bottom=True)
 
     draw_wonderland_sparkles(
         canvas, seed=202750, count=28,
@@ -1009,8 +974,10 @@ def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict) -> Image.Ima
             (100, 140, 2060, 680),
         ],
         avoid_boxes=[
-            (40, 380, 430, 670),     # Enggang Badak
-            (1730, 380, 2120, 670),  # Elang Bondol
+            (30, 360, 390, 635),     # Enggang Badak
+            (535, 440, 775, 630),    # Jalak Lawu
+            (1385, 440, 1655, 630),  # Elang Jawa
+            (1775, 350, 2145, 620),  # Elang Bondol
         ],
     )
     return canvas
