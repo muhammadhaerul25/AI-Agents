@@ -14,6 +14,7 @@ Art Direction (Wonderland Indonesia Edition):
 """
 
 import json
+import math
 import random
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
@@ -134,6 +135,49 @@ def harmonize_portrait_grade(
         veil = Image.new("RGB", rgb.size, (252, 249, 243))
         rgb = Image.blend(rgb, veil, aerial_lift)
     out = rgb.convert("RGBA")
+    out.putalpha(alpha)
+    return out
+
+
+def smooth_papua_hair_notch(im: Image.Image) -> Image.Image:
+    """Feather away the artificial 90-degree vertical/horizontal crop notch on Jesica's left hair cutout."""
+    w, h = im.size
+    out = im.copy()
+    alpha = out.split()[3]
+    px = alpha.load()
+    # Sculpt a natural wavy curl contour over the straight L-notch (y ~ 35%..50.6%) while keeping lower shoulder curls & tassels intact.
+    pts = [
+        (0.350, 0.280),
+        (0.390, 0.294),
+        (0.435, 0.286),
+        (0.458, 0.252),
+        (0.476, 0.180),
+        (0.492, 0.080),
+        (0.506, 0.000),
+    ]
+    y_start = int(h * pts[0][0])
+    y_end = min(h, int(h * pts[-1][0]) + 1)
+    feather = max(3.5, w * 0.016)
+    for y in range(y_start, y_end):
+        yf = y / float(h)
+        cx = 0.0
+        for i in range(len(pts) - 1):
+            y0, x0 = pts[i]
+            y1, x1 = pts[i + 1]
+            if y0 <= yf <= y1:
+                t = (yf - y0) / (y1 - y0)
+                t = t * t * (3.0 - 2.0 * t)
+                cx = x0 + (x1 - x0) * t
+                break
+        wave = 0.011 * math.sin(yf * 195.0) + 0.006 * math.sin(yf * 110.0 + 1.4)
+        cut_x = (cx + wave) * w
+        for x in range(min(w, int(cut_x + feather) + 2)):
+            if x < cut_x - feather:
+                px[x, y] = 0
+            elif x < cut_x + feather:
+                frac = max(0.0, min(1.0, (x - (cut_x - feather)) / (2.0 * feather)))
+                frac = frac * frac * (3.0 - 2.0 * frac)
+                px[x, y] = int(round(px[x, y] * frac))
     out.putalpha(alpha)
     return out
 
@@ -906,7 +950,7 @@ def build_foreground_flora_layer_grid(W: int, H: int, cfg_all: dict) -> Image.Im
     return layer
 
 
-def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict) -> Image.Image:
+def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict, anoa_xy: tuple[int, int] = (2074, 2118)) -> Image.Image:
     """
     Open Cool Cerulean-Blue Wonderland Indonesia Backdrop for Single Feed (2160x2880):
       - Open Raja Ampat–Bromo–Borobudur–Terraces landscape tinted cool sky-blue
@@ -962,11 +1006,21 @@ def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict) -> Image.Ima
     place_ethereal_rgba(canvas, left_tree_sf,  cx=110,  cy=1275, opacity=0.86)   # Left tree + Kekah Natuna cleanly visible!
     place_ethereal_rgba(canvas, right_tree_sf, cx=2050, cy=1275, opacity=0.86)   # Right tree + Orangutan cleanly visible!
 
-    # 4. Unobstructed Grounded Terrestrial Wildlife sitting cleanly in open left meadow (ZERO half-cut animals behind sleeves!)
-    add_ground_shadow(canvas, 115, 2040, 100, 16)
-    place_mystical_spirit(canvas, cfg_all["jambi"]["hero_asset"],        cx=115,  cy=1970, max_w=230, max_h=170, opacity=0.85, mirror=False, halo_color=None, soft_bottom=True)
-    add_ground_shadow(canvas, 105, 2265, 60, 12)
-    place_mystical_spirit(canvas, cfg_all["sulbar"]["hero_asset"],       cx=105,  cy=2220, max_w=145, max_h=110, opacity=0.85, mirror=False, halo_color=None, soft_bottom=True)
+    # 4. ALL 5 Grounded Terrestrial Wildlife sitting cleanly across BOTH left & right emerald meadows!
+    # Left Meadow (below Ridho's raised forearm, beside Ricky): Badak Jawa, Harimau Sumatera & Maleo Senkawor!
+    add_ground_shadow(canvas, 106, 1972, 68, 12)
+    place_mystical_spirit(canvas, cfg_all["banten"]["hero_asset"],       cx=106,  cy=1922, max_w=162, max_h=120, opacity=0.84, mirror=False, halo_color=None, soft_bottom=True)
+    add_ground_shadow(canvas, 115, 2145, 84, 14)
+    place_mystical_spirit(canvas, cfg_all["jambi"]["hero_asset"],        cx=115,  cy=2088, max_w=198, max_h=145, opacity=0.86, mirror=False, halo_color=None, soft_bottom=True)
+    add_ground_shadow(canvas, 78, 2282, 54, 11)
+    place_mystical_spirit(canvas, cfg_all["sulbar"]["hero_asset"],       cx=78,   cy=2245, max_w=125, max_h=95,  opacity=0.86, mirror=False, halo_color=None, soft_bottom=True)
+
+    # Right Emerald Meadow beside Abdullah & Naufal: Anoa & Gajah Sumatera!
+    anoa_cx, anoa_cy = anoa_xy
+    add_ground_shadow(canvas, anoa_cx, anoa_cy + 48, 62, 12)
+    place_mystical_spirit(canvas, cfg_all["sultra"]["hero_asset"],       cx=anoa_cx, cy=anoa_cy, max_w=154, max_h=118, opacity=0.86, mirror=True,  halo_color=None, soft_bottom=True)
+    add_ground_shadow(canvas, 2062, 2338, 74, 13)
+    place_mystical_spirit(canvas, cfg_all["aceh"]["hero_asset"],         cx=2062, cy=2265, max_w=172, max_h=134, opacity=0.86, mirror=True,  halo_color=None, soft_bottom=True)
 
     draw_wonderland_sparkles(
         canvas, seed=202750, count=28,
@@ -1066,9 +1120,9 @@ def render_grand_grid_3x1(cfg_all: dict) -> Path:
     # --- Prepare Sleek Low Natural-Aspect Nusantara Tropical Foliage Footer (ZERO stretching / zero 'gepeng'!) ---
     foliage_layer = build_natural_foliage_footer(W, H, target_h=sc(220))
 
-    # --- Header in Tile 2 Center (Balanced logos + crisp crown-edge clearance + Montserrat-700 subtitle fitting clear!) ---
-    rd.draw_official_logo_header(canvas, cx=cx, top_y=sc(48), scale=0.88 * S)
-    draw_wonderland_title(canvas, cx=cx, y_top=sc(178), scale_mult=1.18, sub_size_px=sc(14.2), sub_above=False)
+    # --- Header in Tile 2 Center (Larger bold title & enlarged Montserrat-700 subtitle fitting clear!) ---
+    rd.draw_official_logo_header(canvas, cx=cx, top_y=sc(38), scale=0.86 * S)
+    draw_wonderland_title(canvas, cx=cx, y_top=sc(152), scale_mult=1.29, sub_size_px=sc(15.6), sub_above=False)
 
     backdrop_ref = canvas.copy()
 
@@ -1225,11 +1279,12 @@ def render_grand_grid_3x1(cfg_all: dict) -> Path:
 # ===========================================================================
 # 2. RENDER SINGLE FEED PORTRAIT (2160 x 2880, 3:4 — Wonderland 4-Tier Pyramid!)
 # ===========================================================================
-def render_grand_single_feed(cfg_all: dict) -> Path:
+def _render_single_feed_impl(cfg_all: dict, out_filename: str, elevated_mid: bool = False) -> Path:
     W, H = sc(1080), sc(1440)  # 2160 x 2880 native 2x
     cx = W // 2                # 1080
 
-    canvas = build_wonderland_backdrop_single(W, H, cfg_all)
+    anoa_xy = (2064, 1758) if elevated_mid else (2074, 2118)
+    canvas = build_wonderland_backdrop_single(W, H, cfg_all, anoa_xy=anoa_xy)
 
     # Top Header — 3 Logos + Classic 'THE GUARDIANS OF NUSANTARA' above (no top pill badge)
     rd.draw_official_logo_header(canvas, cx=cx, top_y=sc(32), scale=0.82 * S)
@@ -1238,62 +1293,103 @@ def render_grand_single_feed(cfg_all: dict) -> Path:
     backdrop_ref = canvas.copy()
 
     # --- UNIFORM, OPTICALLY CALIBRATED 4-TIER PYRAMID SHIFTED UP (-140 px) CLEAR ABOVE FLORA FOOTER! ---
-    tier1_females = [
-        ("bengkulu", 440,  945,  96),   # Suri (Giant Suntiang — comfortably below subtitle!)
-        ("sumsel",   860,  950,  99),   # Andini (Aesan Gede Red-Gold)
-        ("lampung", 1300,  950,  99),   # Afifah (Siger Red-Gold)
-        ("kalteng", 1720,  960,  97),   # Avillia (Giant Dayak — crown top ~541, ~73px below subtitle!)
-    ]
-
-    tier2_females = [
-        ("papua",    295, 1220, 101),  # Jesica (Cenderawasih)
-        ("sulsel",   615, 1240,  99),  # Khodijah (Maroon Baju Bodo)
-        ("kaltim",   925, 1240, 100),  # Hafizha (Black-Gold)
-        ("ntt",     1235, 1240,  99),  # Putu Elsy (Black-White — optically matched)
-        ("malut",   1545, 1240,  99),  # Nadia (Ivory-Gold)
-        ("jabar",   1865, 1220, 100),  # Giany (Emerald Sunda)
-    ]
-
-    tier3_males = [
-        ("jambi",    330, 1680, 103),  # Ridho (Black-Gold Silat)
-        ("sulbar",   630, 1660, 102),  # Haerul (Emerald Mandar)
-        ("kalsel",   925, 1650, 104),  # Gastin (Crimson-Gold Banjar)
-        ("sumut",   1235, 1655, 104),  # Ainal (Crimson-Gold Mandailing)
-        ("kepri",   1535, 1665, 104),  # Awrel (Emerald Melayu)
-        ("aceh",    1845, 1675, 102),  # Abdullah (Tall Kupiah cleanly below Giany)
-    ]
-
-    tier4_males = [
-        ("banten",   315, 1995, 107),  # Ricky (Low Udheng — chest/arms well above flora footer!)
-        ("jatim",    660, 1970, 109),  # Fiki (Jet-Black Beskap)
-        ("jakarta", 1500, 1970, 114),  # Bintang (Jet-Black Demang — optically lifted to match Fiki!)
-        ("sultra",  1845, 1995, 108),  # Naufal (Low Kampuru)
-    ]
+    if elevated_mid:
+        tier1_females = [
+            ("bengkulu", 460,  922,  97),   # Suri — tightly grouped Row 4 unity matching v1
+            ("sumsel",   875,  924, 100),   # Andini — compact 415/410px cadence eliminating center split
+            ("lampung", 1285,  924, 100),   # Afifah — compact 410/415px cadence mirroring Andini
+            ("kalteng", 1700,  936,  98),   # Avillia — crisp crown below subtitle, tight unity
+        ]
+        tier2_females = [
+            ("papua",    307, 1212, 101),   # Jesica — Row 3 gently lifted closer to Row 4 & clear above Row 2 hats
+            ("sulsel",   615, 1228, 100),   # Khodijah
+            ("kaltim",   925, 1228, 100),   # Hafizha
+            ("ntt",     1235, 1228, 100),   # Putu Elsy
+            ("malut",   1545, 1228, 100),   # Nadia
+            ("jabar",   1853, 1212, 100),   # Giany
+        ]
+        tier3_males = [
+            ("jambi",    342, 1622, 105),   # Ridho — raised & crisper so middle row stands out clearly
+            ("sulbar",   630, 1605, 105),   # Haerul
+            ("kalsel",   925, 1595, 106),   # Ainal (Red Mandailing)
+            ("sumut",   1235, 1598, 106),   # Gastin (Banjar Gold-Black)
+            ("kepri",   1535, 1608, 106),   # Awrel
+            ("aceh",    1832, 1618, 104),   # Abdullah
+        ]
+        tier4_males = [
+            ("banten",   327, 2005, 107),   # Ricky
+            ("jatim",    660, 1982, 109),   # Fiki
+            ("jakarta", 1500, 1982, 114),   # Bintang
+            ("sultra",  1832, 2005, 108),   # Naufal
+        ]
+        nl_eye_y = 1942
+        t1_fade_y, t1_fade_span, t1_aerial = 1350, 210, 0.018
+        t2_fade_y, t2_fade_span, t2_aerial = 1565, 155, 0.010
+        veil_y, veil_ry, veil_alpha = 1525, 110, 22
+        t3_fade_y, t3_fade_span, t3_aerial, t3_shadow, t3_lw = 2055, 170, 0.0, 0.28, 0.07
+        nl_is_hero = False
+    else:
+        tier1_females = [
+            ("bengkulu", 440,  945,  96),   # Suri (Giant Suntiang — comfortably below subtitle!)
+            ("sumsel",   860,  950,  99),   # Andini (Aesan Gede Red-Gold)
+            ("lampung", 1300,  950,  99),   # Afifah (Siger Red-Gold)
+            ("kalteng", 1720,  960,  97),   # Avillia (Giant Dayak — crown top ~541, ~73px below subtitle!)
+        ]
+        tier2_females = [
+            ("papua",    307, 1220, 101),   # Jesica (Cenderawasih — mirrored inward to open left meadow!)
+            ("sulsel",   615, 1240,  99),   # Khodijah (Maroon Baju Bodo)
+            ("kaltim",   925, 1240, 100),   # Hafizha (Black-Gold)
+            ("ntt",     1235, 1240,  99),   # Putu Elsy (Black-White — optically matched)
+            ("malut",   1545, 1240,  99),   # Nadia (Ivory-Gold)
+            ("jabar",   1853, 1220, 100),   # Giany (Emerald Sunda — slightly tucked so right meadow opens cleanly!)
+        ]
+        tier3_males = [
+            ("jambi",    342, 1680, 103),   # Ridho (Black-Gold Silat — symmetric inward margin)
+            ("sulbar",   630, 1660, 102),   # Haerul (Emerald Mandar)
+            ("kalsel",   925, 1650, 104),   # Gastin (Crimson-Gold Banjar)
+            ("sumut",   1235, 1655, 104),   # Ainal (Crimson-Gold Mandailing)
+            ("kepri",   1535, 1665, 104),   # Awrel (Emerald Melayu)
+            ("aceh",    1832, 1675, 102),   # Abdullah (Tall Kupiah cleanly below Giany)
+        ]
+        tier4_males = [
+            ("banten",   327, 1995, 107),   # Ricky (Low Udheng — symmetric inward margin opening wide left meadow!)
+            ("jatim",    660, 1970, 109),   # Fiki (Jet-Black Beskap)
+            ("jakarta", 1500, 1970, 114),   # Bintang (Jet-Black Demang — optically lifted to match Fiki!)
+            ("sultra",  1832, 1995, 108),   # Naufal (Low Kampuru — slightly inward opening wide right meadow!)
+        ]
+        nl_eye_y = 1925
+        t1_fade_y, t1_fade_span, t1_aerial = 1340, 220, 0.04
+        t2_fade_y, t2_fade_span, t2_aerial = 1620, 180, 0.025
+        veil_y, veil_ry, veil_alpha = 1595, 180, 60
+        t3_fade_y, t3_fade_span, t3_aerial, t3_shadow, t3_lw = 1925, 165, 0.01, 0.24, 0.10
+        nl_is_hero = True
 
     # Draw Tier 1
     t1_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for key, tx, ty, fh in sorted(tier1_females, key=lambda t: abs(t[1] - cx), reverse=True):
-        im, xy = prepare_cutout(cfg_all, key, fh, tx, ty, fade_below_y_canvas=1340, fade_span=220, aerial_lift=0.04)
+        im, xy = prepare_cutout(cfg_all, key, fh, tx, ty, fade_below_y_canvas=t1_fade_y, fade_span=t1_fade_span, aerial_lift=t1_aerial)
         composite_member(t1_layer, backdrop_ref, im, xy, shadow_alpha=0.18, shadow_blur=sc(9), shadow_offset=(0, sc(4)), lightwrap=0.12)
     canvas.alpha_composite(t1_layer)
 
-    # Draw Tier 2
+    # Draw Tier 2 (fade Giany's lower robe cleanly behind Abdullah so right meadow opens)
     t2_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for key, tx, ty, fh in sorted(tier2_females, key=lambda t: abs(t[1] - cx), reverse=True):
-        im, xy = prepare_cutout(cfg_all, key, fh, tx, ty, fade_below_y_canvas=1700, fade_span=220, aerial_lift=0.025)
+        im, xy = prepare_cutout(cfg_all, key, fh, tx, ty, fade_below_y_canvas=t2_fade_y, fade_span=t2_fade_span, aerial_lift=t2_aerial)
+        if key == "papua":
+            im = smooth_papua_hair_notch(im)
         composite_member(t2_layer, canvas, im, xy, shadow_alpha=0.20, shadow_blur=sc(10), shadow_offset=(0, sc(5)), lightwrap=0.11)
     canvas.alpha_composite(t2_layer)
 
     # Subtle luminous mist cushion between Upper (Female) and Lower (Male)
     mid_veil = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    clean_soft_halo(mid_veil, cx, 1595, W // 2 + 120, 180, color=(254, 252, 246, 60))
+    clean_soft_halo(mid_veil, cx, veil_y, W // 2 + 120, veil_ry, color=(254, 252, 246, veil_alpha))
     canvas.alpha_composite(mid_veil)
 
-    # Draw Tier 3
+    # Draw Tier 3 (fade coat hems cleanly behind Naufal's shoulders so right emerald terrace shines!)
     t3_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for key, tx, ty, fh in sorted(tier3_males, key=lambda t: abs(t[1] - cx), reverse=True):
-        im, xy = prepare_cutout(cfg_all, key, fh, tx, ty, fade_below_y_canvas=2075, fade_span=220, aerial_lift=0.01)
-        composite_member(t3_layer, canvas, im, xy, shadow_alpha=0.24, shadow_blur=sc(11), shadow_offset=(0, sc(5)), lightwrap=0.10)
+        im, xy = prepare_cutout(cfg_all, key, fh, tx, ty, fade_below_y_canvas=t3_fade_y, fade_span=t3_fade_span, aerial_lift=t3_aerial)
+        composite_member(t3_layer, canvas, im, xy, shadow_alpha=t3_shadow, shadow_blur=sc(12), shadow_offset=(0, sc(5)), lightwrap=t3_lw)
     canvas.alpha_composite(t3_layer)
 
     # Draw Tier 4 + NL Ery Yudha (raised cleanly above the Nusantara foliage + 10-flora footer!)
@@ -1302,8 +1398,8 @@ def render_grand_single_feed(cfg_all: dict) -> Path:
         im, xy = prepare_cutout(cfg_all, key, fh, tx, ty, fade_below_y_canvas=2510, fade_span=230)
         composite_member(t4_layer, canvas, im, xy, shadow_alpha=0.28, shadow_blur=sc(13), shadow_offset=(0, sc(6)), lightwrap=0.09)
 
-    nl_im, nl_xy = prepare_cutout(cfg_all, "nl", 118, cx, 1925, fade_below_y_canvas=2540, fade_span=220)
-    composite_member(t4_layer, canvas, nl_im, nl_xy, lightwrap=0.09, is_hero=True)
+    nl_im, nl_xy = prepare_cutout(cfg_all, "nl", 118, cx, nl_eye_y, fade_below_y_canvas=2540, fade_span=220)
+    composite_member(t4_layer, canvas, nl_im, nl_xy, shadow_alpha=0.32, shadow_blur=sc(13), shadow_offset=(0, sc(5)), lightwrap=0.08, is_hero=nl_is_hero)
 
     apply_cohesive_glaze(t4_layer, strength=0.02)
     canvas.alpha_composite(t4_layer)
@@ -1324,10 +1420,19 @@ def render_grand_single_feed(cfg_all: dict) -> Path:
 
     out_dir = OUT_ROOT / "02_Single_Feed"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"Grand_Contingent_21_Single_Feed_{W}x{H}.png"
+    out_path = out_dir / out_filename
     canvas.convert("RGB").save(out_path, "PNG")
     print("Saved Single Feed:", out_path)
     return out_path
+
+
+def render_grand_single_feed(cfg_all: dict) -> Path:
+    return _render_single_feed_impl(cfg_all, "Grand_Contingent_21_Single_Feed_2160x2880.png", elevated_mid=False)
+
+
+def render_grand_single_feed_v2(cfg_all: dict) -> Path:
+    """Variant with elevated, high-clarity middle male tier (no milky foreground fog)."""
+    return _render_single_feed_impl(cfg_all, "Grand_Contingent_21_Single_Feed_v2_2160x2880.png", elevated_mid=True)
 
 
 def main():
