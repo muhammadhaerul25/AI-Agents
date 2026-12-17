@@ -395,6 +395,19 @@ def draw_wonderland_title(
     return sub_y + sh
 
 
+def apply_turf_blend_mask(im: Image.Image) -> Image.Image:
+    """Elliptically feather outer/bottom sprite grass patches so creatures blend natively into painted terrain."""
+    w, h = im.size
+    out = im.copy()
+    mask = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(mask)
+    md.rectangle([0, 0, w, int(h * 0.72)], fill=255)
+    md.ellipse([int(w * 0.08), int(h * 0.56), int(w * 0.92), int(h * 0.97)], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(max(6, min(w, h) // 14)))
+    out.putalpha(ImageChops.multiply(out.split()[3], mask))
+    return out
+
+
 def place_mystical_spirit(
     canvas: Image.Image,
     rel_path: str,
@@ -407,6 +420,7 @@ def place_mystical_spirit(
     rotate_deg: float = 0.0,
     halo_color=(212, 236, 252, 110),
     soft_bottom: bool = False,
+    blend_ground: bool = False,
 ) -> None:
     """
     Composite a real delegate flora/fauna cutout as an ethereal mystical Wonderland guardian spirit:
@@ -431,7 +445,9 @@ def place_mystical_spirit(
     im_eth = rgb.convert("RGBA")
     im_eth.putalpha(alpha)
 
-    if soft_bottom:
+    if blend_ground:
+        im_eth = apply_turf_blend_mask(im_eth)
+    elif soft_bottom:
         im_eth = apply_bottom_fade(im_eth, int(im_eth.height * 0.68), im_eth.height)
 
     im_eth = rd.set_opacity(im_eth, opacity)
@@ -448,6 +464,7 @@ def place_ethereal_rgba(
     cx: int,
     cy: int,
     opacity: float = 0.84,
+    blend_ground: bool = False,
 ) -> None:
     """Harmonize an already-composed RGBA habitat sprite (tree + perched primate) into Wonderland cerulean mist."""
     alpha = im.split()[3]
@@ -456,6 +473,8 @@ def place_ethereal_rgba(
     rgb = Image.blend(rgb, cool_mist, 0.16)
     im_eth = rgb.convert("RGBA")
     im_eth.putalpha(alpha)
+    if blend_ground:
+        im_eth = apply_turf_blend_mask(im_eth)
     im_eth = rd.set_opacity(im_eth, opacity)
     rd.paste_centered(canvas, im_eth, cx, cy)
 
@@ -818,7 +837,7 @@ def tint_wonderland_cerulean(im_rgb: Image.Image) -> Image.Image:
     return Image.blend(cooled, cerulean_veil, 0.22)
 
 
-def build_wonderland_backdrop_grid(W: int, H: int, cfg_all: dict) -> Image.Image:
+def build_wonderland_backdrop_grid(W: int, H: int, cfg_all: dict, bg_rel: str = "shared/layers/wonderland_indonesia_panorama.jpg") -> Image.Image:
     """
     Open Cool Cerulean-Blue Wonderland Indonesia Panoramic Backdrop (6480x2880) with ALL 21 Flora & Fauna:
       - Open airy landscape (Raja Ampat lagoon & waterfall, Bromo, Borobudur, Emerald Terraces — NOT a dark jungle!)
@@ -829,7 +848,7 @@ def build_wonderland_backdrop_grid(W: int, H: int, cfg_all: dict) -> Image.Image
     """
     canvas = Image.new("RGBA", (W, H), (236, 246, 254, 255))
 
-    wl_path = ROOT / "shared/layers/wonderland_indonesia_panorama.jpg"
+    wl_path = ROOT / bg_rel
     if wl_path.exists():
         wl = Image.open(wl_path).convert("RGB")
         ww, wh = wl.size
@@ -950,7 +969,7 @@ def build_foreground_flora_layer_grid(W: int, H: int, cfg_all: dict) -> Image.Im
     return layer
 
 
-def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict, anoa_xy: tuple[int, int] = (2074, 2118)) -> Image.Image:
+def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict, anoa_xy: tuple[int, int] = (2074, 2118), bg_rel: str = "shared/layers/wonderland_indonesia_panorama.jpg") -> Image.Image:
     """
     Open Cool Cerulean-Blue Wonderland Indonesia Backdrop for Single Feed (2160x2880):
       - Open Raja Ampat–Bromo–Borobudur–Terraces landscape tinted cool sky-blue
@@ -959,7 +978,7 @@ def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict, anoa_xy: tup
     """
     canvas = Image.new("RGBA", (W, H), (236, 246, 254, 255))
 
-    wl_path = ROOT / "shared/layers/wonderland_indonesia_panorama.jpg"
+    wl_path = ROOT / bg_rel
     if wl_path.exists():
         wl = Image.open(wl_path).convert("RGB")
         ww, wh = wl.size
@@ -1033,6 +1052,121 @@ def build_wonderland_backdrop_single(W: int, H: int, cfg_all: dict, anoa_xy: tup
             (1385, 440, 1655, 630),  # Elang Jawa
             (1775, 350, 2145, 620),  # Elang Bondol
         ],
+    )
+    return canvas
+
+
+def build_wonderland_blended_grid(W: int, H: int, cfg_all: dict, bg_rel: str = "shared/layers/wonderland_indonesia_nature_only.jpg") -> Image.Image:
+    """
+    Truly blended standalone 3x1 Wonderland Panorama (6480x2880, ZERO abrupt green side blocks, pure nature) for reuse:
+      - Unblemished ocean horizon & Raja Ampat cliffs with gentle feathered emerald shore contours
+      - All 11 faunas organically embedded on real hillside & rice-terrace landforms via feathered turf edges.
+    """
+    canvas = Image.new("RGBA", (W, H), (236, 246, 254, 255))
+    wl_path = ROOT / bg_rel
+    if wl_path.exists():
+        wl = Image.open(wl_path).convert("RGB")
+        ww, wh = wl.size
+        wl_crop = wl.crop((0, int(wh * 0.08), ww, int(wh * 0.90))).resize((W, H), Image.Resampling.LANCZOS)
+        canvas.alpha_composite(tint_wonderland_cerulean(wl_crop).convert("RGBA"), (0, 0))
+
+    # Gentle natural grass headland shelves only at outer terrace edges (zero vertical wall!)
+    paint_grounded_watercolor_hills(canvas, "left",  0,    1940, 640,  2600, alpha_boost=0.58)
+    paint_grounded_watercolor_hills(canvas, "right", 5780, 1980, W,    2600, alpha_boost=0.62)
+
+    SPR = "shared/layers/wonderland_sprites"
+    place_mystical_spirit(canvas, f"{SPR}/bird_hornbill_flying.png",     cx=490,  cy=385, max_w=490, max_h=350, opacity=0.84, halo_color=(220, 240, 255, 95))
+    place_mystical_spirit(canvas, f"{SPR}/bird_jalak_lawu_flying.png",   cx=1695, cy=335, max_w=310, max_h=230, opacity=0.78, halo_color=(220, 240, 255, 85))
+    place_mystical_spirit(canvas, f"{SPR}/bird_elang_jawa_flying.png",   cx=4665, cy=285, max_w=365, max_h=240, opacity=0.80, halo_color=(220, 240, 255, 85))
+    place_mystical_spirit(canvas, f"{SPR}/bird_elang_bondol_flying.png", cx=6065, cy=295, max_w=465, max_h=315, opacity=0.84, halo_color=(220, 240, 255, 95))
+
+    left_tree = build_seamless_primate_tree("left", cfg_all, tree_w=820, tree_h=970)
+    right_tree = build_seamless_primate_tree("right", cfg_all, tree_w=820, tree_h=970)
+    add_ground_shadow(canvas, 285, 2005, 165, 20)
+    add_ground_shadow(canvas, 6195, 2095, 165, 20)
+    place_ethereal_rgba(canvas, left_tree,  cx=285,  cy=1550, opacity=0.88, blend_ground=True)
+    place_ethereal_rgba(canvas, right_tree, cx=6195, cy=1640, opacity=0.88, blend_ground=True)
+
+    add_ground_shadow(canvas, 445, 2045, 105, 16)
+    place_mystical_spirit(canvas, cfg_all["banten"]["hero_asset"], cx=445,  cy=1975, max_w=295, max_h=215, opacity=0.84, mirror=False, halo_color=None, blend_ground=True)
+    add_ground_shadow(canvas, 235, 2245, 150, 20)
+    place_mystical_spirit(canvas, cfg_all["jambi"]["hero_asset"],  cx=235,  cy=2135, max_w=420, max_h=305, opacity=0.88, mirror=False, halo_color=None, blend_ground=True)
+    add_ground_shadow(canvas, 390, 2340, 72, 12)
+    place_mystical_spirit(canvas, cfg_all["sulbar"]["hero_asset"], cx=390,  cy=2285, max_w=215, max_h=158, opacity=0.88, mirror=True,  halo_color=None, blend_ground=True)
+
+    add_ground_shadow(canvas, 5915, 2255, 92, 14)
+    place_mystical_spirit(canvas, cfg_all["sultra"]["hero_asset"], cx=5915, cy=2185, max_w=270, max_h=205, opacity=0.86, mirror=True,  halo_color=None, blend_ground=True)
+    add_ground_shadow(canvas, 6235, 2405, 160, 21)
+    place_mystical_spirit(canvas, cfg_all["aceh"]["hero_asset"],   cx=6235, cy=2280, max_w=440, max_h=335, opacity=0.88, mirror=True,  halo_color=None, blend_ground=True)
+
+    draw_wonderland_sparkles(
+        canvas, seed=502027, count=50,
+        regions=[(120, 120, 2100, 660), (2250, 140, 4230, 540), (4380, 120, 6360, 660)],
+        avoid_boxes=[(220, 190, 760, 580), (1520, 200, 1870, 470), (4460, 145, 4870, 425), (5810, 120, 6320, 475)],
+    )
+    return canvas
+
+
+def build_wonderland_blended_single(W: int, H: int, cfg_all: dict, bg_rel: str = "shared/layers/wonderland_indonesia_nature_only.jpg") -> Image.Image:
+    """
+    Truly blended standalone 3:4 Single Feed Wonderland background (2160x2880, ZERO artificial side blocks, pure nature):
+      - Natural seamless sky gradient flowing down into full-width Raja Ampat / Bromo / Rainforest Valley / Rice Terraces
+      - All 11 faunas seated directly on real painted slopes & emerald terraces with softly feathered grass bases.
+    """
+    wl_path = ROOT / bg_rel
+    wl = Image.open(wl_path).convert("RGB")
+    ww, wh = wl.size
+    wl_sub = wl.crop((int(ww * 0.02), int(wh * 0.04), int(ww * 0.98), wh))
+    wl_blue = tint_wonderland_cerulean(wl_sub)
+
+    # Extend serene cerulean top sky smoothly into upper canvas while placing tall rich landscape across bottom 62%
+    sky_strip = wl_blue.crop((0, 0, wl_blue.width, 40)).resize((W, 1460), Image.Resampling.BILINEAR)
+    land_h = 1780
+    land_rgb = wl_blue.resize((W, land_h), Image.Resampling.LANCZOS)
+
+    canvas = Image.new("RGBA", (W, H), (234, 245, 253, 255))
+    canvas.paste(sky_strip, (0, 0))
+    land_rgba = land_rgb.convert("RGBA")
+    lm = Image.new("L", (1, land_h), 255)
+    lpx = lm.load()
+    for y in range(340):
+        t = y / 340.0
+        lpx[0, y] = int(round(255 * (t * t * (3.0 - 2.0 * t))))
+    land_rgba.putalpha(lm.resize((W, land_h), Image.Resampling.NEAREST))
+    canvas.alpha_composite(land_rgba, (0, H - land_h))
+
+    SPR = "shared/layers/wonderland_sprites"
+    place_mystical_spirit(canvas, f"{SPR}/bird_hornbill_flying.png",     cx=240,  cy=495, max_w=320, max_h=225, opacity=0.84, halo_color=(220, 240, 255, 95))
+    place_mystical_spirit(canvas, f"{SPR}/bird_jalak_lawu_flying.png",   cx=680,  cy=525, max_w=190, max_h=140, opacity=0.78, halo_color=(220, 240, 255, 85))
+    place_mystical_spirit(canvas, f"{SPR}/bird_elang_jawa_flying.png",   cx=1490, cy=525, max_w=220, max_h=150, opacity=0.78, halo_color=(220, 240, 255, 85))
+    place_mystical_spirit(canvas, f"{SPR}/bird_elang_bondol_flying.png", cx=1930, cy=480, max_w=315, max_h=215, opacity=0.84, halo_color=(220, 240, 255, 95))
+
+    # Roots anchored directly into green forest ridge (left) and emerald palm-terrace bench (right)
+    left_tree = build_seamless_primate_tree("left", cfg_all, tree_w=360, tree_h=430)
+    right_tree = build_seamless_primate_tree("right", cfg_all, tree_w=345, tree_h=415)
+    add_ground_shadow(canvas, 145, 2125, 76, 10)
+    add_ground_shadow(canvas, 2000, 2330, 74, 10)
+    place_ethereal_rgba(canvas, left_tree,  cx=145,  cy=1915, opacity=0.88, blend_ground=True)
+    place_ethereal_rgba(canvas, right_tree, cx=2000, cy=2125, opacity=0.88, blend_ground=True)
+
+    # Left solid green hillside (left of waterfall at x~310) & sunlit grassy headland (right of waterfall at x~585)
+    add_ground_shadow(canvas, 125, 2265, 52, 9)
+    place_mystical_spirit(canvas, cfg_all["banten"]["hero_asset"], cx=125,  cy=2225, max_w=132, max_h=98,  opacity=0.86, mirror=False, halo_color=None, blend_ground=True)
+    add_ground_shadow(canvas, 165, 2410, 68, 11)
+    place_mystical_spirit(canvas, cfg_all["jambi"]["hero_asset"],  cx=165,  cy=2365, max_w=165, max_h=122, opacity=0.88, mirror=False, halo_color=None, blend_ground=True)
+    add_ground_shadow(canvas, 585, 2405, 44, 8)
+    place_mystical_spirit(canvas, cfg_all["sulbar"]["hero_asset"], cx=585,  cy=2375, max_w=105, max_h=80,  opacity=0.88, mirror=True,  halo_color=None, blend_ground=True)
+
+    # Right rolling emerald rice terraces: Anoa & Gajah Sumatera firmly on solid green terraces!
+    add_ground_shadow(canvas, 1755, 2435, 48, 8)
+    place_mystical_spirit(canvas, cfg_all["sultra"]["hero_asset"], cx=1755, cy=2395, max_w=126, max_h=96,  opacity=0.88, mirror=True,  halo_color=None, blend_ground=True)
+    add_ground_shadow(canvas, 1995, 2480, 66, 10)
+    place_mystical_spirit(canvas, cfg_all["aceh"]["hero_asset"],   cx=1995, cy=2425, max_w=160, max_h=122, opacity=0.88, mirror=True,  halo_color=None, blend_ground=True)
+
+    draw_wonderland_sparkles(
+        canvas, seed=202750, count=28,
+        regions=[(100, 140, 2060, 720)],
+        avoid_boxes=[(55, 355, 425, 625), (565, 430, 800, 620), (1355, 430, 1625, 620), (1745, 345, 2110, 610)],
     )
     return canvas
 
@@ -1120,9 +1254,9 @@ def render_grand_grid_3x1(cfg_all: dict) -> Path:
     # --- Prepare Sleek Low Natural-Aspect Nusantara Tropical Foliage Footer (ZERO stretching / zero 'gepeng'!) ---
     foliage_layer = build_natural_foliage_footer(W, H, target_h=sc(220))
 
-    # --- Header in Tile 2 Center (Larger bold title & enlarged Montserrat-700 subtitle fitting clear!) ---
-    rd.draw_official_logo_header(canvas, cx=cx, top_y=sc(38), scale=0.86 * S)
+    # --- Header in Tile 2 Center (Title halo painted first so all 3 official logos stay 100% crisp & solid!) ---
     draw_wonderland_title(canvas, cx=cx, y_top=sc(152), scale_mult=1.29, sub_size_px=sc(15.6), sub_above=False)
+    rd.draw_official_logo_header(canvas, cx=cx, top_y=sc(38), scale=0.86 * S)
 
     backdrop_ref = canvas.copy()
 
@@ -1286,9 +1420,9 @@ def _render_single_feed_impl(cfg_all: dict, out_filename: str, elevated_mid: boo
     anoa_xy = (2064, 1758) if elevated_mid else (2074, 2118)
     canvas = build_wonderland_backdrop_single(W, H, cfg_all, anoa_xy=anoa_xy)
 
-    # Top Header — 3 Logos + Classic 'THE GUARDIANS OF NUSANTARA' above (no top pill badge)
-    rd.draw_official_logo_header(canvas, cx=cx, top_y=sc(32), scale=0.82 * S)
+    # Top Header — Title halo drawn first, then 100% crisp opaque 3-Logo Lockup above!
     draw_wonderland_title(canvas, cx=cx, y_top=sc(136), scale_mult=0.98)
+    rd.draw_official_logo_header(canvas, cx=cx, top_y=sc(32), scale=0.82 * S)
 
     backdrop_ref = canvas.copy()
 
@@ -1435,10 +1569,68 @@ def render_grand_single_feed_v2(cfg_all: dict) -> Path:
     return _render_single_feed_impl(cfg_all, "Grand_Contingent_21_Single_Feed_v2_2160x2880.png", elevated_mid=True)
 
 
+def render_grand_clean_backgrounds(cfg_all: dict) -> list[Path]:
+    """Export pure Wonderland backgrounds (zero people, zero text, zero logos) into 04_Assets."""
+    out_dir = OUT_ROOT / "04_Assets"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    saved: list[Path] = []
+
+    nature_bg = "shared/layers/wonderland_indonesia_nature_only.jpg"
+    specs = [
+        (
+            "Grand_Contingent_21_Grid_3x1_Backdrop_Clean_6480x2880.png",
+            "Grand_Contingent_21_Grid_3x1_Backdrop_With_Flora_6480x2880.png",
+            sc(3240), sc(1440),
+            lambda w, h: build_wonderland_backdrop_grid(w, h, cfg_all, bg_rel=nature_bg),
+            lambda w, h: build_foreground_flora_layer_grid(w, h, cfg_all),
+        ),
+        (
+            "Grand_Contingent_21_Single_Feed_Backdrop_Clean_2160x2880.png",
+            "Grand_Contingent_21_Single_Feed_Backdrop_With_Flora_2160x2880.png",
+            sc(1080), sc(1440),
+            lambda w, h: build_wonderland_backdrop_single(w, h, cfg_all, anoa_xy=(2064, 1758), bg_rel=nature_bg),
+            lambda w, h: build_foreground_flora_layer_single(w, h, cfg_all),
+        ),
+        (
+            "Grand_Contingent_21_Grid_3x1_Backdrop_Blended_Clean_6480x2880.png",
+            "Grand_Contingent_21_Grid_3x1_Backdrop_Blended_With_Flora_6480x2880.png",
+            sc(3240), sc(1440),
+            lambda w, h: build_wonderland_blended_grid(w, h, cfg_all, bg_rel=nature_bg),
+            lambda w, h: build_foreground_flora_layer_grid(w, h, cfg_all),
+        ),
+        (
+            "Grand_Contingent_21_Single_Feed_Backdrop_Blended_Clean_2160x2880.png",
+            "Grand_Contingent_21_Single_Feed_Backdrop_Blended_With_Flora_2160x2880.png",
+            sc(1080), sc(1440),
+            lambda w, h: build_wonderland_blended_single(w, h, cfg_all, bg_rel=nature_bg),
+            lambda w, h: build_foreground_flora_layer_single(w, h, cfg_all),
+        ),
+    ]
+
+    for clean_name, flora_name, w, h, build_bg, build_flora in specs:
+        bg = build_bg(w, h)
+        p_clean = out_dir / clean_name
+        bg.convert("RGB").save(p_clean, "PNG")
+        print("Saved Clean Backdrop:", p_clean)
+        saved.append(p_clean)
+
+        with_flora = bg.copy()
+        with_flora.alpha_composite(build_natural_foliage_footer(w, h, target_h=sc(220)))
+        with_flora.alpha_composite(build_flora(w, h))
+        p_flora = out_dir / flora_name
+        with_flora.convert("RGB").save(p_flora, "PNG")
+        print("Saved Backdrop With Flora:", p_flora)
+        saved.append(p_flora)
+
+    return saved
+
+
 def main():
     cfg_all = load_all_delegates()
     render_grand_grid_3x1(cfg_all)
     render_grand_single_feed(cfg_all)
+    render_grand_single_feed_v2(cfg_all)
+    render_grand_clean_backgrounds(cfg_all)
     print("\nDone! All Grand Contingent 21 Guardians v5 (Wonderland Edition) assets saved in:", OUT_ROOT)
 
 
