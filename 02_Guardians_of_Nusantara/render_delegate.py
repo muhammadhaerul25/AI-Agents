@@ -615,6 +615,8 @@ def draw_social_pill(
     pill_w: int = 920,
     pill_h: int = 64,
     ig_handle: str = "@sseaypindonesia",
+    font_name: str = "Montserrat-600.ttf",
+    max_allowed_ratio: float = 0.87,
 ):
     """Sleek Anniversary-Gold trimmed vector social bar with soft elevation shadow & subtle vertical dividers."""
     pill_box = Image.new("RGBA", (pill_w + sc(40), pill_h + sc(40)), (0, 0, 0, 0))
@@ -638,11 +640,11 @@ def draw_social_pill(
         ("fb", "SSEAYP International Indonesia"),
     ]
     icon_gap = int(ic * 0.36)
-    item_gap = int(pill_w * 0.036)
+    item_gap = int(pill_w * 0.034)
 
-    max_allowed = int(pill_w * 0.87)
+    max_allowed = int(pill_w * max_allowed_ratio)
     while font_sz > 10:
-        f_soc = font("Montserrat-600.ttf", font_sz)
+        f_soc = font(font_name, font_sz)
         widths = [ic + icon_gap + (d.textbbox((0, 0), txt, font=f_soc)[2] - d.textbbox((0, 0), txt, font=f_soc)[0]) for _, txt in items]
         total_w = sum(widths) + item_gap * (len(items) - 1)
         if total_w <= max_allowed:
