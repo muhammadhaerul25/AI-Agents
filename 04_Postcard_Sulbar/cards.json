@@ -1,0 +1,98 @@
+[
+  {
+    "no": 1, "slug": "Greetings_Cover",
+    "title": "Greetings from West Sulawesi", "ribbon": "Land of the Mandar",
+    "place": "West Sulawesi", "region": "Sulawesi · Indonesia", "coords": "2.7° S · 118.9° E",
+    "quote": "Welcome to my home, where the sea meets the mountains.",
+    "art_brief": "Haerul waving, collage of Sulbar icons",
+    "art_anchor_y": 0.98,
+    "description": "West Sulawesi (Sulawesi Barat) became an Indonesian province in 2004. It has six regencies stretching from the Makassar Strait coast up to the cool Mamasa highlands, and it is the homeland of the Mandar people, known for their seafaring skills, silk weaving and warm hospitality.",
+    "fact": "The provincial capital, Mamuju, faces the Makassar Strait, an important international sea lane between Borneo and Sulawesi."
+  },
+  {
+    "no": 2, "slug": "Sandeq_Sailboat",
+    "title": "Sandeq Sailboat", "ribbon": "Mandar Maritime Heritage",
+    "place": "Majene", "region": "Mandar Coast", "coords": "3.5° S · 118.9° E",
+    "quote": "Built by Mandar hands, carried by the wind.",
+    "art_brief": "Haerul sailing a sandeq outrigger",
+    "art_anchor_y": 0.85,
+    "description": "The sandeq is the traditional outrigger sailboat of the Mandar people. It is slim, light and built for speed, and fishermen have used it for generations to sail the open sea. Every year the Sandeq Race brings dozens of these boats together on a voyage along the Sulawesi coast.",
+    "fact": "'Sandeq' means 'pointed' in the Mandar language, after the boat's sharp, slender bow. It can reach speeds of 15 to 20 knots."
+  },
+  {
+    "no": 3, "slug": "Island_and_Beach",
+    "title": "Karampuang Island", "ribbon": "Turquoise Coast of Mamuju",
+    "place": "Karampuang", "region": "Mamuju", "coords": "2.6° S · 118.9° E",
+    "quote": "Clear water, white sand, and a sunset worth the journey.",
+    "art_brief": "Haerul relaxing on a tropical island beach",
+    "art_anchor_y": 0.98,
+    "description": "A short boat ride from the city of Mamuju, Karampuang Island has clear turquoise water, coral gardens and calm white-sand beaches. The Mandar coastline from Mamuju to Majene is lined with quiet bays, cliffs and fishing villages.",
+    "fact": "Along the Majene coast, Dato Beach is known for limestone cliffs that glow gold at sunset."
+  },
+  {
+    "no": 4, "slug": "Mamasa_Highlands",
+    "title": "Mamasa Highlands", "ribbon": "Mist, Coffee and Ancestral Homes",
+    "place": "Mamasa", "region": "Highlands", "coords": "3.0° S · 119.3° E",
+    "quote": "Up in the clouds, time slows down.",
+    "art_brief": "Haerul in jacket with coffee, Mamasa houses",
+    "art_anchor_y": 0.98,
+    "description": "High in the mountains of West Sulawesi, Mamasa is a cool, misty land of rice terraces, pine forests and waterfalls. Its traditional banua houses have grand, boat-shaped roofs and carved wooden walls, and the region also grows some of the finest highland coffee in Sulawesi.",
+    "fact": "The Mamasa people share deep cultural roots with their Toraja neighbours, which you can see in their carved ancestral houses."
+  },
+  {
+    "no": 5, "slug": "Sayyang_Patuddu",
+    "title": "Sayyang Pattu'du", "ribbon": "The Dancing Horse Parade",
+    "place": "Polewali Mandar", "region": "Mandar", "coords": "3.4° S · 119.3° E",
+    "quote": "Horses that dance to the rhythm of the rebana.",
+    "art_brief": "Haerul beside a dancing horse with rebana",
+    "art_anchor_y": 0.98,
+    "description": "Sayyang Pattu'du is a joyful Mandar tradition that honours children who have completed (khatam) reading the Qur'an. Beautifully dressed riders sit on horses trained to dance and nod to the beat of rebana drums, while poets recite kalindaqdaq verses along the parade.",
+    "fact": "The horses are specially trained to 'dance' by lifting their front legs in time with the drums."
+  },
+  {
+    "no": 6, "slug": "Lipaq_Sabe_Mandar",
+    "title": "Lipa' Sa'be Mandar", "ribbon": "Hand-Woven Mandar Silk",
+    "place": "Tinambung", "region": "Polewali Mandar", "coords": "3.5° S · 118.8° E",
+    "quote": "Every thread tells a story of patience and pride.",
+    "art_brief": "Haerul presenting a silk sarong at a loom",
+    "description": "Lipa' Sa'be is the hand-woven silk sarong of the Mandar people. Its bold striped and checked patterns are woven thread by thread on traditional wooden looms, and a single piece can take weeks to finish. It is worn proudly at weddings, ceremonies and celebrations.",
+    "fact": "The sarong I wear in this postcard series is a Lipa' Sa'be Mandar."
+  },
+  {
+    "no": 7, "slug": "Mandar_Cuisine",
+    "title": "Taste of Mandar", "ribbon": "Jepa · Bau Peapi · Golla Kambu",
+    "place": "Majene", "region": "Mandar Kitchen", "coords": "3.5° S · 118.9° E",
+    "quote": "From the sea and the garden, straight to the table.",
+    "art_brief": "Chef Haerul serving jepa and fish stew",
+    "description": "Mandar food is simple, fresh and full of the sea. Jepa is a round flatbread made from cassava and coconut, traditionally eaten with Bau Peapi, a tangy-spicy fish stew seasoned with turmeric and dried young mango. For dessert, try Golla Kambu, a sweet made from glutinous rice, palm sugar and grated coconut.",
+    "fact": "In many Mandar homes, jepa takes the place of rice as the everyday staple."
+  },
+  {
+    "no": 8, "slug": "Mandar_Music",
+    "title": "Sounds of Mandar", "ribbon": "Kacaping · Rebana · Kalindaqdaq",
+    "place": "Polewali Mandar", "region": "Mandar", "coords": "3.4° S · 119.3° E",
+    "quote": "Strings and drums that carry the voice of our ancestors.",
+    "art_brief": "Haerul playing the kacaping Mandar",
+    "description": "Mandar music features the kacaping, a two-stringed boat-shaped lute, alongside the rhythmic rebana frame drum. Performances often accompany oral poetry like kalindaqdaq and kelong, weaving wisdom, humour and devotion into celebrations and community gatherings.",
+    "fact": "Kalindaqdaq poems are usually four lines long, much like a Malay pantun."
+  },
+  {
+    "no": 9, "slug": "Maleo_Guardian",
+    "title": "The Maleo", "ribbon": "Guardian Fauna of Sulawesi",
+    "place": "Sulawesi", "region": "Endemic Species", "coords": "Macrocephalon maleo",
+    "quote": "Small guardian, big heart: let's protect it together.",
+    "art_brief": "Explorer Haerul walking with a maleo bird",
+    "description": "The maleo is a remarkable bird found only on Sulawesi. Instead of sitting on its eggs, it buries them in sand warmed by the sun or by volcanic heat. Its chicks dig their own way out and can fly almost as soon as they hatch. The maleo is now critically endangered.",
+    "fact": "The maleo is endemic to Sulawesi (and nearby Buton), and its egg is about five times the size of a chicken egg."
+  },
+  {
+    "no": 10, "slug": "Haeruls_Journey",
+    "title": "Haerul's Journey", "ribbon": "From Mandar to Japan",
+    "place": "Mamuju → Tokyo", "region": "Garuda 50 Voyage", "coords": "35.7° N · 139.7° E",
+    "quote": "From the shores of Mandar, carrying friendship across the sea.",
+    "art_brief": "Map of Sulbar, Haerul on a plane to Japan",
+    "route_progress": 0.92,
+    "description": "This series follows my journey from West Sulawesi to Japan as a member of the Garuda 50 contingent of the Ship for Southeast Asian and Japanese Youth Program (SSEAYP) 2027. Thank you for being part of my story. I hope we meet again, in Mandar!",
+    "fact": "This set has 10 postcards, one for each of the wonders of West Sulawesi I want to share with you."
+  }
+]
