@@ -53,7 +53,7 @@ INK_SOFT = (78, 96, 116, 255)
 PROFILES = {
     "jatim": {
         "nick": "Fiki",
-        "mafa": "Spesial Soto Boyolali (SSB)",
+        "mafa": "Spesial Soto Boyolali",
         "mifa": "Iced Water",
         "song": "Negoro Angin — Denny Caknan",
         "movie": "Harry Potter Series",
@@ -74,7 +74,7 @@ PROFILES = {
     },
     "banten": {
         "nick": "Rick",
-        "mafa": "Nasi Goreng (All Variants)",
+        "mafa": "Nasi Goreng",
         "mifa": "Americano",
         "song": "Seperti Rahim Ibu — Efek Rumah Kaca",
         "movie": "Divergent",
@@ -91,14 +91,14 @@ PROFILES = {
     "sumsel": {
         "nick": "Andini",
         "mafa": "Pempek Keriting Candy",
-        "mifa": "Cinnamon Chocolate (Azza)",
-        "song": "Soleram (All Versions)",
+        "mifa": "Cinnamon Chocolate",
+        "song": "Soleram",
         "movie": "The Sound of Music",
     },
     "kalsel": {
         "nick": "Gastin",
         "mafa": "Soto Banjar",
-        "mifa": "Strong Coffee (All Variants)",
+        "mifa": "Strong Coffee",
         "song": "About You — The 1975",
         "movie": "Kung Fu Panda Trilogy",
     },
@@ -118,7 +118,7 @@ PROFILES = {
     },
     "kaltim": {
         "nick": "Fiza",
-        "mafa": "Pisang Goreng (Kopi Klotok)",
+        "mafa": "Pisang Goreng",
         "mifa": "Chagee Peach White Oolong",
         "song": "Manusia — Barasuara",
         "movie": "Lion",
@@ -324,11 +324,12 @@ def load_rounded_media(
     radius: int,
     border_col=(255, 255, 255, 110),
     warm_grade: bool = False,
+    centering: tuple[float, float] = (0.5, 0.5),
 ) -> Image.Image | None:
     if not path.exists():
         return None
     raw = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    img_rgb = ImageOps.fit(raw, size, method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+    img_rgb = ImageOps.fit(raw, size, method=Image.Resampling.LANCZOS, centering=centering)
     if warm_grade:
         img_rgb = ImageEnhance.Color(img_rgb).enhance(1.08)
         img_rgb = ImageEnhance.Contrast(img_rgb).enhance(1.05)
@@ -452,23 +453,29 @@ def build_boarding_pass(key: str, cfg: dict, prof: dict, seat: str, day: int) ->
         d.line([(xx, perf_y), (min(CW - sc(30), xx + dash), perf_y)], fill=(18, 59, 93, 80), width=max(2, sc(1.6)))
         xx += dash + gap
 
-    # 5. Row 1 — In-Flight Meal & Beverage tiles (with warm-graded culinary photo thumbnails!)
+    # 5. Row 1 — In-Flight Meal & Beverage tiles (with centered, warm-graded culinary photo thumbnails!)
     ty = perf_y + sc(18)
     th = sc(158)
     tgap = sc(20)
     tw = (CW - pad * 2 - tgap) // 2
+    MEDIA_CENTERING = {
+        ("food", "jabar"):   (0.22, 0.55),
+        ("food", "kaltim"):  (0.76, 0.36),
+        ("food", "sultra"):  (0.66, 0.55),
+        ("drink", "jabar"):  (0.50, 0.85),
+    }
     tiles = [
-        ("IN-FLIGHT MEAL", "Favorite Dish", prof["mafa"], RED, "meal", MEDIA_DIR / "foods" / f"{key}.jpg"),
-        ("BEVERAGE", "Favorite Drink", prof["mifa"], NAVY, "cup", MEDIA_DIR / "drinks" / f"{key}.jpg"),
+        ("IN-FLIGHT MEAL", "Favorite Dish", prof["mafa"], RED, "meal", MEDIA_DIR / "foods" / f"{key}.jpg", MEDIA_CENTERING.get(("food", key), (0.5, 0.5))),
+        ("BEVERAGE", "Favorite Drink", prof["mifa"], NAVY, "cup", MEDIA_DIR / "drinks" / f"{key}.jpg", MEDIA_CENTERING.get(("drink", key), (0.5, 0.5))),
     ]
-    for i, (lbl, sub, val, col, kind, media_path) in enumerate(tiles):
+    for i, (lbl, sub, val, col, kind, media_path, ctr) in enumerate(tiles):
         tx = pad + i * (tw + tgap)
         d.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=sc(14), fill=(255, 255, 255, 255), outline=(217, 164, 65, 150), width=max(2, sc(1.4)))
 
         thumb_sz = sc(122)
         thumb_x = tx + sc(16)
         thumb_y = ty + (th - thumb_sz) // 2
-        thumb = load_rounded_media(media_path, (thumb_sz, thumb_sz), radius=sc(12), border_col=(217, 164, 65, 210), warm_grade=True)
+        thumb = load_rounded_media(media_path, (thumb_sz, thumb_sz), radius=sc(12), border_col=(217, 164, 65, 210), warm_grade=True, centering=ctr)
         if thumb is not None:
             rd.paste_soft_shadow(card, thumb, (thumb_x, thumb_y), alpha_scale=0.24, blur=sc(7), offset=(0, sc(3)))
             d = ImageDraw.Draw(card)
