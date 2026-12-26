@@ -187,7 +187,7 @@ def cutout_afifah_adat(src_path: Path, out_path: Path) -> Image.Image:
         is_bg_fn=is_neutral_bg,
         seed_bottom_corners=0.25,
         interior_boxes=[
-            (0.24, 0.04, 0.76, 0.34, 2),  # Inside Siger Lampung open arches (step 2 catches tight arches)
+            (0.24, 0.04, 0.76, 0.215, 2), # Strictly upper Siger Lampung open arches (never touch solid band/jewel or face/eyes!)
             (0.20, 0.44, 0.80, 0.68, 3),  # Enclosed spaces inside bent elbows
             (0.75, 0.92, 0.99, 0.99, 4),  # Clear any isolated floor corner smudge
         ],
