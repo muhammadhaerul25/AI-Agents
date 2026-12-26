@@ -196,9 +196,23 @@ PROFILES = {
     },
 }
 
+PROFILE_VARIANTS = {
+    ("sulbar", "v2"): {
+        "song": "folklore — Taylor Swift",
+        "album_art": "sulbar_v2.jpg",
+    },
+}
+
 # Universal face scale & eye horizon (100% identical across all 20 delegates!)
 UNIFORM_FACE_H = 100
 UNIFORM_EYE_Y = 592
+
+# Per-delegate calibration overrides (target_face_h, target_eye_y) so visual face/torso framing
+# matches the cohort benchmark without altering shared ADAT_METRICS used by Grand Contingent.
+PORTRAIT_TUNING = {
+    "sultra": (114, 576),  # Naufal: lift & zoom in slightly to match cohort face scale
+    "malut":  (88,  580),  # Nadia: zoom out slightly & lift eyes to match cohort face scale
+}
 
 
 # ---------------------------------------------------------------------------
@@ -521,7 +535,8 @@ def build_boarding_pass(key: str, cfg: dict, prof: dict, seat: str, day: int) ->
     # Real Album Cover Art (fallback to gradient note if missing)
     aa = sc(94)
     ax, ay = px0 + sc(15), py + (ph - aa) // 2
-    album_art = load_rounded_media(MEDIA_DIR / "albums" / f"{key}.jpg", (aa, aa), radius=sc(10), border_col=(255, 255, 255, 130))
+    album_file = prof.get("album_art", f"{key}.jpg")
+    album_art = load_rounded_media(MEDIA_DIR / "albums" / album_file, (aa, aa), radius=sc(10), border_col=(255, 255, 255, 130))
     if album_art is not None:
         rd.paste_soft_shadow(card, album_art, (ax, ay), alpha_scale=0.35, blur=sc(8), offset=(0, sc(3)))
     else:
@@ -759,11 +774,16 @@ def make_profile_backdrop(W: int, H: int, entry: dict) -> Image.Image:
     return canvas
 
 
-def render_profile(cfg_all: dict, key: str, theme: str = "flight", out_dir: Path | None = None) -> Path:
+def render_profile(cfg_all: dict, key: str, theme: str = "flight", out_dir: Path | None = None, variant: str | None = None) -> Path:
     entry, seat = seat_lookup(theme)[key]
     day = entry["day"]
     cfg = cfg_all[key]
-    prof = PROFILES[key]
+    prof = dict(PROFILES[key])
+    if variant:
+        v_override = PROFILE_VARIANTS.get((key, variant))
+        if not v_override:
+            raise ValueError(f"Unknown profile variant ({key!r}, {variant!r})")
+        prof.update(v_override)
     target_dir = out_dir or (OUT_DIR if theme == "flight" else OUT_DIR_INDONESIA)
 
     W, H = sc(1080), sc(1920)
@@ -773,14 +793,15 @@ def render_profile(cfg_all: dict, key: str, theme: str = "flight", out_dir: Path
     canvas = make_profile_backdrop(W, H, entry)
     rcd.apply_tactile_cotton_paper(canvas, strength=0.014, seed=202800 + day)
 
-    # 2. Baju Adat portrait — 100% uniform face ratio (UNIFORM_FACE_H) & eye line (UNIFORM_EYE_Y) across all 20 delegates
+    # 2. Baju Adat portrait — uniform face ratio & eye line across all 20 delegates
     card_y = sc(978)
+    face_h_val, eye_y_val = PORTRAIT_TUNING.get(key, (UNIFORM_FACE_H, UNIFORM_EYE_Y))
     im, (px, py) = rgc.prepare_cutout(
         cfg_all,
         key=key,
-        target_face_h=sc(UNIFORM_FACE_H),
+        target_face_h=sc(face_h_val),
         target_cx=cx,
-        target_eye_y=sc(UNIFORM_EYE_Y),
+        target_eye_y=sc(eye_y_val),
         fade_below_y_canvas=None,
         aerial_lift=0.0,
         mirror=False,
@@ -822,7 +843,8 @@ def render_profile(cfg_all: dict, key: str, theme: str = "flight", out_dir: Path
     draw_clean_nameplate(canvas, cx=cx, top_y=card_y - sc(46), name=cfg["name"], card_max_w=sc(580))
 
     target_dir.mkdir(parents=True, exist_ok=True)
-    out = target_dir / f"Profile_H{day:02d}_Seat{seat}_{prof['nick']}_Story_{W}x{H}.png"
+    suffix = f"_{variant}" if variant else ""
+    out = target_dir / f"Profile_H{day:02d}_Seat{seat}_{prof['nick']}{suffix}_Story_{W}x{H}.png"
     canvas.convert("RGB").save(out, "PNG")
     print(f"Saved [{theme}] {out.name}")
     return out
@@ -872,6 +894,7 @@ def main():
     ap.add_argument("--day", type=str, default=None)
     ap.add_argument("--key", type=str, default=None)
     ap.add_argument("--theme", type=str, choices=["flight", "indonesia"], default="flight")
+    ap.add_argument("--variant", type=str, default=None)
     args = ap.parse_args()
     cfg_all = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     out_dir = OUT_DIR if args.theme == "flight" else OUT_DIR_INDONESIA
@@ -886,7 +909,7 @@ def main():
     rendered = []
     for k in keys:
         if k in PROFILES:
-            rendered.append(render_profile(cfg_all, k, theme=args.theme, out_dir=out_dir))
+            rendered.append(render_profile(cfg_all, k, theme=args.theme, out_dir=out_dir, variant=args.variant))
         else:
             print(f"Skip {k}: no profile data yet")
     if (args.day is None or args.day == "all") and not args.key and len(rendered) > 2:

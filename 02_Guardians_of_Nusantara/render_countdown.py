@@ -293,8 +293,8 @@ TOP_INDONESIA_DESTINATIONS = {
         "sky_top": (196, 222, 240),
         "sky_horizon": (238, 248, 250),
         "photo_y_pct": 0.39,
-        "crop_box": (0.04, 0.04, 0.96, 0.96),
-        "photo_centering": (0.52, 0.48),
+        "crop_box": (0.44, 0.04, 1.00, 0.96),
+        "photo_centering": (0.55, 0.48),
         "bright": 1.08,
         "sat": 1.18,
         "veil_rgb": (245, 249, 252),
@@ -419,6 +419,16 @@ POSE_X_TWEAK = {
     "bengkulu": 14,
     "jambi": 20,
     "papua": 4,
+}
+
+POSE_FACE_SCALE = {
+    "sultra": 1.14,  # Naufal: match cohort face/shoulder scale
+    "malut":  0.89,  # Nadia: match cohort face/shoulder scale
+}
+
+POSE_EYE_Y_TWEAK = {
+    "sultra": -11,   # Align actual eye horizon to entry["eye_y"]
+    "malut":  -8,
 }
 
 
@@ -1483,14 +1493,34 @@ def render_countdown_day(cfg_all: dict, entry: dict, out_dir: Path = OUT_DIR) ->
     fg_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     is_solo = (len(keys) == 1)
     if is_solo:
+        k0 = keys[0]
         placements = [
-            (keys[0], cx + sc(POSE_X_TWEAK.get(keys[0], 0)), sc(entry["eye_y"]), sc(entry["face_h"]), True),
+            (
+                k0,
+                cx + sc(POSE_X_TWEAK.get(k0, 0)),
+                sc(entry["eye_y"] + POSE_EYE_Y_TWEAK.get(k0, 0)),
+                sc(entry["face_h"] * POSE_FACE_SCALE.get(k0, 1.0)),
+                True,
+            ),
         ]
     else:
         dx = sc(entry["pair_dx"])
+        k0, k1 = keys[0], keys[1]
         placements = [
-            (keys[0], cx - dx + sc(POSE_X_TWEAK.get(keys[0], 0)), sc(entry["eye_y"]), sc(entry["face_h"]), False),
-            (keys[1], cx + dx + sc(POSE_X_TWEAK.get(keys[1], 0)), sc(entry["eye_y"]), sc(entry["face_h"]), False),
+            (
+                k0,
+                cx - dx + sc(POSE_X_TWEAK.get(k0, 0)),
+                sc(entry["eye_y"] + POSE_EYE_Y_TWEAK.get(k0, 0)),
+                sc(entry["face_h"] * POSE_FACE_SCALE.get(k0, 1.0)),
+                False,
+            ),
+            (
+                k1,
+                cx + dx + sc(POSE_X_TWEAK.get(k1, 0)),
+                sc(entry["eye_y"] + POSE_EYE_Y_TWEAK.get(k1, 0)),
+                sc(entry["face_h"] * POSE_FACE_SCALE.get(k1, 1.0)),
+                False,
+            ),
         ]
 
     for key, t_cx, t_ey, t_fh, is_hero in placements:

@@ -1,14 +1,14 @@
 """
-Postcard Set "West Sulawesi" — v7 FINAL (Authentic Photographic + 3D Chibi Mascot · Uniform Guardians 3x1)
-Muhammad Haerul · IPY · SSEAYP 2027 · A6 105x148 mm (+3 mm bleed = 111x154 mm) · 600 dpi
+Postcard Set "West Sulawesi" — FINAL (Authentic Photographic + 3D Chibi Mascot · Uniform Wastra Mandar Frame)
+A6 105x148 mm (+3 mm bleed = 111x154 mm) · 600 dpi
 
 Highlights:
 - 85% REAL, authentic, high-res West Sulawesi photography (Wikimedia 6000px HD + 2K Polman stills + archive plates)
 - ZERO glossy AI backgrounds — only Haerul's cute, consistent Pixar 3D Chibi character as the friendly mascot/guide!
-- Balanced 50/50 outfit showcase: 5 Baju Adat Mandar + 4 Baju Batik Sandeq + 1 Finale with BOTH side-by-side
-- 100% UNIFORM Guardians of Nusantara 3x1 Artbook frame from start to finish
-- Clean minimal text: ZERO numbering, ZERO airplane icons, ZERO official logos, ZERO duplicates, footer "IPY"
-- Japan Post compliant 50/50 back side + press-ready duplex PDF (all 20 pages uniform 111x154mm portrait)
+- Balanced 50/50 outfit showcase: 5 Baju Adat Mandar + 4 Baju Batik Sandeq + 1 Finale with BOTH side-by-side (11 unique poses & props)
+- 100% UNIFORM West Sulawesi frame with crisp Sandeq outrigger title icons and straight Lipa' Sa'be + Sekomandi footer
+- Clean minimal text: ZERO numbering, ZERO airplane icons, ZERO official logos, ZERO name/IPY, ZERO wave footer
+- Japan Post compliant asymmetric back side (wider 71 mm MESSAGE + compact 43.5 mm TO:) + press-ready duplex PDF (20 pages)
 """
 from __future__ import annotations
 
@@ -43,9 +43,13 @@ CUTOUTS = {
     "adat_camera":    CUT_DIR / "adat_camera.png",
     "adat_coffee":    CUT_DIR / "adat_coffee.png",
     "adat_rebana":    CUT_DIR / "adat_rebana.png",
-    "batik_wave":     CUT_DIR / "batik_wave.png",
-    "batik_camera":   CUT_DIR / "batik_camera.png",
-    "batik_thumbsup": CUT_DIR / "batik_thumbsup.png",
+    "batik_wave":       CUT_DIR / "batik_wave.png",
+    "batik_camera":     CUT_DIR / "batik_camera.png",
+    "batik_thumbsup":   CUT_DIR / "batik_thumbsup.png",
+    "batik_food":       CUT_DIR / "batik_food.png",
+    "batik_weaving":    CUT_DIR / "batik_weaving.png",
+    "batik_kacaping":   CUT_DIR / "batik_kacaping.png",
+    "batik_binoculars": CUT_DIR / "batik_binoculars.png",
 }
 
 PHOTOS = {
@@ -58,6 +62,7 @@ PHOTOS = {
     "ceremony":        ARCHIVE / "Friendship_at_Mandar_Ceremonies.jpg",
     "mandar_costume":  ARCHIVE / "Mandar_Traditional_Costume.jpg",
     "sandeq_fleet":    ARCHIVE / "sandeq_majene.jpg",
+    "sandeq_majene":   ARCHIVE / "sandeq_majene.jpg",
     "sandeq_hull":     ARCHIVE / "perahu_sandeq.jpg",
     "rumah_mamuju":    ARCHIVE / "Rumah_Adat_Mamuju.jpg",
     "sekomandi":       ARCHIVE / "sekomandi_rijksmuseum.jpg",
@@ -91,16 +96,16 @@ PHOTOS = {
     "highland_hills":  REAL_DL / "real_highland_hills.jpg",
     "mamasa_valley":   REAL_DL / "real_mamasa_valley_clean.jpg",
     "real_jepa":       REAL_DL / "real_jepa_hd.jpg",
-    "real_fish_stew":  REAL_DL / "real_fish_stew2_hd.jpg",
+    "real_fish_stew":  REAL_DL / "real_fish_stew_hd.jpg",
     "real_golla":      REAL_DL / "real_golla_topview_hd.jpg",
     "real_anoa":       REAL_DL / "real_anoa_hd.jpg",
     "real_hornbill":   REAL_DL / "real_hornbill_hd.jpg",
     "real_cuscus":     REAL_DL / "real_cuscus_hd.jpg",
+    "real_mandar_dengkur": REAL_DL / "real_mandar_dengkur_hd.jpg",
     # Authentic West Sulawesi Wastra & Guardians Frame Layers (100% Lipa' Sa'be & Sekomandi — ZERO Kawung, ZERO logos!)
     "sabe_ribbon":     ASSET_RIB / "06_West_Sulawesi_Lipa_Sabe_Mandar_Ribbon.png",
     "wastra_wm":       ASSET_WM / "06_West_Sulawesi_Lipa_Sabe_Mandar_Watermark.png",
-    "wing":            LAYERS / "garuda_wing_cluster.png",
-    "wave_tall":       LAYERS / "garuda_bottom_wave_tall.png",
+    "wing":            ROOT / "02_Elements" / "sulbar_sandeq_emblem.png",
 }
 
 DPI = 600
@@ -141,8 +146,8 @@ CARDS = [
         "tint": (14, 96, 134), "glow": (228, 246, 254),
         "bg": "sandeq_aerial",
         "mode": "photo_collage",
-        "hero": ("sandeq_twin", 0.52, 0.52),
-        "subs": [("sandeq_aerial", 0.5, 0.55), ("sandeq_lineup", 0.5, 0.52), ("sandeq_hull", 0.5, 0.55)],
+        "hero": ("sandeq_aerial", 0.5, 0.55),
+        "subs": [("sandeq_majene", 0.48, 0.54), ("sandeq_lineup", 0.5, 0.52), ("sandeq_hull", 0.5, 0.55)],
         "mascot": ("adat_sail", "left"),
         "back_note": "The iconic Mandar outrigger sailboat, famed across Indonesia for its slender bow and remarkable speed under wind power alone.",
     },
@@ -168,7 +173,7 @@ CARDS = [
         "bg": "clouds_sunset",
         "mode": "photo_collage",
         "hero": ("rumah_mamuju", 0.45, 0.50),
-        "subs": [("polman_mosque", 0.5, 0.52), ("highland_hills", 0.5, 0.50), ("clouds_sunset", 0.5, 0.50)],
+        "subs": [("polman_mosque", 0.5, 0.52), ("banua_sura_hd", 0.45, 0.48), ("clouds_sunset", 0.5, 0.50)],
         "mascot": ("adat_coffee", "left"),
         "back_note": "Traditional wooden stilt houses, iconic landmarks, misty green hills, and highland coffee across Tanah Mandar in West Sulawesi.",
     },
@@ -178,10 +183,10 @@ CARDS = [
         "ribbon": "The Dancing Horse Parade",
         "accent": (186, 28, 38), "accent2": (126, 16, 26),
         "tint": (156, 48, 42), "glow": (255, 236, 212),
-        "bg": "sayyang_real",
+        "bg": "sayyang_field",
         "mode": "photo_collage",
-        "hero": ("sayyang_real", 0.5, 0.30),
-        "subs": [("sayyang_rider", 0.5, 0.35), ("sayyang_escort", 0.5, 0.40), ("sayyang_field", 0.5, 0.55)],
+        "hero": ("sayyang_field", 0.44, 0.48),
+        "subs": [("sayyang_real", 0.52, 0.05), ("sayyang_rider", 0.5, 0.25), ("sayyang_escort", 0.5, 0.40)],
         "mascot": ("adat_rebana", "right"),
         "back_note": "A joyful Mandar parade where richly dressed horses dance to the beat of rebana drums to honour children completing their Qur'an reading.",
     },
@@ -193,9 +198,9 @@ CARDS = [
         "tint": (166, 86, 28), "glow": (255, 242, 210),
         "bg": "real_fish_stew",
         "mode": "photo_collage",
-        "hero": ("real_jepa", 0.5, 0.50),
-        "subs": [("real_fish_stew", 0.5, 0.50), ("real_golla", 0.5, 0.50)],
-        "mascot": ("batik_thumbsup", "left"),
+        "hero": ("real_jepa", 0.50, 0.48),
+        "subs": [("real_fish_stew", 0.62, 0.50), ("real_golla", 0.50, 0.50)],
+        "mascot": ("batik_food", "left"),
         "back_note": "Cassava-and-coconut flatbread (Jepa), tangy turmeric fish stew (Bau Peapi), and palm-sugar sticky rice (Golla Kambu) — classic flavours of Mandar.",
     },
     {
@@ -206,10 +211,10 @@ CARDS = [
         "tint": (112, 26, 46), "glow": (255, 234, 218),
         "bg": "lipa_folded",
         "mode": "photo_collage",
-        "hero": ("lipa_hanging", 0.5, 0.50),
+        "hero": ("lipa_hanging", 0.5, 0.72),
         "subs": [("weaver_loom", 0.55, 0.45), ("sekomandi", 0.5, 0.50), ("lipa_folded", 0.5, 0.50)],
-        "mascot": ("batik_wave", "right"),
-        "back_note": "Hand-woven Mandar silk (Lipa' Sa'be) crafted on wooden looms in Polewali Mandar and Majene, alongside the ancestral Sekomandi ikat of Kalumpang, Mamuju.",
+        "mascot": ("batik_weaving", "right"),
+        "back_note": "Hand-woven Mandar silk (Lipa' Sa'be) crafted in Polewali Mandar and Majene, alongside the ancestral Sekomandi ikat of Kalumpang, Mamuju.",
     },
     {
         "slug": "Sounds_and_Dance",
@@ -219,23 +224,23 @@ CARDS = [
         "tint": (48, 46, 112), "glow": (238, 234, 254),
         "bg": "rebana_mandar",
         "mode": "photo_collage",
-        "hero": ("rebana_mandar", 0.5, 0.45),
-        "subs": [("fan_dancer", 0.5, 0.30), ("sayyang_aerial", 0.5, 0.50), ("dance_beach", 0.5, 0.52)],
-        "mascot": ("batik_wave", "left"),
+        "hero": ("rebana_mandar", 0.5, 0.50),
+        "subs": [("fan_dancer", 0.5, 0.08), ("sayyang_aerial", 0.5, 0.50), ("dance_beach", 0.5, 0.52)],
+        "mascot": ("batik_kacaping", "left"),
         "back_note": "Rhythmic rebana frame drums, the two-stringed kacaping lute, kalindaqdaq poetry, and graceful Tari Pattuddu fan dances bring Mandar celebrations to life.",
     },
     {
         "slug": "Endemic_Fauna",
         "title": "Endemic Fauna",
-        "ribbon": "Anoa · Maleo · Hornbill · Cuscus",
+        "ribbon": "Mandar Dengkur · Anoa · Maleo · Hornbill",
         "accent": (34, 114, 64), "accent2": (18, 70, 38),
         "tint": (30, 92, 54), "glow": (236, 248, 218),
         "bg": "maleo_wild",
         "mode": "photo_collage",
         "hero": ("real_hornbill", 0.50, 0.40),
-        "subs": [("real_anoa", 0.50, 0.45), ("maleo_wild", 0.50, 0.45), ("real_cuscus", 0.50, 0.35)],
-        "mascot": ("batik_camera", "right"),
-        "back_note": "Sulawesi shelters rare endemic wildlife found nowhere else on Earth — from the dwarf buffalo Anoa and Maleo to the Sulawesi Hornbill and Bear Cuscus.",
+        "subs": [("real_anoa", 0.50, 0.42), ("maleo_wild", 0.65, 0.42), ("real_mandar_dengkur", 0.50, 0.36)],
+        "mascot": ("batik_binoculars", "right"),
+        "back_note": "West Sulawesi's mascot Mandar Dengkur (Snoring Rail) shares Sulawesi's forests with rare endemics: the dwarf buffalo Anoa, Maleo, and Sulawesi Hornbill.",
     },
     {
         "slug": "Wonders_of_West_Sulawesi",
@@ -245,7 +250,7 @@ CARDS = [
         "tint": (24, 62, 108), "glow": (246, 238, 248),
         "bg": "barane_hd",
         "mode": "finale",
-        "back_note": "Six glimpses of West Sulawesi — Sandeq sails, traditional wooden architecture, turquoise beaches, Dato cliffs, Lipa' Sa'be silk, and Sekomandi weaving.",
+        "back_note": "Six glimpses of West Sulawesi — Sandeq sails, traditional wooden architecture, golden sunset piers, island shores, Lipa' Sa'be silk, and Sekomandi weaving.",
     },
 ]
 
@@ -277,6 +282,19 @@ def draw_tracked(d, x: float, y: float, text: str, f, fill, tr: float = 0.0, anc
 def draw_text(d, x, y_top, text, f, fill, tr=0.0, anchor="l"):
     off = d.textbbox((0, 0), text, font=f)[1]
     return draw_tracked(d, x, y_top - off, text, f, fill, tr, anchor)
+
+
+def draw_rich_centered(d, cx: float, y_top: float, segments: list[tuple], fill) -> float:
+    """Draw centered tracked text segments supporting superscripts.
+    Each segment is (text, font_obj, tracking_px, y_offset_px, extra_gap_after_px)."""
+    widths = [tracked_width(d, txt, f, tr) + gap for txt, f, tr, _yo, gap in segments]
+    total_w = sum(widths)
+    x = cx - total_w / 2
+    for (txt, f, tr, yo, gap), seg_w in zip(segments, widths):
+        off = d.textbbox((0, 0), txt, font=f)[1]
+        draw_tracked(d, x, y_top + yo - off, txt, f, fill, tr, "l")
+        x += seg_w
+    return total_w
 
 
 def wrap(d, text: str, f, max_w: float) -> list[str]:
@@ -321,17 +339,132 @@ def soft_shadow_paste(canvas: Image.Image, im: Image.Image, xy, blur=14, alpha=0
     canvas.alpha_composite(im, (int(xy[0]), int(xy[1])))
 
 
+def warm_grade(im: Image.Image, r_mult: float = 1.0, g_mult: float = 1.0, b_mult: float = 1.0) -> Image.Image:
+    """Gentle white-balance / editorial tone shift per channel."""
+    r, g, b = im.split()
+    r = r.point(lambda v: min(255, int(v * r_mult)))
+    g = g.point(lambda v: min(255, int(v * g_mult)))
+    b = b.point(lambda v: min(255, int(v * b_mult)))
+    return Image.merge("RGB", (r, g, b))
+
+
 def load_img(key: str) -> Image.Image:
     im = Image.open(PHOTOS[key]).convert("RGB")
     if key == "sandeq_aerial":
         w, h = im.size
         im = im.crop((0, int(h * 0.14), int(w * 0.96), h))
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+        im = ImageEnhance.Sharpness(im).enhance(1.18)
+    elif key == "islands_aerial":
+        # Lift dark shadows & reveal crystal turquoise coral reef clarity
+        im = ImageEnhance.Brightness(im).enhance(1.13)
+        im = warm_grade(im, 0.98, 1.03, 1.07)
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+        im = ImageEnhance.Color(im).enhance(1.10)
+        im = ImageEnhance.Sharpness(im).enhance(1.12)
+    elif key == "beach_pier_2k":
+        # Brighten tropical shadows so white sand & emerald water sparkle
+        im = ImageEnhance.Brightness(im).enhance(1.13)
+        im = ImageEnhance.Contrast(im).enhance(1.04)
+        im = ImageEnhance.Color(im).enhance(1.10)
+        im = ImageEnhance.Sharpness(im).enhance(1.12)
+    elif key == "sandeq_lineup":
+        # Calm slightly bright sky so crisp white Sandeq sails pop against azure horizon
+        im = ImageEnhance.Brightness(im).enhance(0.95)
+        im = warm_grade(im, 0.97, 1.01, 1.06)
+        im = ImageEnhance.Contrast(im).enhance(1.10)
+        im = ImageEnhance.Color(im).enhance(1.12)
+    elif key == "sandeq_majene":
+        # Clean coastal Sandeq fleet — subtle azure-sky clarity boost (zero sponsor glare!)
+        im = warm_grade(im, 0.96, 1.01, 1.09)
+        im = ImageEnhance.Contrast(im).enhance(1.10)
+        im = ImageEnhance.Color(im).enhance(1.16)
+        im = ImageEnhance.Sharpness(im).enhance(1.15)
+    elif key == "karampuang_hd":
+        # Lift slightly dark olive reef water to luminous tropical turquoise
+        im = ImageEnhance.Brightness(im).enhance(1.14)
+        im = warm_grade(im, 0.94, 1.05, 1.14)
+        im = ImageEnhance.Contrast(im).enhance(1.05)
+    elif key == "banua_sura_hd":
+        # Crisp Mamasa highland timber & lush mountain foliage
+        im = ImageEnhance.Contrast(im).enhance(1.07)
+        im = ImageEnhance.Color(im).enhance(1.08)
+        im = ImageEnhance.Sharpness(im).enhance(1.14)
     elif key == "sayyang_real":
+        # Exact non-black content bounds (0.100..0.899) — preserves rider's crown & horse ears!
         w, h = im.size
-        im = im.crop((0, int(h * 0.14), w, int(h * 0.86)))
+        im = im.crop((0, int(h * 0.103), w, int(h * 0.896)))
+        im = ImageEnhance.Brightness(im).enhance(1.05)
+        im = ImageEnhance.Contrast(im).enhance(1.08)
+        im = ImageEnhance.Sharpness(im).enhance(1.18)
+    elif key == "sayyang_escort":
+        # Lift dark shadows so black horse & crimson/white Mandar attire shine
+        im = ImageEnhance.Brightness(im).enhance(1.16)
+        im = ImageEnhance.Contrast(im).enhance(1.04)
+        im = ImageEnhance.Color(im).enhance(1.08)
+    elif key == "sayyang_field":
+        im = ImageEnhance.Color(im).enhance(1.08)
+        im = ImageEnhance.Contrast(im).enhance(1.07)
+        im = ImageEnhance.Sharpness(im).enhance(1.16)
+    elif key == "real_jepa":
+        # Tighter editorial food crop on cassava-coconut flatbread, calm down neon-green plastic plate & busy mat
+        w, h = im.size
+        im = im.crop((int(w * 0.06), int(h * 0.08), int(w * 0.84), int(h * 0.80)))
+        im = ImageEnhance.Color(im).enhance(0.80)
+        im = warm_grade(im, 1.06, 0.99, 0.92)
+        im = ImageEnhance.Brightness(im).enhance(1.04)
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+        im = ImageEnhance.Sharpness(im).enhance(1.14)
+    elif key == "real_fish_stew":
+        # 4K Bau Peapi source: crop gently right to minimize left spoon handle while preserving full appetizing bowl rim
+        w, h = im.size
+        im = im.crop((int(w * 0.14), int(h * 0.12), int(w * 0.94), int(h * 0.88)))
+        im = warm_grade(im, 1.06, 1.02, 0.92)
+        im = ImageEnhance.Contrast(im).enhance(1.07)
+        im = ImageEnhance.Sharpness(im).enhance(1.14)
+    elif key == "lipa_hanging":
+        # Crop lower rich silk weave to eliminate blown-out white top-right glare & lift jewel tones
+        w, h = im.size
+        im = im.crop((0, int(h * 0.28), w, h))
+        im = ImageEnhance.Brightness(im).enhance(1.14)
+        im = ImageEnhance.Contrast(im).enhance(1.08)
+        im = ImageEnhance.Color(im).enhance(1.14)
+    elif key == "lipa_folded":
+        # Gentle luminance lift so authentic Lipa' Sa'be silk weaves glow richly
+        im = ImageEnhance.Brightness(im).enhance(1.10)
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+        im = ImageEnhance.Color(im).enhance(1.10)
+        im = ImageEnhance.Sharpness(im).enhance(1.12)
+    elif key == "rebana_mandar":
+        # Clean editorial stage crop WITH comfortable headroom above every musician's songkok (exact 1.89 AR!)
+        w, h = im.size
+        im = im.crop((int(w * 0.175), int(h * 0.145), int(w * 0.80), int(h * 0.88)))
+        im = warm_grade(im, 1.05, 1.01, 0.95)
+        im = ImageEnhance.Brightness(im).enhance(1.06)
+        im = ImageEnhance.Contrast(im).enhance(1.08)
+        im = ImageEnhance.Sharpness(im).enhance(1.16)
+    elif key == "real_hornbill":
+        im = ImageEnhance.Sharpness(im).enhance(1.22)
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+    elif key == "maleo_wild":
+        im = ImageEnhance.Brightness(im).enhance(1.15)
+        im = ImageEnhance.Contrast(im).enhance(1.07)
+        im = ImageEnhance.Color(im).enhance(1.08)
+    elif key == "real_anoa":
+        # Lift dark fur detail gently so Anoa features stand out cleanly
+        im = ImageEnhance.Brightness(im).enhance(1.12)
+        im = warm_grade(im, 1.04, 1.01, 0.95)
+        im = ImageEnhance.Contrast(im).enhance(1.06)
+        im = ImageEnhance.Sharpness(im).enhance(1.12)
     elif key == "sekomandi":
+        # Lift exposure significantly (was luma=47!) so ancestral red-gold-ochre ikat diamonds shine clearly
         w, h = im.size
         im = im.crop((int(w * 0.11), int(h * 0.10), int(w * 0.89), int(h * 0.90)))
+        im = ImageEnhance.Brightness(im).enhance(1.32)
+        im = warm_grade(im, 1.06, 1.01, 0.94)
+        im = ImageEnhance.Contrast(im).enhance(1.12)
+        im = ImageEnhance.Color(im).enhance(1.16)
+        im = ImageEnhance.Sharpness(im).enhance(1.12)
     elif key == "maleo_plate":
         w, h = im.size
         im = im.crop((int(w * 0.08), int(h * 0.10), int(w * 0.92), int(h * 0.90)))
@@ -480,22 +613,38 @@ def paste_cutout(canvas: Image.Image, key: str, h_mm: float, cx_px: int, bot_y_p
                       blur=px(1.6), alpha=shadow_alpha, offset=(0, px(0.7)))
 
 
+def tile_mirrored_strip(src_crop: Image.Image, w_px: int, h_px: int, scale_mult: float = 1.0,
+                        sat: float = 1.18, con: float = 1.10, bright: float = 1.0,
+                        navy_blend: float = 0.0) -> Image.Image:
+    """Symmetrically center-aligned mirror-tiled authentic textile band with zero hard seams."""
+    tw = max(12, int(src_crop.width * (h_px / src_crop.height) * scale_mult))
+    tile = src_crop.resize((tw, h_px), Image.LANCZOS)
+    if abs(sat - 1.0) > 0.01:
+        tile = ImageEnhance.Color(tile).enhance(sat)
+    if abs(con - 1.0) > 0.01:
+        tile = ImageEnhance.Contrast(tile).enhance(con)
+    if abs(bright - 1.0) > 0.01:
+        tile = ImageEnhance.Brightness(tile).enhance(bright)
+    if navy_blend > 0:
+        tile = Image.blend(tile, Image.new("RGB", tile.size, (14, 28, 46)), navy_blend)
+    tile_flip = tile.transpose(Image.FLIP_LEFT_RIGHT)
+    n_tiles = (w_px // tw) + 3
+    if n_tiles % 2 == 0:
+        n_tiles += 1
+    big = Image.new("RGB", (n_tiles * tw, h_px))
+    for i in range(n_tiles):
+        big.paste(tile if i % 2 == 0 else tile_flip, (i * tw, 0))
+    ox = (big.width - w_px) // 2
+    return big.crop((ox, 0, ox + w_px, h_px))
+
+
 def real_sabe_strip(w_px: int, h_px: int) -> Image.Image:
     """Real photographic Lipa' Sa'be Mandar silk texture strip tiled seamlessly to exact width."""
     rb = Image.open(PHOTOS["sabe_ribbon"]).convert("RGB")
     rw, rh = rb.size
-    # Crop pure interior silk weave (inside the rounded gold border of the ribbon asset)
-    core = rb.crop((int(rw * 0.10), int(rh * 0.17), int(rw * 0.90), int(rh * 0.83)))
-    # Scale proportionally so silk weave height matches h_px, then tile horizontally
-    tw = max(4, int(core.width * (h_px / core.height)))
-    tile = core.resize((tw, h_px), Image.LANCZOS)
-    tile = ImageEnhance.Color(tile).enhance(1.12)
-    out = Image.new("RGB", (w_px, h_px))
-    x = 0
-    while x < w_px:
-        out.paste(tile, (x, 0))
-        x += tw
-    return out
+    # Crop pure interior silk weave (excluding rounded gold border & green edge sliver)
+    core = rb.crop((int(rw * 0.14), int(rh * 0.22), int(rw * 0.86), int(rh * 0.80)))
+    return tile_mirrored_strip(core, w_px, h_px, sat=1.18, con=1.08, bright=1.0)
 
 
 def sabe_thin_stripe(canvas: Image.Image, x0: int, y0: int, x1: int, h_px: int):
@@ -504,72 +653,68 @@ def sabe_thin_stripe(canvas: Image.Image, x0: int, y0: int, x1: int, h_px: int):
     canvas.alpha_composite(strip, (x0, y0))
 
 
-def add_garuda_wave_footer(canvas: Image.Image, W: int, H: int, cx: int):
-    """Uniform 3x1 sculpted wave infused with AUTHENTIC Lipa' Sa'be Mandar & Sekomandi woven patterns!"""
-    wave = Image.open(PHOTOS["wave_tall"]).convert("RGBA")
-    target_h = px(24.0)
-    target_w = int(wave.width * (target_h / wave.height))
-    wave = wave.resize((max(W, target_w), target_h), Image.LANCZOS)
-    ox = (wave.width - W) // 2
-    wave = wave.crop((ox, 0, ox + W, target_h))
-    wave_alpha = wave.split()[3]
+def add_mandar_wastra_footer(canvas: Image.Image, W: int, H: int, cx: int) -> int:
+    """Clean straight museum-grade West Sulawesi wastra footer (ZERO waves!):
+    Burnished gold hairline + authentic Lipa' Sa'be Mandar silk + deep-navy rule + authentic unrotated Sekomandi ikat."""
+    h_gold1 = max(3, px(0.45))
+    h_sabe = px(3.1)
+    h_navy = max(4, px(0.70))
+    h_gold2 = max(3, px(0.42))
+    h_sek_vis = px(11.6)
+    h_bleed = px(BLEED)
+    total_h = h_gold1 + h_sabe + h_navy + h_gold2 + h_sek_vis + h_bleed
+    top_y = H - total_h
 
-    # 1. Weave real Sekomandi ikat geometric texture subtly into the sculpted deep-navy wave body!
-    sek = load_img("sekomandi")
-    sw = px(32)
-    sh = int(sek.height * (sw / sek.width))
-    sek_tile = sek.resize((sw, sh), Image.LANCZOS)
-    sek_tile = ImageEnhance.Color(sek_tile).enhance(1.25)
-    sek_full = Image.new("RGB", (W, target_h))
-    for yy in range(0, target_h, sh):
-        for xx in range(0, W, sw):
-            sek_full.paste(sek_tile, (xx, yy))
-    # Blend Sekomandi richly into the lower navy area of the wave (keeping crisp red/white/gold top crest intact!)
-    sek_rgba = sek_full.convert("RGBA")
-    # Vertical mask: 0 at top red/white wave crest, ~115 opacity in the deep navy lower body
-    vm = Image.new("L", (1, target_h), 0)
-    for y in range(target_h):
-        t = y / max(1, target_h - 1)
-        val = 0 if t < 0.30 else int(115 * min(1.0, (t - 0.30) / 0.28))
-        vm.putpixel((0, y), val)
-    sek_mask = ImageChops.multiply(wave_alpha, vm.resize((W, target_h)))
-    sek_rgba.putalpha(sek_mask)
+    # Subtle upward shadow so the straight woven footer rests cleanly above the collage stage
+    sh = Image.new("RGBA", (W, px(2.6)), (8, 16, 28, 0))
+    ImageDraw.Draw(sh).rectangle([0, px(1.2), W, px(2.6)], fill=(8, 16, 28, 115))
+    sh = sh.filter(ImageFilter.GaussianBlur(px(0.5)))
+    canvas.alpha_composite(sh, (0, top_y - px(1.7)))
 
-    # 2. Add a crisp sculpted band of REAL Lipa' Sa'be Mandar silk along the upper-mid wave curve!
-    sabe_h = px(3.0)
-    sabe_tex = real_sabe_strip(W, sabe_h).convert("RGBA")
-    # Place along the lower edge of the white crest (~40% down the wave) clipped cleanly inside wave_alpha
-    sabe_layer = Image.new("RGBA", (W, target_h), (0, 0, 0, 0))
-    # Follow a gentle wave curve matching wave_tall
-    for x in range(W):
-        dy = int(px(1.3) * math.sin(x / W * math.pi * 2.0 + 0.55))
-        y_pos = int(target_h * 0.34) + dy
-        col = sabe_tex.crop((x, 0, x + 1, sabe_h))
-        sabe_layer.paste(col, (x, max(0, min(target_h - sabe_h, y_pos))))
-    # Thin gold trim lines hugging the Lipa' Sa'be band
-    sd = ImageDraw.Draw(sabe_layer)
-    pts_top = [(x, max(0, int(target_h * 0.34) + int(px(1.3) * math.sin(x / W * math.pi * 2.0 + 0.55)))) for x in range(0, W, 6)]
-    pts_bot = [(x, y + sabe_h) for x, y in pts_top]
-    sd.line(pts_top, fill=GOLD + (245,), width=max(2, px(0.22)))
-    sd.line(pts_bot, fill=GOLD + (245,), width=max(2, px(0.22)))
-    sabe_layer.putalpha(ImageChops.multiply(sabe_layer.split()[3], wave_alpha))
+    d = ImageDraw.Draw(canvas)
+    y = top_y
+    # 1. Top burnished gold rule
+    d.rectangle([0, y, W, y + h_gold1], fill=GOLD + (255,))
+    y += h_gold1
 
-    # Composite: wave base -> Sekomandi woven navy texture -> Lipa' Sa'be sculpted silk band!
-    combined = wave.copy()
-    combined.alpha_composite(sek_rgba)
-    combined.alpha_composite(sabe_layer)
-    canvas.alpha_composite(combined, (0, H - target_h))
+    # 2. Razor-straight authentic Lipa' Sa'be Mandar silk band
+    sabe = real_sabe_strip(W, h_sabe).convert("RGBA")
+    canvas.alpha_composite(sabe, (0, y))
+    y += h_sabe
 
-    # Clean ivory-gold identity pill resting over the Mandar-patterned footer
-    pw, ph = px(82), px(7.4)
-    py = H - px(10.4)
+    # 3. Crisp deep-navy divider + gold hairline
+    d.rectangle([0, y, W, y + h_navy], fill=NAVY_DARK + (255,))
+    y += h_navy
+    d.rectangle([0, y, W, y + h_gold2], fill=GOLD + (255,))
+    y += h_gold2
+
+    # 4. Authentic unrotated Rijksmuseum Sekomandi geometric hooked-diamond ikat band (mirrored seamlessly!)
+    sek_start = y
+    sek_raw = Image.open(PHOTOS["sekomandi"]).convert("RGB")
+    sw, sh_img = sek_raw.size
+    sek_crop = sek_raw.crop((int(sw * 0.23), int(sh_img * 0.22), int(sw * 0.77), int(sh_img * 0.56)))
+    sek = tile_mirrored_strip(sek_crop, W, H - y, scale_mult=1.0,
+                              sat=1.20, con=1.14, bright=0.92, navy_blend=0.10).convert("RGBA")
+    canvas.alpha_composite(sek, (0, y))
+
+    # Clean ivory-gold identity pill centered vertically inside visible Sekomandi band (no name, no IPY)
+    pw, ph = px(64), px(7.4)
+    vis_bot = H - h_bleed
+    py = sek_start + (vis_bot - sek_start - ph) // 2
     pill = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pill)
-    pd.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=ph // 2, fill=(252, 249, 242, 248),
-                         outline=GOLD, width=max(2, px(0.28)))
-    draw_text(pd, pw / 2, px(1.5), "MUHAMMAD HAERUL  ·  WEST SULAWESI", font("Cinzel-700.ttf", 1.85), NAVY_DARK, px(0.26), "m")
-    draw_text(pd, pw / 2, px(4.3), "IPY  ·  SSEAYP 2027", font("Montserrat-700.ttf", 1.38), CRIMSON_DARK, px(0.28), "m")
-    soft_shadow_paste(canvas, pill, (cx - pw // 2, py), blur=px(0.85), alpha=0.32, offset=(0, px(0.4)))
+    pd.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=ph // 2, fill=(252, 249, 242, 250),
+                         outline=GOLD, width=max(2, px(0.30)))
+    draw_text(pd, pw / 2, px(1.45), "WEST SULAWESI, INDONESIA", font("Cinzel-700.ttf", 2.05), NAVY_DARK, px(0.38), "m")
+    f_sub = font("Montserrat-700.ttf", 1.38)
+    f_sup = font("Montserrat-700.ttf", 0.84)
+    draw_rich_centered(pd, pw / 2, px(4.35), [
+        ("50", f_sub, px(0.18), 0, px(0.06)),
+        ("th", f_sup, px(0.06), -px(0.14), px(0.55)),
+        ("SSEAYP 2027", f_sub, px(0.34), 0, 0),
+    ], CRIMSON_DARK)
+    soft_shadow_paste(canvas, pill, (cx - pw // 2, py), blur=px(0.85), alpha=0.34, offset=(0, px(0.4)))
+    return top_y
 
 
 # ================================================================
@@ -600,7 +745,7 @@ def render_front(idx: int) -> Image.Image:
     canvas.alpha_composite(top_grad, (0, 0))
 
     # Authentic Lipa' Sa'be filigree corners + Sekomandi geometric medallions (ZERO Javanese Kawung!)
-    add_wastra_corners(canvas, W, H, alpha_scale=0.18, bottom=True)
+    add_wastra_corners(canvas, W, H, alpha_scale=0.18, bottom=False)
     add_sekomandi_medallion(canvas, X(6), Y(76), 28, opacity=0.34)
     add_sekomandi_medallion(canvas, X(99), Y(76), 28, opacity=0.34)
 
@@ -670,20 +815,20 @@ def render_front(idx: int) -> Image.Image:
         paste_cutout(canvas, "batik_camera", 47.0, X(58.5), Y(130.0))
 
     elif mode == "finale":
-        # Card 10: Grand Finale — Sekomandi Diamond + 6 Crisp Real HD Photos + BOTH 3D Chibi Adat & Batik!
-        add_sekomandi_medallion(canvas, X(52.5), Y(68), 44, opacity=0.34)
+        # Card 10: Grand Finale — Balanced Sekomandi Center Anchor + 6 Fresh Crisp Real HD Photos + BOTH 3D Chibi Mascots!
+        add_sekomandi_medallion(canvas, X(52.5), Y(65.5), 50, opacity=0.40)
         grid_vigs = [
-            ("sandeq_aerial", 26.5, 17.0, 21.0, 50.0, -3.0),
-            ("rumah_mamuju",  26.5, 17.0, 84.0, 50.0,  3.0),
-            ("beach_pier_2k", 26.5, 17.0, 21.0, 75.5,  2.5),
-            ("dato_beach",    26.5, 17.0, 84.0, 75.5, -2.5),
-            ("lipa_folded",   26.5, 17.0, 21.0, 101.0, -2.8),
-            ("sekomandi",     26.5, 17.0, 84.0, 101.0,  2.8),
+            ("barane_hd",     29.5, 19.0, 21.8, 46.5, -2.8),
+            ("tiny_island",   29.5, 19.0, 83.2, 46.5,  2.8),
+            ("sandeq_aerial", 29.5, 19.0, 21.8, 72.0,  2.4),
+            ("rumah_mamuju",  29.5, 19.0, 83.2, 72.0, -2.4),
+            ("lipa_folded",   29.5, 19.0, 21.8, 97.5, -2.6),
+            ("sekomandi",     29.5, 19.0, 83.2, 97.5,  2.6),
         ]
         for k, wm, hm, cx_mm, cy_mm, ang in grid_vigs:
             add_photo_card(canvas, k, wm, hm, X(cx_mm), Y(cy_mm), angle=ang)
-        paste_cutout(canvas, "adat_front", 53.0, X(42.0), Y(129.5))
-        paste_cutout(canvas, "batik_wave", 51.0, X(65.0), Y(129.5))
+        paste_cutout(canvas, "adat_front", 54.5, X(41.5), Y(130.0))
+        paste_cutout(canvas, "batik_wave", 52.5, X(64.5), Y(130.0))
 
     # 3. UNIFORM CLEAN GUARDIANS WINGED HEADER (Title + 1 Ribbon + Lipa' Sa'be Bar)
     soft_halo(canvas, cx, Y(16.5), px(45), px(15), (255, 253, 246, 205))
@@ -698,7 +843,7 @@ def render_front(idx: int) -> Image.Image:
     th_px = d.textbbox((0, 0), t, font=f_t)[3] - d.textbbox((0, 0), t, font=f_t)[1]
     d.line([(cx - tw / 2, ty - px(1.0)), (cx + tw / 2, ty - px(1.0))], fill=GOLD, width=max(2, px(0.26)))
     d.line([(cx - tw / 2, ty + th_px + px(1.0)), (cx + tw / 2, ty + th_px + px(1.0))], fill=GOLD, width=max(2, px(0.26)))
-    add_wings(canvas, cx, ty + th_px // 2, int(tw / 2) + px(1.8), wing_h_mm=7.6)
+    add_wings(canvas, cx, ty + th_px // 2 - px(0.3), int(tw / 2) + px(2.0), wing_h_mm=10.6)
 
     f_r = font("Cinzel-700.ttf", 2.02)
     rtxt, rtr = card["ribbon"].upper(), px(0.25)
@@ -713,16 +858,19 @@ def render_front(idx: int) -> Image.Image:
     soft_shadow_paste(canvas, rib, (cx - rw // 2, ry), blur=px(0.8), alpha=0.28, offset=(0, px(0.35)))
     add_sabe_divider(canvas, cx, ry + rh + px(2.6), w_mm=34.0)
 
-    # 4. Crisp outer gold book-plate border + UNIFORM Garuda Wave Footer
+    # 4. Clean straight Mandar Wastra Footer + crisp outer gold book-plate border meeting flush at top edge
+    footer_top = add_mandar_wastra_footer(canvas, W, H, cx)
     d = ImageDraw.Draw(canvas)
     fi = 3.2
-    d.rectangle([X(fi), Y(fi), X(TRIM_W - fi), Y(TRIM_H - fi)], outline=GOLD + (235,), width=max(2, px(0.24)))
-    add_garuda_wave_footer(canvas, W, H, cx)
+    bw = max(2, px(0.24))
+    d.line([(X(fi), Y(fi)), (X(TRIM_W - fi), Y(fi))], fill=GOLD + (235,), width=bw)
+    d.line([(X(fi), Y(fi)), (X(fi), footer_top)], fill=GOLD + (235,), width=bw)
+    d.line([(X(TRIM_W - fi), Y(fi)), (X(TRIM_W - fi), footer_top)], fill=GOLD + (235,), width=bw)
     return canvas
 
 
 # ================================================================
-# CLEAN CLASSIC POSTCARD BACK (Japan Post compliant · 50/50 split)
+# BOUTIQUE MUSEUM-GRADE POSTCARD BACK (Japan Post compliant)
 # ================================================================
 def render_back(idx: int) -> Image.Image:
     card = CARDS[idx]
@@ -738,51 +886,97 @@ def render_back(idx: int) -> Image.Image:
 
     d = ImageDraw.Draw(canvas)
     m = 5.5
-    d.rectangle([X(m), Y(m), X(TW - m), Y(TH - m)], outline=(216, 208, 192), width=max(1, px(0.18)))
-    # Authentic photographic Lipa' Sa'be Mandar woven trim at BOTH top border AND bottom footer edge!
-    sabe_thin_stripe(canvas, X(m), Y(m), X(TW - m), px(2.0))
-    sabe_thin_stripe(canvas, X(m), Y(TH - m) - px(1.6), X(TW - m), px(1.6))
+    d.rectangle([X(m), Y(m), X(TW - m), Y(TH - m)], outline=(214, 206, 190), width=max(1, px(0.18)))
 
-    dvx = X(TW / 2.0)
-    draw_text(d, dvx, Y(10.2), "POST CARD", font("Montserrat-700.ttf", 2.05), NAVY, px(0.65), "m")
-    d.line([(dvx, Y(15.8)), (dvx, Y(88.5))], fill=(182, 176, 164), width=max(1, px(0.18)))
+    # Symmetrical authentic Lipa' Sa'be Mandar woven trim (1.8 mm) framed by crisp burnished-gold hairlines!
+    trim_h = px(1.8)
+    gold_w = max(2, px(0.24))
+    sabe_thin_stripe(canvas, X(m), Y(m), X(TW - m), trim_h)
+    d.line([(X(m), Y(m) + trim_h), (X(TW - m), Y(m) + trim_h)], fill=GOLD, width=gold_w)
+    d.line([(X(m), Y(TH - m) - trim_h), (X(TW - m), Y(TH - m) - trim_h)], fill=GOLD, width=gold_w)
+    sabe_thin_stripe(canvas, X(m), Y(TH - m) - trim_h, X(TW - m), trim_h)
 
-    lx, lw = 11.5, 56.5
+    # Asymmetric split: wider MESSAGE area (left ~60%), compact TO/address area (right ~40%)
+    dvx = X(88.0)
+    draw_text(d, X(TW / 2.0), Y(10.6), "POST CARD", font("Montserrat-700.ttf", 2.05), NAVY, px(0.65), "m")
+
+    lx, lw = 11.0, 71.0
     draw_text(d, X(lx), Y(16.0), card["title"].upper(), font("BebasNeue-Regular.ttf", 7.2), NAVY_DARK, px(0.32))
-    d.line([(X(lx), Y(23.8)), (X(lx + 15), Y(23.8))], fill=GOLD, width=max(2, px(0.32)))
+    d.line([(X(lx), Y(23.8)), (X(lx + 16), Y(23.8))], fill=GOLD, width=max(2, px(0.34)))
 
+    # Editorial left vertical gold accent bar alongside description text
     f_note = font("Montserrat-500.ttf", 2.35)
-    y = Y(26.8)
-    for line in wrap(d, card["back_note"], f_note, px(lw)):
-        draw_text(d, X(lx), y, line, f_note, (50, 58, 68))
-        y += px(3.55)
+    note_lines = wrap(d, card["back_note"], f_note, px(lw - 3.2))
+    y_note_start = Y(26.8)
+    y = y_note_start
+    for line in note_lines:
+        draw_text(d, X(lx + 3.0), y, line, f_note, (46, 54, 66))
+        y += px(3.65)
+    d.line([(X(lx + 0.4), y_note_start + px(0.3)), (X(lx + 0.4), y - px(1.0))],
+           fill=GOLD + (210,), width=max(2, px(0.36)))
 
-    msg_y = max(y + px(3.8), Y(44.2))
+    # Balanced MESSAGE section with 6 comfortable evenly-spaced gel-pen lines (7.2 mm pitch)
+    msg_y = max(y + px(3.8), Y(40.2))
     draw_text(d, X(lx), msg_y, "MESSAGE", font("Montserrat-700.ttf", 1.85), NAVY, px(0.38))
-    yy = msg_y + px(7.6)
-    line_count = 0
-    while yy <= Y(86.5) and line_count < 6:
-        d.line([(X(lx), yy), (X(lx + lw), yy)], fill=(202, 196, 184), width=max(1, px(0.13)))
-        yy += px(7.0)
-        line_count += 1
+    first_line_y = msg_y + px(7.4)
+    line_pitch = px(7.2)
+    last_line_y = first_line_y + 5 * line_pitch
+    for li in range(6):
+        ly_ = first_line_y + li * line_pitch
+        if ly_ <= Y(86.2):
+            d.line([(X(lx), ly_), (X(lx + lw), ly_)], fill=(198, 192, 180), width=max(1, px(0.14)))
+            last_line_y = ly_
 
+    # Vertical divider aligned cleanly with the bottom writing line
+    d.line([(dvx, Y(16.2)), (dvx, last_line_y + px(2.2))], fill=(182, 176, 164), width=max(1, px(0.18)))
+
+    # Boutique STAMP box: refined double-hairline + gold corner ticks + ultra-faint Sandeq watermark (~7% opacity)
     sw, sh = 22.0, 27.0
-    sx1, sy0 = TW - 11.0, 12.0
+    sx1, sy0 = TW - 11.0, 12.2
     sx0, sy1 = sx1 - sw, sy0 + sh
-    d.rectangle([X(sx0), Y(sy0), X(sx1), Y(sy1)], outline=(142, 150, 160), width=max(1, px(0.2)))
-    draw_text(d, X((sx0 + sx1) / 2), Y((sy0 + sy1) / 2 - 1.1), "STAMP",
-              font("Montserrat-600.ttf", 1.75), (142, 150, 160), px(0.42), "m")
+    # Subtle faint Sandeq silhouette watermark centered inside empty stamp box
+    sdq = Image.open(PHOTOS["wing"]).convert("RGBA")
+    sw_wm = px(15.5)
+    sh_wm = int(sdq.height * (sw_wm / sdq.width))
+    sdq = sdq.resize((sw_wm, sh_wm), Image.LANCZOS)
+    sdq_tint = Image.new("RGBA", sdq.size, NAVY + (255,))
+    sdq_tint.putalpha(sdq.split()[3].point(lambda v: int(v * 0.08)))
+    canvas.alpha_composite(sdq_tint, (X((sx0 + sx1) / 2) - sw_wm // 2, Y((sy0 + sy1) / 2) - sh_wm // 2))
+    d = ImageDraw.Draw(canvas)
+    d.rectangle([X(sx0), Y(sy0), X(sx1), Y(sy1)], outline=(168, 172, 178), width=max(1, px(0.16)))
+    in_p = px(0.85)
+    d.rectangle([X(sx0) + in_p, Y(sy0) + in_p, X(sx1) - in_p, Y(sy1) - in_p],
+                outline=(200, 196, 188), width=max(1, px(0.11)))
+    # Crisp tiny gold corner ticks on stamp box
+    tick = px(2.2)
+    tw_g = max(2, px(0.24))
+    for cx_s, cy_s, sx_dir, sy_dir in ((X(sx0), Y(sy0), 1, 1), (X(sx1), Y(sy0), -1, 1),
+                                        (X(sx0), Y(sy1), 1, -1), (X(sx1), Y(sy1), -1, -1)):
+        d.line([(cx_s, cy_s), (cx_s + sx_dir * tick, cy_s)], fill=GOLD, width=tw_g)
+        d.line([(cx_s, cy_s), (cx_s, cy_s + sy_dir * tick)], fill=GOLD, width=tw_g)
+    draw_text(d, X((sx0 + sx1) / 2), Y(sy1 - 4.4), "STAMP",
+              font("Montserrat-600.ttf", 1.55), (146, 152, 160), px(0.42), "m")
 
-    ax0, ax1 = TW / 2.0 + 6.5, TW - 11.0
+    ax0, ax1 = 93.5, TW - 11.0
     draw_text(d, X(ax0), Y(45.5), "TO:", font("Montserrat-700.ttf", 1.9), NAVY, px(0.38))
     yy = Y(54.8)
     for _ in range(4):
         d.line([(X(ax0), yy), (X(ax1), yy)], fill=(186, 180, 168), width=max(1, px(0.15)))
         yy += px(8.4)
-    draw_text(d, X(ax1), Y(82.4), "COUNTRY IN CAPITALS", font("Montserrat-500.ttf", 1.3), (168, 164, 156), px(0.2), "r")
+    draw_text(d, X(ax1), Y(82.4), "COUNTRY IN CAPITALS", font("Montserrat-500.ttf", 1.3), (166, 162, 154), px(0.2), "r")
 
-    draw_text(d, X(TW / 2), Y(91.5), "MUHAMMAD HAERUL  ·  WEST SULAWESI  ·  IPY  ·  SSEAYP 2027",
-              font("Montserrat-600.ttf", 1.8), MUTED, px(0.32), "m")
+    # Footer text delicately flanked by two tiny burnished-gold diamonds (with superscript 50th)
+    ff = font("Montserrat-600.ttf", 1.78)
+    ff_sup = font("Montserrat-600.ttf", 1.08)
+    ftw = draw_rich_centered(d, X(TW / 2), Y(91.3), [
+        ("WEST SULAWESI, INDONESIA  ·  50", ff, px(0.36), 0, px(0.08)),
+        ("th", ff_sup, px(0.08), -px(0.18), px(0.68)),
+        ("SSEAYP 2027", ff, px(0.36), 0, 0),
+    ], MUTED)
+    fcy = Y(92.15)
+    dr = px(0.75)
+    for fx_d in (X(TW / 2) - ftw / 2 - px(3.0), X(TW / 2) + ftw / 2 + px(3.0)):
+        d.polygon([(fx_d, fcy - dr), (fx_d + dr, fcy), (fx_d, fcy + dr), (fx_d - dr, fcy)], fill=GOLD)
     return canvas
 
 
